@@ -90,6 +90,29 @@ def scan(data: bytes,encoding="utf-8",errors="replace",max_parts=2):
     return dict(encoding=encoding,errors=errors,bytes=n,sha256=sha256(data).hexdigest(),
                 max_parts=max_parts,partitions=count,whole=whole,outcomes=outcomes,disjoint_masks=masks)
 
+def _summary(report):
+    # Project only fields intentionally allowed in the summary. Never copy a
+    # whole observation or difference: those contain input-derived characters.
+    modes = ("independent", "stream", "stream_without_eof")
+    outcomes = {}
+    for name in modes:
+        outcome = report["outcomes"][name]
+        first = outcome["first_mismatch"]
+        outcomes[name] = dict(
+            matches=outcome["matches"], mismatches=outcome["mismatches"],
+            first_mismatch=None if first is None else dict(
+                cuts=first["cuts"], observed=dict(status=first["observed"]["status"])),
+        )
+    known_masks = ("none", *("+".join(group) for i in range(1, len(modes) + 1)
+                             for group in combinations(modes, i)))
+    return dict(
+        summary=True, encoding=report["encoding"], errors=report["errors"],
+        bytes=report["bytes"], max_parts=report["max_parts"],
+        partitions=report["partitions"], whole=dict(status=report["whole"]["status"]),
+        outcomes=outcomes, disjoint_masks={mask: report["disjoint_masks"][mask]
+                                         for mask in known_masks if mask in report["disjoint_masks"]},
+    )
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     src=parser.add_mutually_exclusive_group(required=True)
@@ -98,6 +121,8 @@ def main():
     parser.add_argument("--encoding",default="utf-8")
     parser.add_argument("--errors",choices=sorted(POLICIES),default="replace")
     parser.add_argument("--max-parts",type=int,choices=[1,2,3],default=2)
+    parser.add_argument("--summary", action="store_true",
+                        help="omit text, code points and input hash; retains size and cut offsets")
     args=parser.parse_args()
     try:
         if args.file:
@@ -106,9 +131,13 @@ def main():
         else:
             data=bytes.fromhex(args.hex)
         result=scan(data,args.encoding,args.errors,args.max_parts)
-    except (ValueError,OSError) as e:
-        parser.error(str(e))
-    print(json.dumps(result,ensure_ascii=True,indent=2,sort_keys=True))
+    except OSError as e:
+        parser.error("could not read input file" if args.summary else str(e))
+    except ValueError as e:
+        parser.error("could not scan input; check the encoding, hex syntax, or work budget"
+                     if args.summary else str(e))
+    print(json.dumps(_summary(result) if args.summary else result,
+                     ensure_ascii=True, indent=2, sort_keys=True))
 
 if __name__=="__main__":
     main()

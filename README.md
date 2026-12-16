@@ -36,6 +36,25 @@ itself differs, compare with the uncut case and record the runtime and
 codec before blaming the caller. These are controlled comparisons, not
 evidence of how an unobserved application behaves.
 
+## Sharing a report without excerpts
+
+```sh
+python3 -B byteboundary.py --file examples/utf8.txt --encoding utf-8 --max-parts 3 --summary
+```
+
+Share the JSON only after checking it. `--summary` keeps the encoding,
+error policy, byte length, partition counts, first failing cut offsets and
+decode statuses. It omits the decoded text, raw bytes, input hash, exact
+mismatched characters, source path and detailed file/decode errors.
+The example still reports **30 of 37** independent-decoding mismatches
+and **0 of 37** with the flushed stream.
+
+This is not anonymization: size, offsets and counts can still reveal
+properties of the input. It does not sanitize the command line, argument
+errors or terminal logs. Share a synthetic example when that metadata is
+sensitive. Without `--summary`, the detailed report is unchanged and may
+contain the full decoded input.
+
 ## Exact controls
 
 ```sh
@@ -72,8 +91,8 @@ models are compatible with the same partition. A policy comparison
 counts strict failure versus acceptance and exact decoded text; it does
 not claim error position or partial output equality.
 
-Input is synthetic or a local raw file you choose. The tool runs offline, but
-the JSON includes decoded sample text; redact private text before sharing it.
+Input is synthetic or a local raw file you choose. The tool runs offline;
+use `--summary` rather than sharing the default detailed report on private data.
 The effective input limits for `--max-parts` 1, 2 and 3 are respectively
 256 KiB (uncut only), 6,324 bytes and 431 bytes under the current work
 budget. Pick encoding and error policy explicitly; no encoding guessing, network transport,
