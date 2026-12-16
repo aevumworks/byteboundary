@@ -1,5 +1,6 @@
 """Regression tests with hand-counted decodable boundary sets."""
 import unittest
+from pathlib import Path
 
 from byteboundary import partitions, scan
 
@@ -31,6 +32,14 @@ class BoundaryTests(unittest.TestCase):
         self.assert_counts(scan(b"", max_parts=3), 1)
         self.assert_counts(scan(b"A\r\nB", max_parts=3), 7)
         self.assert_counts(scan("漢".encode(), max_parts=1), 1)
+
+    def test_readme_sample(self):
+        data = (Path(__file__).parent / "examples" / "utf8.txt").read_bytes()
+        self.assertEqual(data, bytes.fromhex("41 e9 b9 88 f0 9f a6 a4 42"))
+        report = scan(data, max_parts=3)
+        self.assert_counts(report, 37, independent=30)
+        first = report["outcomes"]["independent"]["first_mismatch"]
+        self.assertEqual(tuple(first["cuts"]), (2,))
 
     def test_valid_multibyte_inputs(self):
         # Per-codepoint byte widths: [1,3,4,1], [2,4,2], [1,2,4,1].

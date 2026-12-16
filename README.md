@@ -13,15 +13,36 @@ and error policy.
 | One incremental decoder, with a final empty decode | Correct preservation of state plus EOF handling |
 | One incremental decoder, but no EOF flush | Silent omission of the terminal replacement/error |
 
+## Try it in under a minute
+
+Use Python 3 (tested on 3.12.16). The core check needs no packages,
+jq or Node. On Windows, substitute `py -3` for `python3` if needed.
+
 ```sh
-python3 -B -m unittest -q
-python3 -B calibration.py | diff -u observed-calibration.json -
-python3 -B byteboundary.py --hex '41 e9 b9 88 f0 9f a6 a4 42' --max-parts 3
-python3 -B byteboundary.py --hex '41 e4 b8' --errors strict --max-parts 3
-python3 -B byteboundary.py --file sample.txt --encoding utf-8 --max-parts 2
+git clone https://github.com/aevumworks/byteboundary.git
+cd byteboundary
+python3 -B byteboundary.py --file examples/utf8.txt --encoding utf-8 --max-parts 3
 ```
 
+The 9-byte [sample](examples/utf8.txt) contains `A鹈🦤B` with no newline.
+Look at `outcomes`: decoding each piece independently changes the text
+in **30 of 37** partitions. The first bad cut, `[2]`, splits 鹈. Keeping
+one decoder across chunks and flushing at EOF (`stream`) gives **0 of 37**.
+
+Replace the path with a short raw excerpt from your own input. If only
+`independent` fails, check whether your code restarts decoding per chunk.
+If only `stream_without_eof` fails, check the final flush. If `stream`
+itself differs, compare with the uncut case and record the runtime and
+codec before blaming the caller. These are controlled comparisons, not
+evidence of how an unobserved application behaves.
+
 ## Exact controls
+
+```sh
+python3 -B -m unittest -q
+python3 -B byteboundary.py --hex "41 e9 b9 88 f0 9f a6 a4 42" --max-parts 3
+python3 -B byteboundary.py --hex "41 e4 b8" --errors strict --max-parts 3
+```
 
 - An original four-code-point UTF-8 string with one three-byte and one
   four-byte character has 37 partitions up to three chunks. Fresh decoders
@@ -53,9 +74,9 @@ not claim error position or partial output equality.
 
 Input is synthetic or a local raw file you choose. The tool runs offline, but
 the JSON includes decoded sample text; redact private text before sharing it.
-Input is limited to 256 KiB, and exhaustive work has a separate bound.
- Pick encoding and
-error policy explicitly; no encoding guessing, network transport,
+The effective input limits for `--max-parts` 1, 2 and 3 are respectively
+256 KiB (uncut only), 6,324 bytes and 431 bytes under the current work
+budget. Pick encoding and error policy explicitly; no encoding guessing, network transport,
 MIME parsing, rewriting, line-ending normalization, escaping, or
 streaming memory/timing measurement. It does not diagnose arbitrary
 applications solely from a corrupt final string. The experiment concerns
@@ -84,12 +105,16 @@ bounded, reproducible, comparable failure audit rather than a new codec.
   the stateful signature-aware decoder. This is a runtime-specific
   whole/stream divergence, not proof someone forgot the flush. Report
   this separate condition before attributing any discordance to chunking.
+  [Jim-Gregor already reported the same incremental-decoder behavior](https://github.com/python/cpython/issues/160309#issuecomment-7513442842).
+  This replay checks that case, **not** the original issue's
+  `codecs.StreamReader.read()` path.
 - **Node TextDecoder:** separate WHATWG calibration enumerates every
   interior single cut (excludes the uncut reference), exercising both
   default BOM removal at stream start and fatal decoding. The counts
   are not expected to match Python's separate codec policies.
 
 ```sh
+python3 -B calibration.py | diff -u observed-calibration.json -
 python3 -B replay_backends.py --jq jq | diff -u observed-backends.json -
 node whatwg-compare.mjs | diff -u observed-whatwg.json -
 ```
