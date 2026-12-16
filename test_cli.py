@@ -91,3 +91,60 @@ class SummaryCliTests(unittest.TestCase):
             self.assertIn("could not read input file", summary.stderr)
             self.assertNotIn("private filename 1f238", summary.stderr)
             self.assertNotIn(str(path), summary.stderr)
+
+    def assert_budget_rejection(self, path, parts, *hints):
+        result = self.run_cli(path, "--max-parts", str(parts), "--summary")
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(result.stdout, "")
+        self.assertIn(f"exhaustive work budget for --max-parts {parts}", result.stderr)
+        for hint in hints:
+            self.assertIn(hint, result.stderr)
+        for secret in (str(path), "private filename 1f238", MARKER):
+            self.assertNotIn(secret, result.stderr)
+
+    def write_utf8_fixture(self, path, size):
+        prefix = (MARKER + "鹈🦤").encode("utf-8")
+        path.write_bytes(prefix + b"x" * (size - len(prefix)))
+
+    def test_two_cut_budget_edge_and_explicit_single_cut_retry(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / FILE_NAME
+            self.write_utf8_fixture(path, 431)
+            accepted, _ = self.report(path, "--max-parts", "3", "--summary")
+            self.assertEqual(accepted["max_parts"], 3)
+            self.assertEqual(accepted["partitions"], 92666)
+            self.write_utf8_fixture(path, 432)
+            self.assert_budget_rejection(path, 3, "limit: 431 bytes",
+                                         "Rerun with --max-parts 2", "not two-cut cases")
+            retried, _ = self.report(path, "--max-parts", "2", "--summary")
+            self.assertEqual(retried["max_parts"], 2)
+            self.assertEqual(retried["partitions"], 432)
+            self.assertEqual(retried["outcomes"]["independent"]["mismatches"], 5)
+
+    def test_single_cut_budget_edge_and_shorter_excerpt_advice(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / FILE_NAME
+            self.write_utf8_fixture(path, 6324)
+            accepted, _ = self.report(path, "--max-parts", "2", "--summary")
+            self.assertEqual(accepted["max_parts"], 2)
+            self.assertEqual(accepted["partitions"], 6324)
+            self.write_utf8_fixture(path, 6325)
+            self.assert_budget_rejection(path, 2, "limit: 6324 bytes", "Use an excerpt")
+            self.assert_budget_rejection(path, 3, "with an excerpt of at most 6324 bytes",
+                                         "To keep two-cut coverage")
+
+    def test_uncut_budget_edge_and_non_budget_error(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / FILE_NAME
+            self.write_utf8_fixture(path, 262144)
+            accepted, _ = self.report(path, "--max-parts", "1", "--summary")
+            self.assertEqual(accepted["max_parts"], 1)
+            self.assertEqual(accepted["partitions"], 1)
+            self.write_utf8_fixture(path, 262145)
+            self.assert_budget_rejection(path, 1, "limit: 262144 bytes",
+                                         "uncut input only; it does not test boundaries")
+            result = self.run_cli(path, "--summary", "--encoding", "private-invalid-encoding")
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("check the encoding or hex syntax", result.stderr)
+            self.assertNotIn("work budget", result.stderr)
+            self.assertNotIn("private-invalid-encoding", result.stderr)

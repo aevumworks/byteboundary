@@ -55,6 +55,23 @@ errors or terminal logs. Share a synthetic example when that metadata is
 sensitive. Without `--summary`, the detailed report is unchanged and may
 contain the full decoded input.
 
+## If a file exceeds the work budget
+
+| `--max-parts` | Partitions tested | Maximum input |
+| --- | --- | ---: |
+| 3 | Uncut, every single cut and every pair of cuts | 431 bytes |
+| 2 (default) | Uncut and every single cut | 6,324 bytes |
+| 1 | Uncut only; no test of chunk boundaries | 262,144 bytes |
+
+The CLI exits with code 2, no JSON report, and a limit for the requested
+mode. It never drops cut coverage automatically. For a 432-byte file,
+choose `--max-parts 2` only if single cuts are enough, or use an excerpt
+of up to 431 bytes to retain two-cut coverage. Above 6,324 bytes, take a
+shorter raw excerpt to test any boundaries. If the source is well-formed,
+choose excerpt endpoints at character boundaries to avoid introducing an
+unintended decoding error. Cut offsets in the report are relative to the
+excerpt.
+
 ## Exact controls
 
 ```sh
@@ -93,9 +110,7 @@ not claim error position or partial output equality.
 
 Input is synthetic or a local raw file you choose. The tool runs offline;
 use `--summary` rather than sharing the default detailed report on private data.
-The effective input limits for `--max-parts` 1, 2 and 3 are respectively
-256 KiB (uncut only), 6,324 bytes and 431 bytes under the current work
-budget. Pick encoding and error policy explicitly; no encoding guessing, network transport,
+Pick encoding and error policy explicitly; no encoding guessing, network transport,
 MIME parsing, rewriting, line-ending normalization, escaping, or
 streaming memory/timing measurement. It does not diagnose arbitrary
 applications solely from a corrupt final string. The experiment concerns

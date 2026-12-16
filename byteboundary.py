@@ -13,6 +13,44 @@ PARTITION_BUDGET = 200_000
 BYTE_WORK_BUDGET = 40_000_000
 MAX_INPUT_BYTES = 256 * 1024
 
+class _WorkBudgetExceeded(ValueError):
+    """Distinguish budget rejection from bad encoding or input syntax."""
+
+def _partition_count(n, max_parts):
+    return sum(comb(max(n-1, 0), i) for i in range(min(max_parts, max(n, 1))))
+
+def _within_budget(n, count):
+    return (n <= MAX_INPUT_BYTES and count <= PARTITION_BUDGET
+            and n * count <= BYTE_WORK_BUDGET)
+
+def _max_input_length(max_parts):
+    # Both partition count and bytes × partitions are nondecreasing in n,
+    # so find the last accepted length using the same predicate as scan().
+    low, high = 0, MAX_INPUT_BYTES
+    while low < high:
+        mid = (low + high + 1) // 2
+        if _within_budget(mid, _partition_count(mid, max_parts)):
+            low = mid
+        else:
+            high = mid - 1
+    return low
+
+def _budget_message(n, max_parts):
+    limit = _max_input_length(max_parts)
+    message = (f"input exceeds the exhaustive work budget for --max-parts {max_parts} "
+               f"(limit: {limit} bytes).")
+    if max_parts == 3:
+        single_cut_limit = _max_input_length(2)
+        if n <= single_cut_limit:
+            message += " Rerun with --max-parts 2 to test single cuts only, not two-cut cases."
+        else:
+            message += (f" For single cuts only, use --max-parts 2 with an excerpt "
+                        f"of at most {single_cut_limit} bytes.")
+        message += f" To keep two-cut coverage, use an excerpt of at most {limit} bytes."
+    else:
+        message += f" Use an excerpt of at most {limit} bytes."
+    return message + " --max-parts 1 checks uncut input only; it does not test boundaries."
+
 def partitions(n,max_parts):
     if type(n) is not int or n<0 or type(max_parts) is not int or not 1<=max_parts<=3:
         raise ValueError("length must be nonnegative; max_parts must be 1..3")
@@ -59,9 +97,9 @@ def scan(data: bytes,encoding="utf-8",errors="replace",max_parts=2):
     if type(max_parts) is not int or not 1<=max_parts<=3:
         raise ValueError("max_parts must be 1..3")
     n=len(data)
-    count=sum(comb(max(n-1,0),i) for i in range(min(max_parts,max(n,1))))
-    if n>MAX_INPUT_BYTES or count>PARTITION_BUDGET or n*count>BYTE_WORK_BUDGET:
-        raise ValueError("input exceeds the exhaustive work budget; pass a shorter workload or fewer parts")
+    count=_partition_count(n,max_parts)
+    if not _within_budget(n,count):
+        raise _WorkBudgetExceeded("input exceeds the exhaustive work budget; pass a shorter workload or fewer parts")
     decoder=codecs.getincrementaldecoder(encoding)
     whole=_observe(lambda:data.decode(encoding,errors))
     outcomes={name:dict(matches=0,mismatches=0,first_mismatch=None)
@@ -120,7 +158,8 @@ def main():
     src.add_argument("--file",type=Path,help="read raw local bytes")
     parser.add_argument("--encoding",default="utf-8")
     parser.add_argument("--errors",choices=sorted(POLICIES),default="replace")
-    parser.add_argument("--max-parts",type=int,choices=[1,2,3],default=2)
+    parser.add_argument("--max-parts",type=int,choices=[1,2,3],default=2,
+                        help="1: uncut only; 2: include single cuts; 3: also include two-cut cases")
     parser.add_argument("--summary", action="store_true",
                         help="omit text, code points and input hash; retains size and cut offsets")
     args=parser.parse_args()
@@ -131,10 +170,12 @@ def main():
         else:
             data=bytes.fromhex(args.hex)
         result=scan(data,args.encoding,args.errors,args.max_parts)
+    except _WorkBudgetExceeded:
+        parser.error(_budget_message(len(data), args.max_parts))
     except OSError as e:
         parser.error("could not read input file" if args.summary else str(e))
     except ValueError as e:
-        parser.error("could not scan input; check the encoding, hex syntax, or work budget"
+        parser.error("could not scan input; check the encoding or hex syntax"
                      if args.summary else str(e))
     print(json.dumps(_summary(result) if args.summary else result,
                      ensure_ascii=True, indent=2, sort_keys=True))
