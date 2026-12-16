@@ -1,2 +1,105 @@
-# byteboundary
-Audit which byte splits change text, and separate decoder state, BOM, and end-of-stream effects.
+# ByteBoundary
+
+**Same bytes. Same encoding. The text changes when you move a chunk boundary.**
+
+ByteBoundary audits raw text inputs *before* line parsing or normalization.
+It enumerates all zero-, one-, or two-cut partitions within a work budget
+and compares three ways to decode them against the same whole-input decoder
+and error policy.
+
+| Implementation pattern | What the control isolates |
+| --- | --- |
+| Fresh decode on each chunk | Loss of decoder state or reapplying the initial BOM policy |
+| One incremental decoder, with a final empty decode | Correct preservation of state plus EOF handling |
+| One incremental decoder, but no EOF flush | Silent omission of the terminal replacement/error |
+
+```sh
+python3 -B -m unittest -q
+python3 -B calibration.py | diff -u observed-calibration.json -
+python3 -B byteboundary.py --hex '41 e9 b9 88 f0 9f a6 a4 42' --max-parts 3
+python3 -B byteboundary.py --hex '41 e4 b8' --errors strict --max-parts 3
+python3 -B byteboundary.py --file sample.txt --encoding utf-8 --max-parts 2
+```
+
+## Exact controls
+
+- An original four-code-point UTF-8 string with one three-byte and one
+  four-byte character has 37 partitions up to three chunks. Fresh decoders
+  disagree in 30; one incremental decoder plus finalization disagrees in
+  zero. For well-formed UTF-8 under the preserving codec and fixed policy,
+  only code-point boundaries are safe. There are three interior boundaries
+  of that kind: `C(3,0)+C(3,1)+C(3,2)=7` matching partitions, independently
+  predicted by counting boundaries.
+- For the incomplete tail `41 e4 b8`, strict whole decoding rejects.
+  Every independent decode also rejects (four partitions; we do not
+  equate error positions), while forgetting EOF on a stateful decoder
+  incorrectly succeeds **four times**. Replacement mode instead needs to
+  emit a final replacement character. The future-ASCII control detects
+  whether the tail was terminal rather than already resolved by later bytes.
+- The ASCII CRLF, literal U+FFFD, mid-stream BOM, UTF-16LE surrogate,
+  and GB18030 fixtures separate different phenomena. Seeing U+FFFD by itself
+  is not proof that transport corrupted text; an original can already
+  contain that valid character.
+
+## How to read the report
+
+The first counterexample minimizes the **number of cuts**, then their
+lexicographic offsets on the fixed input. This is not a claim of shortest
+input bytes. Offsets count bytes from zero, text mismatch offsets count
+Unicode code points, and the disjoint masks show where multiple fault
+models are compatible with the same partition. A policy comparison
+counts strict failure versus acceptance and exact decoded text; it does
+not claim error position or partial output equality.
+
+Input is synthetic or a local raw file you choose. The tool runs offline, but
+the JSON includes decoded sample text; redact private text before sharing it.
+Input is limited to 256 KiB, and exhaustive work has a separate bound.
+ Pick encoding and
+error policy explicitly; no encoding guessing, network transport,
+MIME parsing, rewriting, line-ending normalization, escaping, or
+streaming memory/timing measurement. It does not diagnose arbitrary
+applications solely from a corrupt final string. The experiment concerns
+sanctioned decoder behavior, not any security property.
+[Python incremental decoder contract](https://docs.python.org/3/library/codecs.html#incrementaldecoder-objects)
+and [WHATWG TextDecoder](https://encoding.spec.whatwg.org/#interface-textdecoder)
+already specify the underlying mechanisms. The contribution is a
+bounded, reproducible, comparable failure audit rather than a new codec.
+
+## Production decoder replays
+
+- **jq 1.7:** for a generated, well-formed UTF-8 input ending in
+  `öZ`, the actual `jq -jRs '.'` command preserves bytes with 4093,
+  4095, or 4096 ASCII bytes before it. At 4094 it replaces the single
+  two-byte character with two U+FFFDs. No payload or private messages
+  are needed. This is the known [jq #3389](https://github.com/jqlang/jq/issues/3389)
+  raw-slurp boundary behavior, replayed on the installed version. It was
+  [fixed upstream](https://github.com/jqlang/jq/pull/3421); this is not
+  a claim about the latest release or every jq mode.
+- **CPython 3.12.16:** on the truncated initial BOM prefixes `EF` and
+  `EF BB`, the actual incremental `utf-8-sig` decoder returns empty
+  **even with explicit finalization** under both tested policies, while
+  the whole decoder rejects in strict mode or returns U+FFFD in
+  replace mode. The ordinary UTF-8 decoder agrees with whole decoding
+  when flushed, and a complete `EF BB BF` BOM is correctly skipped by
+  the stateful signature-aware decoder. This is a runtime-specific
+  whole/stream divergence, not proof someone forgot the flush. Report
+  this separate condition before attributing any discordance to chunking.
+- **Node TextDecoder:** separate WHATWG calibration enumerates every
+  interior single cut (excludes the uncut reference), exercising both
+  default BOM removal at stream start and fatal decoding. The counts
+  are not expected to match Python's separate codec policies.
+
+```sh
+python3 -B replay_backends.py --jq jq | diff -u observed-backends.json -
+node whatwg-compare.mjs | diff -u observed-whatwg.json -
+```
+
+Report versions are part of the evidence. A new runtime yielding different
+results is something to investigate, not something the replay hides.
+
+An independent short-input replay (`python3 -B exhaustive_short.py`)
+enumerates every byte string of length zero through two, with every possible
+single cut and the uncut form, under each codec and policy. On CPython
+3.12.16 it gives **6 differences in 525,316 comparisons**, all the two
+truncated BOM prefixes above, counting their applicable partitions and both
+policies. The count is not an estimate of errors in ordinary text.

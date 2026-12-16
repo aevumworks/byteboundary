@@ -1,0 +1,113 @@
+{
+  "records": [
+    {
+      "compared": 131329,
+      "differences": [],
+      "encoding": "utf-8",
+      "errors": "strict"
+    },
+    {
+      "compared": 131329,
+      "differences": [],
+      "encoding": "utf-8",
+      "errors": "replace"
+    },
+    {
+      "compared": 131329,
+      "differences": [
+        {
+          "chunks": [
+            "ef"
+          ],
+          "stream": [
+            true,
+            ""
+          ],
+          "whole": [
+            false,
+            null
+          ]
+        },
+        {
+          "chunks": [
+            "efbb"
+          ],
+          "stream": [
+            true,
+            ""
+          ],
+          "whole": [
+            false,
+            null
+          ]
+        },
+        {
+          "chunks": [
+            "ef",
+            "bb"
+          ],
+          "stream": [
+            true,
+            ""
+          ],
+          "whole": [
+            false,
+            null
+          ]
+        }
+      ],
+      "encoding": "utf-8-sig",
+      "errors": "strict"
+    },
+    {
+      "compared": 131329,
+      "differences": [
+        {
+          "chunks": [
+            "ef"
+          ],
+          "stream": [
+            true,
+            ""
+          ],
+          "whole": [
+            true,
+            "\ufffd"
+          ]
+        },
+        {
+          "chunks": [
+            "efbb"
+          ],
+          "stream": [
+            true,
+            ""
+          ],
+          "whole": [
+            true,
+            "\ufffd"
+          ]
+        },
+        {
+          "chunks": [
+            "ef",
+            "bb"
+          ],
+          "stream": [
+            true,
+            ""
+          ],
+          "whole": [
+            true,
+            "\ufffd"
+          ]
+        }
+      ],
+      "encoding": "utf-8-sig",
+      "errors": "replace"
+    }
+  ],
+  "runtime": "CPython",
+  "total": 525316,
+  "version": "3.12.16"
+}

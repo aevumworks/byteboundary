@@ -1,0 +1,405 @@
+{
+  "ascii_control": {
+    "bytes": 4,
+    "disjoint_masks": {
+      "none": 7
+    },
+    "encoding": "utf-8",
+    "errors": "replace",
+    "max_parts": 3,
+    "outcomes": {
+      "independent": {
+        "first_mismatch": null,
+        "matches": 7,
+        "mismatches": 0
+      },
+      "stream": {
+        "first_mismatch": null,
+        "matches": 7,
+        "mismatches": 0
+      },
+      "stream_without_eof": {
+        "first_mismatch": null,
+        "matches": 7,
+        "mismatches": 0
+      }
+    },
+    "partitions": 7,
+    "sha256": "255e24970eef1cf6a0503f246be4b2ecd25d69bbbeb4073f4abb26d62886f64b",
+    "whole": {
+      "status": "text",
+      "text": "A\r\nB"
+    }
+  },
+  "gb18030_incremental": {
+    "bytes": 8,
+    "disjoint_masks": {
+      "independent": 22,
+      "none": 7
+    },
+    "encoding": "gb18030",
+    "errors": "replace",
+    "max_parts": 3,
+    "outcomes": {
+      "independent": {
+        "first_mismatch": {
+          "cuts": [
+            2
+          ],
+          "difference": {
+            "codepoint_offset": 1,
+            "observed": "U+FFFD",
+            "whole": "U+9E48"
+          },
+          "observed": {
+            "status": "text",
+            "text": "A\ufffd\u812e0\ufffd"
+          }
+        },
+        "matches": 7,
+        "mismatches": 22
+      },
+      "stream": {
+        "first_mismatch": null,
+        "matches": 29,
+        "mismatches": 0
+      },
+      "stream_without_eof": {
+        "first_mismatch": null,
+        "matches": 29,
+        "mismatches": 0
+      }
+    },
+    "partitions": 29,
+    "sha256": "84a04192c2205e85b7120775e007e0bd44cf6d44a117a8511e1054e476de82fa",
+    "whole": {
+      "status": "text",
+      "text": "A\u9e48\ud83e\udda4B"
+    }
+  },
+  "initial_and_internal_bom": {
+    "bytes": 8,
+    "disjoint_masks": {
+      "independent": 25,
+      "none": 4
+    },
+    "encoding": "utf-8-sig",
+    "errors": "replace",
+    "max_parts": 3,
+    "outcomes": {
+      "independent": {
+        "first_mismatch": {
+          "cuts": [
+            1
+          ],
+          "difference": {
+            "codepoint_offset": 0,
+            "observed": "U+FFFD",
+            "whole": "U+0061"
+          },
+          "observed": {
+            "status": "text",
+            "text": "\ufffd\ufffd\ufffda\ufeffb"
+          }
+        },
+        "matches": 4,
+        "mismatches": 25
+      },
+      "stream": {
+        "first_mismatch": null,
+        "matches": 29,
+        "mismatches": 0
+      },
+      "stream_without_eof": {
+        "first_mismatch": null,
+        "matches": 29,
+        "mismatches": 0
+      }
+    },
+    "partitions": 29,
+    "sha256": "ee3c9317a6ef9f77cbd9e3cb8158aee81ec8d631534c75ca547f01538cf6300d",
+    "whole": {
+      "status": "text",
+      "text": "a\ufeffb"
+    }
+  },
+  "literal_replacement": {
+    "bytes": 5,
+    "disjoint_masks": {
+      "independent": 2,
+      "none": 3
+    },
+    "encoding": "utf-8",
+    "errors": "replace",
+    "max_parts": 2,
+    "outcomes": {
+      "independent": {
+        "first_mismatch": {
+          "cuts": [
+            2
+          ],
+          "difference": {
+            "codepoint_offset": 2,
+            "observed": "U+FFFD",
+            "whole": "U+0062"
+          },
+          "observed": {
+            "status": "text",
+            "text": "a\ufffd\ufffd\ufffdb"
+          }
+        },
+        "matches": 3,
+        "mismatches": 2
+      },
+      "stream": {
+        "first_mismatch": null,
+        "matches": 5,
+        "mismatches": 0
+      },
+      "stream_without_eof": {
+        "first_mismatch": null,
+        "matches": 5,
+        "mismatches": 0
+      }
+    },
+    "partitions": 5,
+    "sha256": "05087813392efc16fe8ff448920c6328e53af865df39419436659d9ffda90f7b",
+    "whole": {
+      "status": "text",
+      "text": "a\ufffdb"
+    }
+  },
+  "utf16_astral": {
+    "bytes": 8,
+    "disjoint_masks": {
+      "independent": 25,
+      "none": 4
+    },
+    "encoding": "utf-16-le",
+    "errors": "replace",
+    "max_parts": 3,
+    "outcomes": {
+      "independent": {
+        "first_mismatch": {
+          "cuts": [
+            1
+          ],
+          "difference": {
+            "codepoint_offset": 0,
+            "observed": "U+FFFD",
+            "whole": "U+0041"
+          },
+          "observed": {
+            "status": "text",
+            "text": "\ufffd\u3e00\ua4d8\u42dd\ufffd"
+          }
+        },
+        "matches": 4,
+        "mismatches": 25
+      },
+      "stream": {
+        "first_mismatch": null,
+        "matches": 29,
+        "mismatches": 0
+      },
+      "stream_without_eof": {
+        "first_mismatch": null,
+        "matches": 29,
+        "mismatches": 0
+      }
+    },
+    "partitions": 29,
+    "sha256": "ff0d21dc6b57d10dec1fc979b16887e0420b7dfd21d79cb397f8708d556165ac",
+    "whole": {
+      "status": "text",
+      "text": "A\ud83e\udda4B"
+    }
+  },
+  "utf8_future_ascii_not_eof": {
+    "bytes": 4,
+    "disjoint_masks": {
+      "independent": 3,
+      "none": 4
+    },
+    "encoding": "utf-8",
+    "errors": "replace",
+    "max_parts": 3,
+    "outcomes": {
+      "independent": {
+        "first_mismatch": {
+          "cuts": [
+            2
+          ],
+          "difference": {
+            "codepoint_offset": 2,
+            "observed": "U+FFFD",
+            "whole": "U+0042"
+          },
+          "observed": {
+            "status": "text",
+            "text": "A\ufffd\ufffdB"
+          }
+        },
+        "matches": 4,
+        "mismatches": 3
+      },
+      "stream": {
+        "first_mismatch": null,
+        "matches": 7,
+        "mismatches": 0
+      },
+      "stream_without_eof": {
+        "first_mismatch": null,
+        "matches": 7,
+        "mismatches": 0
+      }
+    },
+    "partitions": 7,
+    "sha256": "98a08d8aee9db628d57b6f54a94335e05be0457f5af760a75d9458070fc89f5f",
+    "whole": {
+      "status": "text",
+      "text": "A\ufffdB"
+    }
+  },
+  "utf8_incomplete_replace": {
+    "bytes": 3,
+    "disjoint_masks": {
+      "independent+stream_without_eof": 2,
+      "stream_without_eof": 2
+    },
+    "encoding": "utf-8",
+    "errors": "replace",
+    "max_parts": 3,
+    "outcomes": {
+      "independent": {
+        "first_mismatch": {
+          "cuts": [
+            2
+          ],
+          "difference": {
+            "codepoint_offset": 2,
+            "observed": "U+FFFD",
+            "whole": null
+          },
+          "observed": {
+            "status": "text",
+            "text": "A\ufffd\ufffd"
+          }
+        },
+        "matches": 2,
+        "mismatches": 2
+      },
+      "stream": {
+        "first_mismatch": null,
+        "matches": 4,
+        "mismatches": 0
+      },
+      "stream_without_eof": {
+        "first_mismatch": {
+          "cuts": [],
+          "difference": {
+            "codepoint_offset": 1,
+            "observed": null,
+            "whole": "U+FFFD"
+          },
+          "observed": {
+            "status": "text",
+            "text": "A"
+          }
+        },
+        "matches": 0,
+        "mismatches": 4
+      }
+    },
+    "partitions": 4,
+    "sha256": "33c840794ad07fdbba9882a959c865994d36b551bc2c72ca92e533de1cd914e6",
+    "whole": {
+      "status": "text",
+      "text": "A\ufffd"
+    }
+  },
+  "utf8_incomplete_strict": {
+    "bytes": 3,
+    "disjoint_masks": {
+      "stream_without_eof": 4
+    },
+    "encoding": "utf-8",
+    "errors": "strict",
+    "max_parts": 3,
+    "outcomes": {
+      "independent": {
+        "first_mismatch": null,
+        "matches": 4,
+        "mismatches": 0
+      },
+      "stream": {
+        "first_mismatch": null,
+        "matches": 4,
+        "mismatches": 0
+      },
+      "stream_without_eof": {
+        "first_mismatch": {
+          "cuts": [],
+          "difference": null,
+          "observed": {
+            "status": "text",
+            "text": "A"
+          }
+        },
+        "matches": 0,
+        "mismatches": 4
+      }
+    },
+    "partitions": 4,
+    "sha256": "33c840794ad07fdbba9882a959c865994d36b551bc2c72ca92e533de1cd914e6",
+    "whole": {
+      "status": "decode_error"
+    }
+  },
+  "utf8_valid": {
+    "bytes": 9,
+    "disjoint_masks": {
+      "independent": 30,
+      "none": 7
+    },
+    "encoding": "utf-8",
+    "errors": "replace",
+    "max_parts": 3,
+    "outcomes": {
+      "independent": {
+        "first_mismatch": {
+          "cuts": [
+            2
+          ],
+          "difference": {
+            "codepoint_offset": 1,
+            "observed": "U+FFFD",
+            "whole": "U+9E48"
+          },
+          "observed": {
+            "status": "text",
+            "text": "A\ufffd\ufffd\ufffd\ud83e\udda4B"
+          }
+        },
+        "matches": 7,
+        "mismatches": 30
+      },
+      "stream": {
+        "first_mismatch": null,
+        "matches": 37,
+        "mismatches": 0
+      },
+      "stream_without_eof": {
+        "first_mismatch": null,
+        "matches": 37,
+        "mismatches": 0
+      }
+    },
+    "partitions": 37,
+    "sha256": "9ccd62aa78f48c6926e1495cdf7899b4e9d64036f2a73f6b60b513b2d0006539",
+    "whole": {
+      "status": "text",
+      "text": "A\u9e48\ud83e\udda4B"
+    }
+  }
+}

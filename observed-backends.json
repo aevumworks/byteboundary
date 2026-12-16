@@ -1,0 +1,635 @@
+{
+  "jq": {
+    "cases": [
+      {
+        "expected_tail": "c3b65a",
+        "observed_tail": "c3b65a",
+        "prefix_bytes": 4093,
+        "preserved": true
+      },
+      {
+        "expected_tail": "c3b65a",
+        "observed_tail": "efbfbdefbfbd5a",
+        "prefix_bytes": 4094,
+        "preserved": false
+      },
+      {
+        "expected_tail": "c3b65a",
+        "observed_tail": "c3b65a",
+        "prefix_bytes": 4095,
+        "preserved": true
+      },
+      {
+        "expected_tail": "c3b65a",
+        "observed_tail": "c3b65a",
+        "prefix_bytes": 4096,
+        "preserved": true
+      }
+    ],
+    "version": "jq-1.7"
+  },
+  "python": {
+    "backend": "CPython",
+    "cases": [
+      {
+        "audit": {
+          "bytes": 1,
+          "disjoint_masks": {
+            "stream_without_eof": 1
+          },
+          "encoding": "utf-8",
+          "errors": "strict",
+          "max_parts": 2,
+          "outcomes": {
+            "independent": {
+              "first_mismatch": null,
+              "matches": 1,
+              "mismatches": 0
+            },
+            "stream": {
+              "first_mismatch": null,
+              "matches": 1,
+              "mismatches": 0
+            },
+            "stream_without_eof": {
+              "first_mismatch": {
+                "cuts": [],
+                "difference": null,
+                "observed": {
+                  "status": "text",
+                  "text": ""
+                }
+              },
+              "matches": 0,
+              "mismatches": 1
+            }
+          },
+          "partitions": 1,
+          "sha256": "4d4d75d742863ab9656f3d5f76dff8589c3922e95a24ea6812157ffe4aaa3b6b",
+          "whole": {
+            "status": "decode_error"
+          }
+        },
+        "hex": "ef"
+      },
+      {
+        "audit": {
+          "bytes": 1,
+          "disjoint_masks": {
+            "stream_without_eof": 1
+          },
+          "encoding": "utf-8",
+          "errors": "replace",
+          "max_parts": 2,
+          "outcomes": {
+            "independent": {
+              "first_mismatch": null,
+              "matches": 1,
+              "mismatches": 0
+            },
+            "stream": {
+              "first_mismatch": null,
+              "matches": 1,
+              "mismatches": 0
+            },
+            "stream_without_eof": {
+              "first_mismatch": {
+                "cuts": [],
+                "difference": {
+                  "codepoint_offset": 0,
+                  "observed": null,
+                  "whole": "U+FFFD"
+                },
+                "observed": {
+                  "status": "text",
+                  "text": ""
+                }
+              },
+              "matches": 0,
+              "mismatches": 1
+            }
+          },
+          "partitions": 1,
+          "sha256": "4d4d75d742863ab9656f3d5f76dff8589c3922e95a24ea6812157ffe4aaa3b6b",
+          "whole": {
+            "status": "text",
+            "text": "\ufffd"
+          }
+        },
+        "hex": "ef"
+      },
+      {
+        "audit": {
+          "bytes": 1,
+          "disjoint_masks": {
+            "stream+stream_without_eof": 1
+          },
+          "encoding": "utf-8-sig",
+          "errors": "strict",
+          "max_parts": 2,
+          "outcomes": {
+            "independent": {
+              "first_mismatch": null,
+              "matches": 1,
+              "mismatches": 0
+            },
+            "stream": {
+              "first_mismatch": {
+                "cuts": [],
+                "difference": null,
+                "observed": {
+                  "status": "text",
+                  "text": ""
+                }
+              },
+              "matches": 0,
+              "mismatches": 1
+            },
+            "stream_without_eof": {
+              "first_mismatch": {
+                "cuts": [],
+                "difference": null,
+                "observed": {
+                  "status": "text",
+                  "text": ""
+                }
+              },
+              "matches": 0,
+              "mismatches": 1
+            }
+          },
+          "partitions": 1,
+          "sha256": "4d4d75d742863ab9656f3d5f76dff8589c3922e95a24ea6812157ffe4aaa3b6b",
+          "whole": {
+            "status": "decode_error"
+          }
+        },
+        "hex": "ef"
+      },
+      {
+        "audit": {
+          "bytes": 1,
+          "disjoint_masks": {
+            "stream+stream_without_eof": 1
+          },
+          "encoding": "utf-8-sig",
+          "errors": "replace",
+          "max_parts": 2,
+          "outcomes": {
+            "independent": {
+              "first_mismatch": null,
+              "matches": 1,
+              "mismatches": 0
+            },
+            "stream": {
+              "first_mismatch": {
+                "cuts": [],
+                "difference": {
+                  "codepoint_offset": 0,
+                  "observed": null,
+                  "whole": "U+FFFD"
+                },
+                "observed": {
+                  "status": "text",
+                  "text": ""
+                }
+              },
+              "matches": 0,
+              "mismatches": 1
+            },
+            "stream_without_eof": {
+              "first_mismatch": {
+                "cuts": [],
+                "difference": {
+                  "codepoint_offset": 0,
+                  "observed": null,
+                  "whole": "U+FFFD"
+                },
+                "observed": {
+                  "status": "text",
+                  "text": ""
+                }
+              },
+              "matches": 0,
+              "mismatches": 1
+            }
+          },
+          "partitions": 1,
+          "sha256": "4d4d75d742863ab9656f3d5f76dff8589c3922e95a24ea6812157ffe4aaa3b6b",
+          "whole": {
+            "status": "text",
+            "text": "\ufffd"
+          }
+        },
+        "hex": "ef"
+      },
+      {
+        "audit": {
+          "bytes": 2,
+          "disjoint_masks": {
+            "stream_without_eof": 2
+          },
+          "encoding": "utf-8",
+          "errors": "strict",
+          "max_parts": 2,
+          "outcomes": {
+            "independent": {
+              "first_mismatch": null,
+              "matches": 2,
+              "mismatches": 0
+            },
+            "stream": {
+              "first_mismatch": null,
+              "matches": 2,
+              "mismatches": 0
+            },
+            "stream_without_eof": {
+              "first_mismatch": {
+                "cuts": [],
+                "difference": null,
+                "observed": {
+                  "status": "text",
+                  "text": ""
+                }
+              },
+              "matches": 0,
+              "mismatches": 2
+            }
+          },
+          "partitions": 2,
+          "sha256": "f257f0501a5e137710e26f1c35ddd32ce2b5752f20274a648cb6d0347849a5a9",
+          "whole": {
+            "status": "decode_error"
+          }
+        },
+        "hex": "efbb"
+      },
+      {
+        "audit": {
+          "bytes": 2,
+          "disjoint_masks": {
+            "independent+stream_without_eof": 1,
+            "stream_without_eof": 1
+          },
+          "encoding": "utf-8",
+          "errors": "replace",
+          "max_parts": 2,
+          "outcomes": {
+            "independent": {
+              "first_mismatch": {
+                "cuts": [
+                  1
+                ],
+                "difference": {
+                  "codepoint_offset": 1,
+                  "observed": "U+FFFD",
+                  "whole": null
+                },
+                "observed": {
+                  "status": "text",
+                  "text": "\ufffd\ufffd"
+                }
+              },
+              "matches": 1,
+              "mismatches": 1
+            },
+            "stream": {
+              "first_mismatch": null,
+              "matches": 2,
+              "mismatches": 0
+            },
+            "stream_without_eof": {
+              "first_mismatch": {
+                "cuts": [],
+                "difference": {
+                  "codepoint_offset": 0,
+                  "observed": null,
+                  "whole": "U+FFFD"
+                },
+                "observed": {
+                  "status": "text",
+                  "text": ""
+                }
+              },
+              "matches": 0,
+              "mismatches": 2
+            }
+          },
+          "partitions": 2,
+          "sha256": "f257f0501a5e137710e26f1c35ddd32ce2b5752f20274a648cb6d0347849a5a9",
+          "whole": {
+            "status": "text",
+            "text": "\ufffd"
+          }
+        },
+        "hex": "efbb"
+      },
+      {
+        "audit": {
+          "bytes": 2,
+          "disjoint_masks": {
+            "stream+stream_without_eof": 2
+          },
+          "encoding": "utf-8-sig",
+          "errors": "strict",
+          "max_parts": 2,
+          "outcomes": {
+            "independent": {
+              "first_mismatch": null,
+              "matches": 2,
+              "mismatches": 0
+            },
+            "stream": {
+              "first_mismatch": {
+                "cuts": [],
+                "difference": null,
+                "observed": {
+                  "status": "text",
+                  "text": ""
+                }
+              },
+              "matches": 0,
+              "mismatches": 2
+            },
+            "stream_without_eof": {
+              "first_mismatch": {
+                "cuts": [],
+                "difference": null,
+                "observed": {
+                  "status": "text",
+                  "text": ""
+                }
+              },
+              "matches": 0,
+              "mismatches": 2
+            }
+          },
+          "partitions": 2,
+          "sha256": "f257f0501a5e137710e26f1c35ddd32ce2b5752f20274a648cb6d0347849a5a9",
+          "whole": {
+            "status": "decode_error"
+          }
+        },
+        "hex": "efbb"
+      },
+      {
+        "audit": {
+          "bytes": 2,
+          "disjoint_masks": {
+            "independent+stream+stream_without_eof": 1,
+            "stream+stream_without_eof": 1
+          },
+          "encoding": "utf-8-sig",
+          "errors": "replace",
+          "max_parts": 2,
+          "outcomes": {
+            "independent": {
+              "first_mismatch": {
+                "cuts": [
+                  1
+                ],
+                "difference": {
+                  "codepoint_offset": 1,
+                  "observed": "U+FFFD",
+                  "whole": null
+                },
+                "observed": {
+                  "status": "text",
+                  "text": "\ufffd\ufffd"
+                }
+              },
+              "matches": 1,
+              "mismatches": 1
+            },
+            "stream": {
+              "first_mismatch": {
+                "cuts": [],
+                "difference": {
+                  "codepoint_offset": 0,
+                  "observed": null,
+                  "whole": "U+FFFD"
+                },
+                "observed": {
+                  "status": "text",
+                  "text": ""
+                }
+              },
+              "matches": 0,
+              "mismatches": 2
+            },
+            "stream_without_eof": {
+              "first_mismatch": {
+                "cuts": [],
+                "difference": {
+                  "codepoint_offset": 0,
+                  "observed": null,
+                  "whole": "U+FFFD"
+                },
+                "observed": {
+                  "status": "text",
+                  "text": ""
+                }
+              },
+              "matches": 0,
+              "mismatches": 2
+            }
+          },
+          "partitions": 2,
+          "sha256": "f257f0501a5e137710e26f1c35ddd32ce2b5752f20274a648cb6d0347849a5a9",
+          "whole": {
+            "status": "text",
+            "text": "\ufffd"
+          }
+        },
+        "hex": "efbb"
+      },
+      {
+        "audit": {
+          "bytes": 3,
+          "disjoint_masks": {
+            "independent": 2,
+            "none": 1
+          },
+          "encoding": "utf-8",
+          "errors": "strict",
+          "max_parts": 2,
+          "outcomes": {
+            "independent": {
+              "first_mismatch": {
+                "cuts": [
+                  1
+                ],
+                "difference": null,
+                "observed": {
+                  "status": "decode_error"
+                }
+              },
+              "matches": 1,
+              "mismatches": 2
+            },
+            "stream": {
+              "first_mismatch": null,
+              "matches": 3,
+              "mismatches": 0
+            },
+            "stream_without_eof": {
+              "first_mismatch": null,
+              "matches": 3,
+              "mismatches": 0
+            }
+          },
+          "partitions": 3,
+          "sha256": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+          "whole": {
+            "status": "text",
+            "text": "\ufeff"
+          }
+        },
+        "hex": "efbbbf"
+      },
+      {
+        "audit": {
+          "bytes": 3,
+          "disjoint_masks": {
+            "independent": 2,
+            "none": 1
+          },
+          "encoding": "utf-8",
+          "errors": "replace",
+          "max_parts": 2,
+          "outcomes": {
+            "independent": {
+              "first_mismatch": {
+                "cuts": [
+                  1
+                ],
+                "difference": {
+                  "codepoint_offset": 0,
+                  "observed": "U+FFFD",
+                  "whole": "U+FEFF"
+                },
+                "observed": {
+                  "status": "text",
+                  "text": "\ufffd\ufffd\ufffd"
+                }
+              },
+              "matches": 1,
+              "mismatches": 2
+            },
+            "stream": {
+              "first_mismatch": null,
+              "matches": 3,
+              "mismatches": 0
+            },
+            "stream_without_eof": {
+              "first_mismatch": null,
+              "matches": 3,
+              "mismatches": 0
+            }
+          },
+          "partitions": 3,
+          "sha256": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+          "whole": {
+            "status": "text",
+            "text": "\ufeff"
+          }
+        },
+        "hex": "efbbbf"
+      },
+      {
+        "audit": {
+          "bytes": 3,
+          "disjoint_masks": {
+            "independent": 2,
+            "none": 1
+          },
+          "encoding": "utf-8-sig",
+          "errors": "strict",
+          "max_parts": 2,
+          "outcomes": {
+            "independent": {
+              "first_mismatch": {
+                "cuts": [
+                  1
+                ],
+                "difference": null,
+                "observed": {
+                  "status": "decode_error"
+                }
+              },
+              "matches": 1,
+              "mismatches": 2
+            },
+            "stream": {
+              "first_mismatch": null,
+              "matches": 3,
+              "mismatches": 0
+            },
+            "stream_without_eof": {
+              "first_mismatch": null,
+              "matches": 3,
+              "mismatches": 0
+            }
+          },
+          "partitions": 3,
+          "sha256": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+          "whole": {
+            "status": "text",
+            "text": ""
+          }
+        },
+        "hex": "efbbbf"
+      },
+      {
+        "audit": {
+          "bytes": 3,
+          "disjoint_masks": {
+            "independent": 2,
+            "none": 1
+          },
+          "encoding": "utf-8-sig",
+          "errors": "replace",
+          "max_parts": 2,
+          "outcomes": {
+            "independent": {
+              "first_mismatch": {
+                "cuts": [
+                  1
+                ],
+                "difference": {
+                  "codepoint_offset": 0,
+                  "observed": "U+FFFD",
+                  "whole": null
+                },
+                "observed": {
+                  "status": "text",
+                  "text": "\ufffd\ufffd\ufffd"
+                }
+              },
+              "matches": 1,
+              "mismatches": 2
+            },
+            "stream": {
+              "first_mismatch": null,
+              "matches": 3,
+              "mismatches": 0
+            },
+            "stream_without_eof": {
+              "first_mismatch": null,
+              "matches": 3,
+              "mismatches": 0
+            }
+          },
+          "partitions": 3,
+          "sha256": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+          "whole": {
+            "status": "text",
+            "text": ""
+          }
+        },
+        "hex": "efbbbf"
+      }
+    ],
+    "version": "3.12.16"
+  }
+}

@@ -1,0 +1,253 @@
+{
+  "node": "v24.24.0",
+  "encoding": "utf-8",
+  "ignoreBOM": false,
+  "modes": {
+    "replacement": {
+      "cuts": 35,
+      "totals": {
+        "independent": {
+          "exact": 17,
+          "both_reject": 0,
+          "changed_text": 18,
+          "unexpected_reject": 0,
+          "unexpected_accept": 0
+        },
+        "stream": {
+          "exact": 35,
+          "both_reject": 0,
+          "changed_text": 0,
+          "unexpected_reject": 0,
+          "unexpected_accept": 0
+        },
+        "stream_without_eof": {
+          "exact": 33,
+          "both_reject": 0,
+          "changed_text": 2,
+          "unexpected_reject": 0,
+          "unexpected_accept": 0
+        }
+      },
+      "rows": [
+        {
+          "name": "ascii",
+          "hex": "706c61696e",
+          "cuts": 4,
+          "differences": {
+            "independent": [],
+            "stream": [],
+            "stream_without_eof": []
+          }
+        },
+        {
+          "name": "multilingual",
+          "hex": "41e282ace4b8adf09f98805a",
+          "cuts": 11,
+          "differences": {
+            "independent": [
+              2,
+              3,
+              5,
+              6,
+              8,
+              9,
+              10
+            ],
+            "stream": [],
+            "stream_without_eof": []
+          }
+        },
+        {
+          "name": "initial_bom",
+          "hex": "efbbbf6162",
+          "cuts": 4,
+          "differences": {
+            "independent": [
+              1,
+              2
+            ],
+            "stream": [],
+            "stream_without_eof": []
+          }
+        },
+        {
+          "name": "initial_and_later_bom",
+          "hex": "efbbbf41efbbbf42",
+          "cuts": 7,
+          "differences": {
+            "independent": [
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "stream": [],
+            "stream_without_eof": []
+          }
+        },
+        {
+          "name": "literal_replacement",
+          "hex": "61efbfbd62",
+          "cuts": 4,
+          "differences": {
+            "independent": [
+              2,
+              3
+            ],
+            "stream": [],
+            "stream_without_eof": []
+          }
+        },
+        {
+          "name": "malformed_middle",
+          "hex": "41e28242",
+          "cuts": 3,
+          "differences": {
+            "independent": [
+              2
+            ],
+            "stream": [],
+            "stream_without_eof": []
+          }
+        },
+        {
+          "name": "truncated_tail",
+          "hex": "41e282",
+          "cuts": 2,
+          "differences": {
+            "independent": [
+              2
+            ],
+            "stream": [],
+            "stream_without_eof": [
+              1,
+              2
+            ]
+          }
+        }
+      ]
+    },
+    "fatal": {
+      "cuts": 35,
+      "totals": {
+        "independent": {
+          "exact": 14,
+          "both_reject": 5,
+          "changed_text": 1,
+          "unexpected_reject": 15,
+          "unexpected_accept": 0
+        },
+        "stream": {
+          "exact": 30,
+          "both_reject": 5,
+          "changed_text": 0,
+          "unexpected_reject": 0,
+          "unexpected_accept": 0
+        },
+        "stream_without_eof": {
+          "exact": 30,
+          "both_reject": 3,
+          "changed_text": 0,
+          "unexpected_reject": 0,
+          "unexpected_accept": 2
+        }
+      },
+      "rows": [
+        {
+          "name": "ascii",
+          "hex": "706c61696e",
+          "cuts": 4,
+          "differences": {
+            "independent": [],
+            "stream": [],
+            "stream_without_eof": []
+          }
+        },
+        {
+          "name": "multilingual",
+          "hex": "41e282ace4b8adf09f98805a",
+          "cuts": 11,
+          "differences": {
+            "independent": [
+              2,
+              3,
+              5,
+              6,
+              8,
+              9,
+              10
+            ],
+            "stream": [],
+            "stream_without_eof": []
+          }
+        },
+        {
+          "name": "initial_bom",
+          "hex": "efbbbf6162",
+          "cuts": 4,
+          "differences": {
+            "independent": [
+              1,
+              2
+            ],
+            "stream": [],
+            "stream_without_eof": []
+          }
+        },
+        {
+          "name": "initial_and_later_bom",
+          "hex": "efbbbf41efbbbf42",
+          "cuts": 7,
+          "differences": {
+            "independent": [
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "stream": [],
+            "stream_without_eof": []
+          }
+        },
+        {
+          "name": "literal_replacement",
+          "hex": "61efbfbd62",
+          "cuts": 4,
+          "differences": {
+            "independent": [
+              2,
+              3
+            ],
+            "stream": [],
+            "stream_without_eof": []
+          }
+        },
+        {
+          "name": "malformed_middle",
+          "hex": "41e28242",
+          "cuts": 3,
+          "differences": {
+            "independent": [],
+            "stream": [],
+            "stream_without_eof": []
+          }
+        },
+        {
+          "name": "truncated_tail",
+          "hex": "41e282",
+          "cuts": 2,
+          "differences": {
+            "independent": [],
+            "stream": [],
+            "stream_without_eof": [
+              1,
+              2
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
