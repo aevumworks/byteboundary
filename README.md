@@ -247,3 +247,26 @@ on all 43 zero-, one- and two-code-point strings over six representative
 characters, including U+FFFD and U+FEFF, for three cut limits and all
 three policies: 387 comparisons. This checks the finite control set;
 it is not a benchmark of arbitrary applications.
+
+## Separate line-framing replay: delayed CRLF
+
+Even after correct decoding, line framing can depend on delivery timing.
+In a fixed synthetic Node 24.24.0 PassThrough stream, the same UTF-8 bytes
+for two CRLF-terminated lines produce two line events when written together,
+but three (including an empty line) when CR and LF arrive 250 ms apart
+with the default readline setting. With `crlfDelay: Infinity` the delayed
+case emits two lines; control inputs preserve a genuine empty line and
+two CR-only terminated lines. This is documented
+[readline behavior](https://nodejs.org/api/readline.html#readlinecreateinterfaceoptions),
+not decoder corruption or a Node defect. Infinity is appropriate for a
+byte stream whose protocol defines CRLF as one delimiter, not necessarily
+an interactive terminal that needs time-dependent CR handling.
+
+```sh
+node node-readline-crlf.mjs
+node --test node-readline-crlf.test.mjs
+```
+
+The replay uses only local synthetic input, records exact byte hex and
+line events, and is separate from the exhaustive decoder partition audit.
+No assertion is made about any network protocol or application parser.
