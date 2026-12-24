@@ -163,6 +163,42 @@ single cut and the uncut form, under each codec and policy. On CPython
 truncated BOM prefixes above, counting their applicable partitions and both
 policies. The count is not an estimate of errors in ordinary text.
 
+## Node readable-stream contract, including EOF
+
+A public report of UTF-8 text changing at stream chunk boundaries
+([Gemini CLI #31029](https://github.com/google-gemini/gemini-cli/issues/31029))
+motivated a separate experiment with Node's ordinary in-memory streams.
+It does not run Gemini CLI or exercise a filesystem service. No private
+files, sandbox changes, credentials, or model calls are involved.
+
+```sh
+node node-stream-replay.mjs | diff -u observed-node-stream.json -
+```
+
+Node v24.24.0, nine short synthetic fixtures, every zero-, one- and
+two-cut partition (including uncut): 143 trials. The reference is whole
+`Buffer.toString('utf8')`, preserving BOMs and replacing malformed bytes.
+The [StringDecoder documentation](https://nodejs.org/docs/latest-v24.x/api/string_decoder.html)
+and [Readable.setEncoding documentation](https://nodejs.org/docs/latest-v24.x/api/stream.html#readablesetencodingencoding)
+describe the state-preserving operations used here.
+
+| Method | Mismatches / 143 |
+| --- | ---: |
+| `Buffer.toString` independently on each chunk | 98 |
+| `StringDecoder.write` with `end()` | 0 |
+| `StringDecoder.write` without `end()` | 6 |
+| Actual `PassThrough.setEncoding('utf8')`, collecting through end | 0 |
+| WHATWG `TextDecoder`, `ignoreBOM:true`, with final decode | 0 |
+
+Six no-EOF mismatches occur on truncated terminal sequences, including
+an incomplete initial BOM; complete multilingual text is preserved by
+both finalized stateful approaches. The `ignoreBOM:true` option is needed
+here because the whole Buffer reference retains U+FEFF, unlike the earlier
+WHATWG default-BOM calibration. These are finite synthetic observations,
+not a measured application failure rate, strict-validation guarantee,
+or a universal chunking proof. The real application report already has
+an independently proposed fix; this experiment does not duplicate it.
+
 ## Count partitions exactly for large, well-formed UTF-8 files
 
 The exhaustive audit is necessary for runtime-specific behavior, malformed

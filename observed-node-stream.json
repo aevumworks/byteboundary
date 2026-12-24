@@ -1,0 +1,122 @@
+{
+  "node": "v24.24.0",
+  "reference": "whole Buffer.toString(utf8), replacement policy, BOM preserved",
+  "trials": 143,
+  "mismatches": {
+    "fresh_chunks": 98,
+    "decoder_end": 0,
+    "decoder_no_end": 6,
+    "set_encoding": 0,
+    "whatwg_preserving_bom": 0
+  },
+  "rows": [
+    {
+      "name": "ascii",
+      "bytes": 5,
+      "partitions": 11,
+      "mismatches": {
+        "fresh_chunks": 0,
+        "decoder_end": 0,
+        "decoder_no_end": 0,
+        "set_encoding": 0,
+        "whatwg_preserving_bom": 0
+      }
+    },
+    {
+      "name": "multilingual",
+      "bytes": 12,
+      "partitions": 67,
+      "mismatches": {
+        "fresh_chunks": 56,
+        "decoder_end": 0,
+        "decoder_no_end": 0,
+        "set_encoding": 0,
+        "whatwg_preserving_bom": 0
+      }
+    },
+    {
+      "name": "initial_bom",
+      "bytes": 5,
+      "partitions": 11,
+      "mismatches": {
+        "fresh_chunks": 7,
+        "decoder_end": 0,
+        "decoder_no_end": 0,
+        "set_encoding": 0,
+        "whatwg_preserving_bom": 0
+      }
+    },
+    {
+      "name": "two_boms",
+      "bytes": 8,
+      "partitions": 29,
+      "mismatches": {
+        "fresh_chunks": 22,
+        "decoder_end": 0,
+        "decoder_no_end": 0,
+        "set_encoding": 0,
+        "whatwg_preserving_bom": 0
+      }
+    },
+    {
+      "name": "literal_replacement",
+      "bytes": 5,
+      "partitions": 11,
+      "mismatches": {
+        "fresh_chunks": 7,
+        "decoder_end": 0,
+        "decoder_no_end": 0,
+        "set_encoding": 0,
+        "whatwg_preserving_bom": 0
+      }
+    },
+    {
+      "name": "malformed_middle",
+      "bytes": 4,
+      "partitions": 7,
+      "mismatches": {
+        "fresh_chunks": 3,
+        "decoder_end": 0,
+        "decoder_no_end": 0,
+        "set_encoding": 0,
+        "whatwg_preserving_bom": 0
+      }
+    },
+    {
+      "name": "truncated_tail",
+      "bytes": 3,
+      "partitions": 4,
+      "mismatches": {
+        "fresh_chunks": 2,
+        "decoder_end": 0,
+        "decoder_no_end": 4,
+        "set_encoding": 0,
+        "whatwg_preserving_bom": 0
+      }
+    },
+    {
+      "name": "truncated_bom",
+      "bytes": 2,
+      "partitions": 2,
+      "mismatches": {
+        "fresh_chunks": 1,
+        "decoder_end": 0,
+        "decoder_no_end": 2,
+        "set_encoding": 0,
+        "whatwg_preserving_bom": 0
+      }
+    },
+    {
+      "name": "empty",
+      "bytes": 0,
+      "partitions": 1,
+      "mismatches": {
+        "fresh_chunks": 0,
+        "decoder_end": 0,
+        "decoder_no_end": 0,
+        "set_encoding": 0,
+        "whatwg_preserving_bom": 0
+      }
+    }
+  ]
+}
