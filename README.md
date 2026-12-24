@@ -162,3 +162,52 @@ single cut and the uncut form, under each codec and policy. On CPython
 3.12.16 it gives **6 differences in 525,316 comparisons**, all the two
 truncated BOM prefixes above, counting their applicable partitions and both
 policies. The count is not an estimate of errors in ordinary text.
+
+## Count partitions exactly for large, well-formed UTF-8 files
+
+The exhaustive audit is necessary for runtime-specific behavior, malformed
+bytes, and codec-specific policies. For strictly valid plain UTF-8, the
+fresh-decoder matching count has a simpler closed form. Run:
+
+```sh
+python3 utf8_cut_count.py --file examples/utf8.txt --max-parts 3
+```
+
+Let N be the number of bytes and C the number of Unicode code points.
+A cut between code points preserves the characters under independent
+decoding. A cut inside a character causes strict rejection, removes
+that character with ignore, or emits replacement characters with
+replace. Even splitting an encoded U+FFFD produces multiple replacements.
+Therefore all matching cut sets use only the max(C−1,0) code-point
+boundaries. All cuts use the max(N−1,0) interior byte gaps. For up to
+three parts, sum the binomial coefficients for zero, one and two cuts;
+the difference is the exact independent mismatch count.
+
+The new command validates UTF-8 strictly with bounded-size incremental
+reads, then calculates these counts. It neither enumerates partitions
+nor empirically tests another decoder. It refuses invalid UTF-8,
+including incomplete tails, rather than extrapolating. It treats a
+literal BOM as text (plain UTF-8, not utf-8-sig). It does not predict
+runtime bugs, missing-EOF behavior, or other codecs; use the exhaustive
+audit for those investigations. Its report contains counts, not text,
+hashes or paths. Counts alone are not anonymization.
+
+A real input: the [Chinese SheetRelink README at commit 73fac60](https://github.com/aevumworks/sheetrelink/blob/73fac60b9fdb3a0c2c3b4ffa9a0de21ce84e6d70/README.zh-CN.md)
+(3,254 bytes, 1,545 code points, SHA-256
+`21a291335cb94d8d8649cb1d4c18a1c5d8a628a99405f90b1d9d7b834f61cf21`):
+
+| Coverage | Partitions | Matching | Mismatching |
+| --- | ---: | ---: | ---: |
+| Up to one cut (formula and actual exhaustive replacement decoding agree) | 3,254 | 1,545 | 1,709 |
+| Up to two cuts (formula only; exhaustive budget exceeded) | 5,292,632 | 1,192,741 | 4,099,891 |
+
+A synthetic 900,000-byte input, repeating the example 100,000 times,
+gives exactly 404,999,550,001 possible partitions through two cuts,
+of which 324,999,750,000 mismatch under fresh decoding. The count
+does not depend on iterating that many cases.
+
+The regression independently compares the formula with actual decoding
+on all 43 zero-, one- and two-code-point strings over six representative
+characters, including U+FFFD and U+FEFF, for three cut limits and all
+three policies: 387 comparisons. This checks the finite control set;
+it is not a benchmark of arbitrary applications.
