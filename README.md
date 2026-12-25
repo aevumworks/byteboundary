@@ -313,3 +313,37 @@ Do not treat this as a production streaming implementation or a UI
 rendering result. Grapheme clusters are segmentation units, not font
 glyphs. See [UAX #29](https://www.unicode.org/reports/tr29/) for the
 underlying Unicode segmentation specification.
+
+### Audit a short UTF-8 excerpt of your own
+
+    node grapheme-audit.mjs excerpt.txt 3
+
+The optional final argument selects the maximum number of pieces (1,
+2 or 3; default 2). It tests all code-point partitions of the strictly
+decoded text within that limit. It does not test cuts inside encoded
+bytes: the original byte decoder audit does that. No characters,
+source path or hash are emitted. It compares the ordered grapheme
+segments against the same runtime's whole-text segmentation, not
+against an independent Unicode oracle for arbitrary input.
+
+The report counts tested partitions and mismatches, and records the
+first failing cut offsets in **code points**, starting from zero.
+Exit 0 means no differences found, 1 means at least one difference,
+and 2 means the audit cannot be completed. A literal UTF-8 BOM is
+retained. Inputs are capped at 1,024 bytes and respectively 256, 128
+or 64 code points; exceeding a limit is an error, never silent
+sampling. A one-piece run is only a no-cut control.
+
+A local invented excerpt containing a letter plus combining mark,
+a two-code-point flag and CRLF has six code points and three
+grapheme clusters. With up to three pieces, twelve of sixteen
+partitions change the fresh-chunk segmentation, despite preserving
+all the original code points. The separate original multilingual
+four-code-point sample passes all seven partitions.
+
+    node --test grapheme-audit.test.mjs
+
+The command reads but never changes the supplied file. Counts and
+offsets may be sensitive. This is a diagnostic for the source text
+and runtime selected, not a general guarantee about a UI, streaming
+chunker, or external application.
