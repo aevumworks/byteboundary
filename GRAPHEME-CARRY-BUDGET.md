@@ -50,3 +50,47 @@ consumer needs limits on input chunks and total work too, because
 this example checks pending size after segmentation. A limit
 should make unavailable/incomplete status explicit, not silently
 emit partial clusters and claim equivalent text.
+
+## Reusable bounded audit
+
+```js
+import { auditCarry } from './grapheme-budget-audit.mjs';
+const receipt = auditCarry(['a', '\u0301', 'Z'], {
+  maxPendingUnits: 256,
+  maxWorkUnits: 200000
+});
+console.log(receipt);
+```
+
+The audit checks a declared array of well-formed JavaScript string
+chunks, not arbitrary UTF-8 bytes. It checks chunk count, individual
+chunk length and total source length before segmentation. It
+checks the aggregate UTF-16 units submitted before each call to
+Intl.Segmenter, including the final whole-text reference. The
+pending threshold is checked after each bounded segmentation call;
+a single call can exceed that threshold by the bounded chunk size.
+Limits are explicit in UTF-16 units, not code points or bytes.
+Only a completed audit may report matched true or false. All
+budget-limited outcomes return matched null; malformed input and
+invalid options throw. This is not a streaming output API or a
+hard process-memory/CPU-time guarantee.
+
+Actual Node 24.24.0 / ICU 78.3 unit suite: four tests passed
+with no skips. A separate replay checks against the pinned
+[Unicode 17.0.0 GraphemeBreakTest file](https://www.unicode.org/Public/17.0.0/ucd/auxiliary/GraphemeBreakTest.txt)
+without redistributing its contents:
+
+```sh
+node --test grapheme-budget-audit.test.mjs
+node grapheme-budget-corpus.mjs GraphemeBreakTest.txt
+```
+
+The SHA-256 pinned source is independently parsed as expected
+grapheme sequences. For 766 rows and all uncut, one-cut and
+two-cut code-point partitions (2,592 total), the whole-text
+observations matched the official boundaries, and all 2,592
+bounded carry audits completed with a match. The largest pending
+cluster was 10 UTF-16 units, and the largest aggregate submission
+was 37 units. Two actual runs gave identical results. This
+finite corpus replay does not prove correctness for all input
+strings, tailored segmentation, or future Unicode versions.
