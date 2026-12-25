@@ -347,3 +347,45 @@ The command reads but never changes the supplied file. Counts and
 offsets may be sensitive. This is a diagnostic for the source text
 and runtime selected, not a general guarantee about a UI, streaming
 chunker, or external application.
+
+## Normalizing each chunk can also change the reconstructed text
+
+Even when every cut preserves complete Unicode code points, normalizing
+chunks separately and concatenating them is not generally the same as
+normalizing the whole text. This is a known property of normalization
+forms; see [UAX #15, concatenation of normalized strings](https://www.unicode.org/reports/tr15/#Concatenation).
+
+The independent reference is the official
+[Unicode 17.0.0 NormalizationTest file](https://www.unicode.org/Public/17.0.0/ucd/NormalizationTest.txt)
+(SHA-256
+`5019ffd530751a741900c849c0e010332f142a3612234639bd200b82138a87db`).
+It is not bundled in the repository.
+
+    node normalization-cut-replay.mjs NormalizationTest-17.txt
+
+Node 24.24.0, ICU 78.3, Unicode 17.0. The 20,034 test rows
+contain five input columns each. For each of four forms, all 100,170
+whole-input cases matched the appropriate official comparison column.
+We then evaluated every single interior code-point cut across all
+five columns, including repeated strings (104,877 cuts per form).
+The source-column-only counts are separately retained in the report.
+
+| Form | Independently normalized chunks differ | Concatenation normalized again differs |
+| --- | ---: | ---: |
+| NFC | 60,199 / 104,877 | 0 |
+| NFD | 7,316 / 104,877 | 0 |
+| NFKC | 60,198 / 104,877 | 0 |
+| NFKD | 7,373 / 104,877 | 0 |
+
+For example, an ASCII letter followed by a combining acute accent
+can be split between the base and mark. NFC on the two separate
+pieces may keep both code points, while whole-text NFC composes them.
+This matters if the exact normalized output feeds hashing or identity
+comparison. Normalizing the full concatenation again is a control,
+not a bounded-memory streaming implementation, and may be the wrong
+operation if byte or name preservation is the actual contract.
+The corpus purposefully exercises normalization boundaries; its
+135,086 differences over 419,508 cut/form observations do not
+estimate the rate in ordinary text, and whole-column agreement is
+not full Unicode conformance certification. The tool never changes
+the source file.
