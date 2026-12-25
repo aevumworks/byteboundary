@@ -389,3 +389,47 @@ The corpus purposefully exercises normalization boundaries; its
 estimate the rate in ordinary text, and whole-column agreement is
 not full Unicode conformance certification. The tool never changes
 the source file.
+
+## The opposite direction: encoding JavaScript text chunks
+
+A producer can split a JavaScript string before UTF-8 encoding, even when
+there is no byte decoder involved. A cut between the two UTF-16 code units
+of an emoji changes the bytes when each piece is encoded independently.
+The [WHATWG TextEncoderStream contract](https://encoding.spec.whatwg.org/#interface-textencoderstream)
+preserves a pending high surrogate between writes, unlike independent
+TextEncoder calls.
+
+    node node-text-encoder-stream.mjs
+    node --test node-text-encoder-stream.test.mjs
+
+Actual Node 24.24.0, seven invented strings, every zero-, one- or two-cut
+partition at UTF-16 code-unit boundaries. Reference: whole Buffer UTF-8
+encoding. The source strings, not byte streams, are split in this replay.
+
+| Fixture | Partitions | Independent TextEncoder mismatch | TextEncoderStream mismatch |
+| --- | ---: | ---: | ---: |
+| ASCII | 4 | 0 | 0 |
+| Mixed Chinese and emoji | 11 | 4 | 0 |
+| Two emoji | 7 | 5 | 0 |
+| Literal replacement plus emoji | 7 | 3 | 0 |
+| Literal BOM plus emoji | 7 | 3 | 0 |
+| Isolated surrogates plus emoji | 11 | 4 | 0 |
+| Terminal high surrogate | 2 | 0 | 0 |
+| Total | 49 | 19 | 0 |
+
+All 19 mismatches coincide with a cut inside a surrogate pair. The
+separate regression tests all 49 short concatenations over a small
+alphabet (including isolated surrogates), plus empty intervening chunks
+and terminal-surrogate finalization. The native stream is read
+concurrently with writes to respect backpressure.
+
+For applications that render streamed text and independently encode the
+same pieces for persistence, hashing or forwarding, compare the delivered
+bytes rather than only the joined JavaScript string. This complements
+the earlier [UTF-16LE decoder emission experiment](UTF16-EMISSIONS.md):
+the source here is already JavaScript text. Isolated surrogates are
+replaced in the whole reference too, so agreement is **not** proof of
+lossless preservation of malformed UTF-16. For a contract requiring
+only valid Unicode strings, validate that separately. These are finite
+API behavior controls, not an estimate of application failures or
+an upstream bug report.
