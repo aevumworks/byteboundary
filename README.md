@@ -270,3 +270,46 @@ node --test node-readline-crlf.test.mjs
 The replay uses only local synthetic input, records exact byte hex and
 line events, and is separate from the exhaustive decoder partition audit.
 No assertion is made about any network protocol or application parser.
+
+## Correct UTF-8 decoding does not establish correct grapheme segmentation
+
+A downstream text processor may start a fresh grapheme segmenter for
+each already-decoded chunk. All code points and their order may be
+preserved while the resulting user-perceived character boundaries change.
+
+Use the official [Unicode 17.0.0 grapheme break test file](https://www.unicode.org/Public/17.0.0/ucd/auxiliary/GraphemeBreakTest.txt)
+locally (SHA-256
+`e2d134d2c52919bace503ebb6a551c1855fe1a1faec18478c78fff254a1793ec`):
+
+    node grapheme-cut-replay.mjs GraphemeBreakTest-17.txt
+
+The replay does not bundle the upstream test file. Node 24.24.0 with
+ICU 78.3/Unicode 17.0, `Intl.Segmenter('en', {granularity:'grapheme'})`,
+matched all 766 whole-text reference rows. Then every interior
+code-point position, and every pair of such positions, is used as a cut.
+The concatenated code-point sequence is identical in each test.
+
+| Cuts | Partitions | Fresh per-chunk segmentation mismatches | Carry-last mismatches |
+| --- | ---: | ---: | ---: |
+| 0 | 766 | 0 | 0 |
+| 1 | 1,224 | 599 | 0 |
+| 2 | 602 | 539 | 0 |
+
+Across all 2,592 partitions, the independent prediction based on the
+official break markers disagreed with the actual fresh-chunk mismatch
+indicator zero times: the mismatch occurred precisely when at least
+one cut was inside an official cluster. This is a finite corpus result,
+not a general proof of every tailored grapheme algorithm.
+
+The experimental carry-last control re-segments the concatenation of
+the pending last cluster and the next chunk, emits all but the new last
+cluster, and flushes that pending cluster at EOF. It passed all these
+short cases (maximum 14 code points); it is not guaranteed for other
+data or implementations, and pending memory is not bounded by a
+constant number of code points. For example, a separate synthetic base
+letter followed by 4,096 combining acute marks formed one cluster of
+4,097 code points (8,193 UTF-8 bytes) on this runtime.
+Do not treat this as a production streaming implementation or a UI
+rendering result. Grapheme clusters are segmentation units, not font
+glyphs. See [UAX #29](https://www.unicode.org/reports/tr29/) for the
+underlying Unicode segmentation specification.
