@@ -472,3 +472,11 @@ Optional replay dependencies: `httpx==0.28.1`, `httpx-sse==0.4.3`.
 This checks the actual installed synchronous and asynchronous response
 parsers on trusted synthetic chunks, not real network transport, reconnection,
 application tool completion, cancellation, or production failure rates.
+
+### CSV field preservation after decoding
+
+[CSV line-source replay](CSV-LINE-REPLAY.md) compares the actual Python
+CSV parser on identical decoded text under different line-source
+policies. All 2,211 byte-cut layouts preserve the authored fields when
+stream state and physical line endings are retained; generic newline
+translation can still change a field without changing row count.
