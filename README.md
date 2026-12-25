@@ -433,3 +433,42 @@ lossless preservation of malformed UTF-16. For a contract requiring
 only valid Unicode strings, validate that separately. These are finite
 API behavior controls, not an estimate of application failures or
 an upstream bug report.
+
+## SSE delivery is a separate boundary from decoding text or parsing JSON
+
+An actual in-memory response replay with HTTPX 0.28.1 and HTTPX-SSE 0.4.3
+checks a two-event UTF-8 fixture containing a Chinese character, emoji,
+Unicode NEL (U+0085), line separator (U+2028), CRLF and multiline data.
+For each of six suffixes, try every possible two-chunk byte cut, including
+cuts inside multibyte characters and CRLF. No live server or AI API is used.
+
+| Final data line ending | Sync/async byte cuts each | Final event dispatched |
+| --- | ---: | --- |
+| EOF directly after complete JSON | 96 | no |
+| Single LF | 97 | no |
+| LF LF | 98 | yes |
+| CRLF CR | 99 | yes |
+| CRLF CRLF | 100 | yes |
+| CR CR | 98 | yes |
+
+All 588 sync and 588 async cases preserve the first completed event,
+including both Unicode separator characters, and agree with the fixture's
+independent expected final-event membership. A complete JSON value on the
+last data line is not enough to conclude that an SSE event was dispatched.
+
+A separate negative control reads the complete same stream via HTTPX's
+**general-purpose** `response.iter_lines()`. Its Unicode line splitting
+separates NEL and U+2028, introducing an extra empty line inside the first
+SSE data field in all 100 two-chunk layouts. Correct Unicode decoding
+alone therefore cannot make a generic line reader a protocol-specific SSE
+parser. These are distinct delimiter contracts, not a reported HTTPX
+or HTTPX-SSE bug.
+
+```sh
+python -m unittest test_sse_boundary -v
+```
+
+Optional replay dependencies: `httpx==0.28.1`, `httpx-sse==0.4.3`.
+This checks the actual installed synchronous and asynchronous response
+parsers on trusted synthetic chunks, not real network transport, reconnection,
+application tool completion, cancellation, or production failure rates.
