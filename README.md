@@ -581,3 +581,57 @@ per-write output to 8 Mi code units. On refusal discard partial output
 from the run. These finite controls establish replacement behavior
 for the selected native cases, not general regex, normalization,
 privacy filtering, Unicode well-formedness, or application accuracy.
+
+## Streaming Base64: complete transport does not imply complete binary payload
+
+When an existing service streams **one continuous standard Base64 string**,
+network chunk boundaries need not align with its four-character quanta.
+Decoding each chunk independently with native Node `Buffer.from(chunk,
+"base64")` may silently lose or change binary bytes even when every ASCII
+character reaches the receiver. For separately encoded independent
+messages, use their actual message boundaries instead.
+
+```sh
+node base64-cut-replay.mjs
+node --test stream-base64.test.mjs
+```
+
+On Node 24.24.0, ten deterministic binary fixtures of 0–9 bytes were
+encoded using native Buffer. We enumerated every partition of the
+resulting short ASCII strings:
+
+| Method | Layouts | Incorrect decoded bytes |
+| --- | ---: | ---: |
+| Decode each chunk independently | 6,553 | 6,503 |
+| Stateful strict decoder | 6,553 | 0 |
+
+The reusable [Base64DecodeStream](stream-base64.mjs) retains at most
+three ASCII characters between calls. Use `write(chunk)` for each
+chunk and require a successful `finish()` before accepting the complete
+payload; the decoded prefixes returned earlier are provisional.
+
+```js
+import { Base64DecodeStream } from "./stream-base64.mjs";
+const decoder = new Base64DecodeStream();
+const decoded = Buffer.concat([
+  decoder.write("Y"),
+  decoder.write("WJj"),
+  decoder.finish()
+]);
+console.log(decoded.toString("utf8")); // abc
+```
+
+The strict profile supports the standard alphabet, complete quanta and
+canonical required final padding. It rejects nonzero unused pad bits,
+incomplete final groups, whitespace, URL-safe spelling, and extra data
+after padding. This intentionally differs from permissive native Buffer
+decoding. All 65,792 canonical padded terminal quanta (one- or two-byte
+payloads) were accepted; all 200,448 otherwise identical nonzero
+unused-bit alternatives were rejected. Four chunk widths on a separate
+256 KiB+2-byte fixture reproduced the source exactly, with at most
+three retained characters and explicit empty chunks.
+
+These are bounded synthetic byte-level checks, not a proof of any
+particular service's framing, payload completeness, digest authenticity,
+network performance, or model audio behavior. Stage and validate the
+whole decoded payload when partial bytes cannot be safely consumed.
