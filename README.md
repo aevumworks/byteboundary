@@ -534,3 +534,50 @@ output of that run; the stream closes and cannot be reused. Locale-
 sensitive mapping, case folding, title casing, normalization and
 UTF-16 surrogate-pair repair are separate problems and not implemented
 here. This does not replace a full Unicode casing library.
+
+### Literal replacement across chunk boundaries
+
+A decoded chunk can split a multicharacter delimiter even when no byte
+decoding error occurs. Independently replacing a marker in each chunk
+can miss a match, and overlapping patterns make buffering only the
+last character insufficient.
+
+```js
+import { LiteralReplaceStream } from "./stream-literal-replace.mjs";
+const stream = new LiteralReplaceStream("END", "!");
+const result = stream.write("aE") + stream.write("N") +
+               stream.write("Db") + stream.finish();
+// a!b
+```
+
+The stream implements nonoverlapping literal JavaScript replacement
+on UTF-16 code units, equivalent to
+`whole.replaceAll(search, () => replacement)` for accepted inputs.
+It retains at most search.length - 1 logical pending code units; use
+finish once to emit a partial final marker. The replacement is literal
+(including dollar signs), not a regular expression or substitution
+template. It deliberately works at JavaScript code-unit boundaries,
+including split surrogate pairs, and is not a Unicode decoder.
+Caller must decode bytes before using it and handle outgoing encoding
+separately. The pending length is not a heap or performance measurement.
+
+```sh
+node literal-replace-replay.mjs
+node --test literal-replace-stream.test.mjs
+```
+
+Actual Node 24.24.0: 781 authored input strings of length 0–4 over
+five tokens (a, b, dodo emoji and its two individual surrogate code
+units), six literal search/replacement pairs and all code-unit
+partitions of each string. Across 67,866 combinations, independent
+chunk replacement differed from the native whole-string callback in
+7,013; the stateful stream differed in zero. Explicit controls cover
+overlap, dollar literals, replacement containing its own search,
+split surrogate pairs, truncated final markers and empty replacement.
+A long marker retains 4,095 logical units of context, not the entire
+input. The nonempty search and the replacement are each bounded to
+4,096 units (empty replacement is allowed); write chunks to 65,536 units and
+per-write output to 8 Mi code units. On refusal discard partial output
+from the run. These finite controls establish replacement behavior
+for the selected native cases, not general regex, normalization,
+privacy filtering, Unicode well-formedness, or application accuracy.
