@@ -1,5 +1,7 @@
 # ByteBoundary
 
+[![Text boundary verification](https://github.com/aevumworks/byteboundary/actions/workflows/verify.yml/badge.svg)](https://github.com/aevumworks/byteboundary/actions/workflows/verify.yml)
+
 **Same bytes. Same encoding. The text changes when you move a chunk boundary.**
 
 ByteBoundary audits raw text inputs *before* line parsing or normalization.
@@ -30,6 +32,7 @@ A separate Linux job downloads the official pinned Unicode 15.0 source,
 checks its SHA-256 and the native database version, then requires the
 complete conformance replay to equal the archived zero-mismatch results.
 Network/source unavailability prevents that evidence from being claimed.
+[Hosted evidence](https://github.com/aevumworks/byteboundary/actions/runs/51998696115): Linux and Windows each executed 37/39 Python tests (two declared optional skips), all seven new required tests without skips, all 28 Node tests, and the million-byte replay. The separate Unicode 15 job completed 576,086 cuts with no mismatches.
 
 ## Try it in under a minute
 
