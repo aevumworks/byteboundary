@@ -26,13 +26,15 @@ jobs:
         with:
           python-version: '3.12'
       - name: Python offline suite (only declared optional SSE skips)
-        run: python -S -B -c "import unittest; r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover('.')); expected={'test_sse_boundary.SSEBoundaryTests.test_general_httpx_line_reader_has_different_delimiter_contract','test_sse_boundary.SSEBoundaryTests.test_sync_and_async_every_two_chunk_cut'}; assert r.wasSuccessful() and r.testsRun >= 43 and {t.id() for t,_ in r.skipped} == expected; print('Only the two explicitly optional SSE fixtures skipped')"
+        run: python -S -B -c "import unittest; r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover('.')); expected={'test_sse_boundary.SSEBoundaryTests.test_general_httpx_line_reader_has_different_delimiter_contract','test_sse_boundary.SSEBoundaryTests.test_sync_and_async_every_two_chunk_cut'}; assert r.wasSuccessful() and r.testsRun >= 44 and {t.id() for t,_ in r.skipped} == expected; print('Only the two explicitly optional SSE fixtures skipped')"
       - name: Require native composition, decomposition and digest tests
-        run: python -S -B -c "import unittest; r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromNames(['test_stream_decompose','test_decomposition_digest','test_stream_compose'])); assert r.wasSuccessful() and r.testsRun >= 11 and not r.skipped"
+        run: python -S -B -c "import unittest; r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromNames(['test_stream_decompose','test_decomposition_digest','test_stream_compose'])); assert r.wasSuccessful() and r.testsRun >= 12 and not r.skipped"
       - name: Node offline suite
         run: node --test *.test.mjs
       - name: Verify million-byte delivery replay
         run: python -B -c "import json,pathlib; from decomposition_digest_replay import replay; r=replay(); assert r==json.loads(pathlib.Path('observed-decomposition-digest.json').read_text()); print(json.dumps(r))"
+      - name: Verify composed million-byte delivery replay
+        run: python -B -c "import json,pathlib; from composition_digest_replay import replay; r=replay(); assert r==json.loads(pathlib.Path('observed-composition-digest.json').read_text()); print(json.dumps(r))"
   unicode15:
     name: Unicode 15 pinned conformance
     runs-on: ubuntu-latest

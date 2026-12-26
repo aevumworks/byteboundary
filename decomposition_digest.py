@@ -1,4 +1,4 @@
-"""Compare raw and NFD/NFKD UTF-8 digests with bounded streaming and finalization."""
+"""Compare raw and explicitly normalized UTF-8 digests with bounded streaming and finalization."""
 import argparse
 import codecs
 import hashlib
@@ -9,6 +9,7 @@ import stat
 import sys
 import unicodedata
 from stream_decompose import DecompositionStream
+from stream_compose import CompositionStream
 
 MAX_INPUT=64*1024*1024
 MAX_OUTPUT=256*1024*1024
@@ -17,14 +18,30 @@ MAX_CARRY=65_536
 
 
 def receipt(chunks, *, form, max_input=MAX_INPUT, max_output=MAX_OUTPUT,
-            max_nonstarters=4096):
+            max_nonstarters=None,max_retained_scalars=None):
     """Return nothing until the entire scalar input and normalization are finalized."""
-    for value,limit in ((max_input,MAX_INPUT),(max_output,MAX_OUTPUT),
-                        (max_nonstarters,MAX_CARRY)):
+    for value,limit in ((max_input,MAX_INPUT),(max_output,MAX_OUTPUT)):
         if type(value) is not int or not 0<=value<=limit:
             raise ValueError("invalid budget")
     decoder=codecs.getincrementaldecoder("utf-8")(errors="strict")
-    normal=DecompositionStream(form,max_nonstarters)
+    if form in ("NFD","NFKD"):
+        if max_retained_scalars is not None:
+            raise ValueError("retained scalar budget is for NFC/NFKC only")
+        budget=4096 if max_nonstarters is None else max_nonstarters
+        if type(budget) is not int or not 0<=budget<=MAX_CARRY:
+            raise ValueError("invalid nonstarter budget")
+        normal=DecompositionStream(form,budget)
+        carry_key="max_retained_nonstarters"
+    elif form in ("NFC","NFKC"):
+        if max_nonstarters is not None:
+            raise ValueError("nonstarter budget is for NFD/NFKD only")
+        budget=4096 if max_retained_scalars is None else max_retained_scalars
+        if type(budget) is not int or not 1<=budget<=MAX_CARRY:
+            raise ValueError("invalid retained scalar budget")
+        normal=CompositionStream(form,budget)
+        carry_key="max_retained_scalars"
+    else:
+        raise ValueError("unsupported normalization form")
     original,normalized=hashlib.sha256(),hashlib.sha256()
     in_bytes=out_bytes=0
 
@@ -47,7 +64,7 @@ def receipt(chunks, *, form, max_input=MAX_INPUT, max_output=MAX_OUTPUT,
     update(normal.finish())
     return {"raw_bytes":in_bytes,"raw_sha256":original.hexdigest(),
             "normalized_bytes":out_bytes,"normalized_sha256":normalized.hexdigest(),
-            "max_retained_nonstarters":normal.max_pending,"form":form,
+            carry_key:normal.max_pending,"form":form,
             "unicode_database":unicodedata.unidata_version,"complete":True}
 
 
@@ -79,15 +96,16 @@ def compare(a,b):
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("reference",type=Path);p.add_argument("delivery",type=Path)
-    p.add_argument("--form",choices=("NFD","NFKD"),required=True)
+    p.add_argument("--form",choices=("NFD","NFKD","NFC","NFKC"),required=True)
     p.add_argument("--chunk-bytes",type=int,default=65536)
     p.add_argument("--max-input",type=int,default=MAX_INPUT)
     p.add_argument("--max-output",type=int,default=MAX_OUTPUT)
-    p.add_argument("--max-nonstarters",type=int,default=4096)
+    p.add_argument("--max-nonstarters",type=int,help="NFD/NFKD nonstarter carry limit (default 4096)")
+    p.add_argument("--max-retained-scalars",type=int,help="NFC/NFKC decomposed scalar carry limit (default 4096)")
     a=p.parse_args(argv)
     try:
         options=dict(form=a.form,max_input=a.max_input,max_output=a.max_output,
-                     max_nonstarters=a.max_nonstarters)
+                     max_nonstarters=a.max_nonstarters,max_retained_scalars=a.max_retained_scalars)
         result=compare(file_receipt(a.reference,a.chunk_bytes,**options),
                        file_receipt(a.delivery,a.chunk_bytes,**options))
     except (ValueError,OSError) as exc:

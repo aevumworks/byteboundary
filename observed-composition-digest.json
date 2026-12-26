@@ -1,0 +1,56 @@
+{
+  "delivery_chunk_bytes": 65536,
+  "receipts": {
+    "NFC": {
+      "delivery": {
+        "complete": true,
+        "form": "NFC",
+        "max_retained_scalars": 3,
+        "normalized_bytes": 1300000,
+        "normalized_sha256": "c0974a689919e9d7781425710f53c0bec63a2feeae9007e6634c4a63e88ab161",
+        "raw_bytes": 1300000,
+        "raw_sha256": "c0974a689919e9d7781425710f53c0bec63a2feeae9007e6634c4a63e88ab161",
+        "unicode_database": "15.0.0"
+      },
+      "normalized_digest_matches": true,
+      "raw_digest_matches": false,
+      "reference": {
+        "complete": true,
+        "form": "NFC",
+        "max_retained_scalars": 3,
+        "normalized_bytes": 1300000,
+        "normalized_sha256": "c0974a689919e9d7781425710f53c0bec63a2feeae9007e6634c4a63e88ab161",
+        "raw_bytes": 1600000,
+        "raw_sha256": "c8332506402725062e907f56c26e39573c8d4599a6235ffda1698607b71c0bd0",
+        "unicode_database": "15.0.0"
+      }
+    },
+    "NFKC": {
+      "delivery": {
+        "complete": true,
+        "form": "NFKC",
+        "max_retained_scalars": 3,
+        "normalized_bytes": 1300000,
+        "normalized_sha256": "7d94216df457cdceb3900760cc3c0c2507cee3b73bea4e58d8aec16b60ac02ac",
+        "raw_bytes": 1300000,
+        "raw_sha256": "7d94216df457cdceb3900760cc3c0c2507cee3b73bea4e58d8aec16b60ac02ac",
+        "unicode_database": "15.0.0"
+      },
+      "normalized_digest_matches": true,
+      "raw_digest_matches": false,
+      "reference": {
+        "complete": true,
+        "form": "NFKC",
+        "max_retained_scalars": 3,
+        "normalized_bytes": 1300000,
+        "normalized_sha256": "7d94216df457cdceb3900760cc3c0c2507cee3b73bea4e58d8aec16b60ac02ac",
+        "raw_bytes": 1600000,
+        "raw_sha256": "c8332506402725062e907f56c26e39573c8d4599a6235ffda1698607b71c0bd0",
+        "unicode_database": "15.0.0"
+      }
+    }
+  },
+  "reference_chunk_bytes": 17,
+  "repetitions": 50000,
+  "second_replay_chunk_bytes": 4096
+}

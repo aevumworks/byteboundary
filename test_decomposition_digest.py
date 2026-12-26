@@ -14,7 +14,7 @@ class DecompositionDigestTests(unittest.TestCase):
     def test_every_byte_cut_against_whole_native_normalization(self):
         text="\ufeffé\u0323가ﬃ鹈鹕🚲\r\n\u0301\u0323"
         raw=text.encode()
-        for form in ("NFD","NFKD"):
+        for form in ("NFD","NFKD","NFC","NFKC"):
             expected=ud.normalize(form,text).encode()
             for cut in range(len(raw)+1):
                 result=receipt([raw[:cut],b"",raw[cut:]],form=form)
@@ -40,6 +40,36 @@ class DecompositionDigestTests(unittest.TestCase):
         with self.assertRaises(ValueError):receipt(["ﬃ".encode()],form="NFKD",max_output=2)
         with self.assertRaises(ValueError):receipt(["a\u0301\u0323".encode()],form="NFD",max_nonstarters=1)
         with self.assertRaises(ValueError):receipt([b"a"*(MAX_CHUNK+1)],form="NFD")
+    def test_composition_policy_and_carry_budgets(self):
+        raw="\u1100\u1161\u11a8".encode()
+        for form in ("NFC","NFKC"):
+            r=receipt([bytes([x]) for x in raw],form=form,max_retained_scalars=3)
+            self.assertEqual(r["normalized_sha256"],hashlib.sha256("각".encode()).hexdigest())
+            self.assertEqual(r["max_retained_scalars"],3)
+            self.assertNotIn("max_retained_nonstarters",r)
+            with self.assertRaises(ValueError):receipt([raw],form=form,max_retained_scalars=2)
+            with self.assertRaises(ValueError):receipt([raw],form=form,max_nonstarters=3)
+            with self.assertRaises(ValueError):receipt([raw,b"\xc3"],form=form)
+        with self.assertRaises(ValueError):receipt([raw],form="NFD",max_retained_scalars=3)
+        with self.assertRaises(ValueError):receipt([raw],form="NFC",max_retained_scalars=0)
+        for form,expected in (("NFC",False),("NFKC",True)):
+            result=compare(receipt(["ﬃ".encode()],form=form),receipt([b"ffi"],form=form))
+            self.assertEqual(result["normalized_digest_matches"],expected)
+        with tempfile.TemporaryDirectory() as tmp:
+            a,b=(Path(tmp)/name for name in ("before.txt","after.txt"))
+            a.write_bytes(raw);b.write_bytes("각".encode())
+            cmd=[sys.executable,"-B","decomposition_digest.py",str(a),str(b),
+                 "--form","NFC","--chunk-bytes","1"]
+            p=subprocess.run(cmd+["--max-retained-scalars","3"],capture_output=True)
+            self.assertEqual(p.returncode,0,p.stderr)
+            self.assertTrue(json.loads(p.stdout)["normalized_digest_matches"])
+            for flags in (["--max-retained-scalars","2"],["--max-nonstarters","3"]):
+                p=subprocess.run(cmd+flags,capture_output=True)
+                self.assertEqual(p.returncode,2,p.stderr)
+                self.assertEqual(p.stdout,b"")
+            self.assertEqual(a.read_bytes(),raw)
+            self.assertEqual(b.read_bytes(),"각".encode())
+
     def test_file_cli_only_outputs_final_receipt(self):
         with tempfile.TemporaryDirectory() as tmp:
             a,b=(Path(tmp)/name for name in ("before.txt","after.txt"))
