@@ -13,6 +13,24 @@ and error policy.
 | One incremental decoder, with a final empty decode | Correct preservation of state plus EOF handling |
 | One incremental decoder, but no EOF flush | Silent omission of the terminal replacement/error |
 
+## Verify the research locally
+
+Use Python 3.12 and Node.js 24; no third-party package install is required
+for the main test suites or the file digest replay.
+
+```sh
+python -B -m unittest discover -v
+node --test *.test.mjs
+python -B decomposition_digest_replay.py
+```
+
+The [verification workflow](.github/workflows/verify.yml) exercises the
+offline suites and million-byte digest replay on Linux and Windows.
+A separate Linux job downloads the official pinned Unicode 15.0 source,
+checks its SHA-256 and the native database version, then requires the
+complete conformance replay to equal the archived zero-mismatch results.
+Network/source unavailability prevents that evidence from being claimed.
+
 ## Try it in under a minute
 
 Use Python 3 (tested on 3.12.16). The core check needs no packages,
