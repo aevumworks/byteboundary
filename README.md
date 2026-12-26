@@ -723,3 +723,36 @@ semicolonless, incomplete or overlong references. It decodes only once:
 forgiving HTML tokenizer, attribute-context rules, markup parsing or
 sanitization, and must not be used as a security boundary. Output pieces
 are provisional until finish succeeds; a failed stream must be discarded.
+
+## Complete decompressed output is not proof of complete gzip delivery
+
+The native incremental gzip decoder can emit every original byte before it
+has received and validated the member's final integrity trailer. A caller
+that treats output length, a content hash or `flush()` alone as completion
+can silently accept truncated delivery.
+
+```sh
+python -B gzip_boundary_audit.py
+python -B -m unittest test_gzip_boundary_audit -v
+# Check a bounded single-member file without emitting its contents:
+python -B gzip_boundary_audit.py input.gz
+```
+
+Native CPython 3.12.16 replay (zlib runtime reported as 1.4): a synthetic
+1,200-byte UTF-8 payload compresses to 44 bytes. All 44 proper prefixes
+are incomplete. Nine prefixes (35 through 43 bytes) still return the
+entire original payload from `decompress()+flush()` with `eof == False`.
+GNU gzip independently returns the full 1,200 bytes for 35- and 43-byte
+prefixes but exits nonzero. A pipeline must not ignore that producer status.
+
+The strict receipt accepts no truncated prefixes, and all 45 two-chunk
+partitions (including edge cuts) of the complete member produce the same
+SHA-256. It independently rejects every mutated trailer byte in the
+fixture. It checks native gzip EOF and emits a digest only after validation.
+
+The tool is a deliberately narrow, bounded **single-member** verifier;
+it rejects concatenated members and all trailing bytes, including padding,
+and enforces separate 16 MiB maximum compressed and expanded byte budgets
+(adjust down as needed). It does not authenticate origin or replace an
+expected digest. A valid member may still contain the wrong payload.
+No plaintext is printed. Invoke against trusted local inputs.
