@@ -480,3 +480,57 @@ CSV parser on identical decoded text under different line-source
 policies. All 2,211 byte-cut layouts preserve the authored fields when
 stream state and physical line endings are retained; generic newline
 translation can still change a field without changing row count.
+
+
+### Default lowercase can depend on future scalar values
+
+The [Unicode case mapping FAQ](https://unicode.org/faq/casemap_charprop.html)
+explains context-dependent Greek sigma casing. Even when decoded
+chunks end at complete Unicode scalar boundaries, lowercasing each
+chunk separately can change the resulting text. This differs from
+the earlier decoding, normalization, and grapheme-boundary problems.
+
+The optional [stateful lowercase stream](stream-lowercase.mjs)
+implements default JavaScript lowercase with a deferred final-sigma
+decision. It retains the last non-case-ignorable character's cased
+state, defers a capital sigma when the preceding context is cased,
+and buffers subsequent case-ignorable scalars until a non-ignorable
+scalar or EOF resolves that decision. Case-ignorable has precedence
+even for characters that are also cased. It exposes a bounded
+pending context rather than claiming arbitrary inputs can be handled
+with constant memory and no output delay.
+
+```js
+import { LowercaseStream } from "./stream-lowercase.mjs";
+const s = new LowercaseStream();
+const lower = s.write("AΣ") + s.write("\u0301A") + s.finish();
+// lower === "aσ\u0301a", same as whole-string toLowerCase()
+```
+
+```sh
+node lowercase-cut-replay.mjs
+node --test lowercase-stream.test.mjs
+```
+
+Actual Node 24.24.0, ICU 78.3 (Unicode 17.0): all 66,429 words of
+length 1–5 over nine authored scalars (ASCII A, Σ, σ, ς, U+0345,
+combining acute, apostrophe, space, emoji), and all 1,000,359
+partitions along scalar boundaries. Independently lowercased chunks
+differed from whole-string lowercase in 108,952 layouts; the stateful
+stream differed in zero. Independent CPython 3.12.16 (Unicode 15.0)
+and Node whole-string outputs over the selected words had identical
+SHA-256 when encoded as one UTF-8 JSON string per line:
+`de79fed6fbeb503891c1586063775e5afb4c0448ebf66dc32531e185fedad776`.
+These are finite controls, not a performance or all-Unicode conformance
+claim. A stress control delayed 20,000 combining marks until the next
+cased character; the explicit pending limit rejects overflow instead
+of guessing.
+
+Supply chunks that are already well-formed UTF-16 at scalar boundaries.
+Each write accepts at most 1,000,000 UTF-16 units and the default
+pending limit is 65,536 case-ignorable scalars (configurable up to
+1,000,000). Call finish once. On any input error, discard the partial
+output of that run; the stream closes and cannot be reused. Locale-
+sensitive mapping, case folding, title casing, normalization and
+UTF-16 surrogate-pair repair are separate problems and not implemented
+here. This does not replace a full Unicode casing library.
