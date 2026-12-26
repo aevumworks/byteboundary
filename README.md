@@ -809,3 +809,45 @@ native Unicode database and exact source bytes.
 python -B decomposition_corpus_replay.py NormalizationTest-15.txt
 python -B -m unittest test_stream_decompose -v
 ```
+
+### Compare delivered text without rewriting or publishing it
+
+The standard-library digest CLI checks two selected quiet local UTF-8
+files, keeping both raw and NFD/NFKD byte counts and SHA-256 digests:
+
+```sh
+python decomposition_digest.py approved.txt received.txt --form NFD
+```
+
+Exit 0 means normalized length and digest match, 1 means they differ,
+and 2 means an unavailable review (invalid UTF-8, incomplete final
+scalar, I/O failure, or a declared resource budget exceeded).
+Raw and normalized digest equality are reported separately. A raw mismatch
+is still a raw mismatch even when the chosen normalized identity agrees.
+NFKD is an explicitly different policy that can erase compatibility
+distinctions (for example ligature versus separate letters); do not use
+it as a universal identifier policy. Both modes preserve literal BOM,
+line endings and character case except changes defined by the chosen
+decomposition.
+
+The CLI streams strict UTF-8 into the bounded decomposition state,
+finalizes both before returning any digest, and detects ordinary changes
+to the opened file's metadata during reading. Default/maximum budgets:
+64 MiB raw input per file, 256 MiB normalized output per file, read chunks
+65,536 bytes (maximum 1 MiB), retained decomposed nonstarters 4,096
+(maximum 65,536). No normalized text or partial receipt is emitted,
+and neither file is rewritten. It is a snapshot check for trusted quiet
+regular files, not cryptographic proof of provenance, equivalence across
+normalization database versions, or a general security sanitizer.
+
+The [synthetic delivery replay](decomposition_digest_replay.py) writes
+two temporary files of 1,250,000 and 1,450,000 bytes. With read chunks
+of 17 and 65,536 bytes, their raw digests differ while their NFD digests
+agree exactly with the independently normalized byte sequence; repeating
+both reads with 4,096-byte chunks preserves the digest.
+[Recorded result](observed-decomposition-digest.json).
+
+```sh
+python -B decomposition_digest_replay.py
+python -B -m unittest test_decomposition_digest -v
+```

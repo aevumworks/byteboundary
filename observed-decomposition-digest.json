@@ -1,0 +1,30 @@
+{
+  "delivery_chunk_bytes": 65536,
+  "receipt": {
+    "delivery": {
+      "complete": true,
+      "form": "NFD",
+      "max_retained_nonstarters": 2,
+      "normalized_bytes": 1450000,
+      "normalized_sha256": "1b7465f149e5dd005ce3133371be0b824dc6a0cef37f41c1fc885446bf05dbfb",
+      "raw_bytes": 1450000,
+      "raw_sha256": "1b7465f149e5dd005ce3133371be0b824dc6a0cef37f41c1fc885446bf05dbfb",
+      "unicode_database": "15.0.0"
+    },
+    "normalized_digest_matches": true,
+    "raw_digest_matches": false,
+    "reference": {
+      "complete": true,
+      "form": "NFD",
+      "max_retained_nonstarters": 2,
+      "normalized_bytes": 1450000,
+      "normalized_sha256": "1b7465f149e5dd005ce3133371be0b824dc6a0cef37f41c1fc885446bf05dbfb",
+      "raw_bytes": 1250000,
+      "raw_sha256": "cadbb192b8067a43422be10cad6b56da1ef492414d80df57bb683a96ef0091ba",
+      "unicode_database": "15.0.0"
+    }
+  },
+  "reference_chunk_bytes": 17,
+  "repetitions": 50000,
+  "second_replay_chunk_bytes": 4096
+}
