@@ -635,3 +635,47 @@ These are bounded synthetic byte-level checks, not a proof of any
 particular service's framing, payload completeness, digest authenticity,
 network performance, or model audio behavior. Stage and validate the
 whole decoded payload when partial bytes cannot be safely consumed.
+
+## Two independent boundaries in percent-encoded form components
+
+After a parser has separated a form field, its ASCII encoded value can still
+split in the middle of either a percent escape or a multi-byte UTF-8 character.
+Decoding each chunk independently with native `URLSearchParams` can silently
+produce the wrong text even though decoding the complete value is correct.
+For example, `%E9%B9%88` is 鹈 when decoded together; decoding
+`%E9%B9` and `%88` separately loses that character.
+
+```sh
+node form-component-replay.mjs
+node --test stream-form-component.test.mjs
+```
+
+Observed on Node 24.24.0, using ten valid fixtures and every partition into one
+to three nonempty chunks (plus the empty value):
+
+| Method | Partitions | Wrong text |
+| --- | ---: | ---: |
+| Independent native URLSearchParams values per chunk | 268 | 215 |
+| Strict streaming component decoder | 268 | 0 |
+
+The whole native form value and whole `decodeURIComponent` (after replacing
+literal plus signs with spaces) agree for every valid fixture. Nine malformed
+fixtures across 157 partitions are rejected by the strict streaming decoder.
+The replay also inserts empty writes and covers literal plus, percent, NUL,
+BOM, and encoded field delimiters.
+
+```js
+import {FormComponentDecoder} from './stream-form-component.mjs';
+const d = new FormComponentDecoder();
+const pieces = [d.write('%E'), d.write('9%B9'), d.write('%88'), d.finish()];
+console.log(pieces.join('')); // 鹈
+```
+
+The decoder carries at most two pending ASCII characters from the percent escape
+and the native UTF-8 decoder's incomplete byte sequence. It recognizes only an
+already-separated ASCII component using letters, digits, `._~*+%-`; it is **not**
+a URL, query, or full form-body parser. It deliberately rejects malformed escapes
+and UTF-8 rather than implementing URLSearchParams' forgiving behavior. Field
+delimiters must be handled before decoding, and emitted text is provisional until
+finish succeeds: no atomic output, security validation, normalization, or
+untrusted-form admission policy is claimed. A failed stream must be discarded.
