@@ -679,3 +679,47 @@ and UTF-8 rather than implementing URLSearchParams' forgiving behavior. Field
 delimiters must be handled before decoding, and emitted text is provisional until
 finish succeeds: no atomic output, security validation, normalization, or
 untrusted-form admission policy is claimed. A failed stream must be discarded.
+
+## Stream explicit HTML character references without decoding fragments independently
+
+Even correctly decoded Unicode chunks can split an HTML character reference.
+For example, Python's native `html.unescape("&notin;")` is ∉, but unescaping
+`"&not"` and `"in;"` independently yields different text. A reference may
+also expand to multiple code points, such as `&NotEqualTilde;`.
+
+```sh
+python -B stream_html_refs.py
+python -B -m unittest test_stream_html_refs -v
+```
+
+Actual CPython 3.12.16 replay enumerates every semicolon-terminated name
+from the native HTML5 entity table, at every interior two-chunk cut:
+
+| Method | Named references | Partitions | Different from whole native decoding |
+| --- | ---: | ---: | ---: |
+| Independent native unescape on each chunk | 2,125 | 16,129 | 16,129 |
+| Strict reference streaming decoder | 2,125 | 16,129 | 0 |
+
+This is a finite **reference-level** stress test, not a rate estimate for
+ordinary text or arbitrary streaming traffic. Mixed Unicode, numeric
+references, a multi-code-point entity and literal reference-looking output
+also agree across up to three nonempty chunks and inserted empty writes.
+
+```python
+from stream_html_refs import ReferenceDecoder
+decoder = ReferenceDecoder()
+pieces = [decoder.write("A &no"), decoder.write("tin; B"), decoder.finish()]
+assert "".join(pieces) == "A ∉ B"
+```
+
+The narrow decoder accepts already-separated plain-text content with explicit
+semicolon-terminated named references and numeric references (at most eight
+decimal or hexadecimal digits). A literal ampersand must be encoded as
+`&amp;`. It carries at most 31 pending reference characters, preserves
+ordinary Unicode and uses Python's native numeric unescape semantics
+(including replacement and legacy mappings). It rejects unknown,
+semicolonless, incomplete or overlong references. It decodes only once:
+`&amp;lt;` becomes literal `&lt;`, not `<`. It does not implement the
+forgiving HTML tokenizer, attribute-context rules, markup parsing or
+sanitization, and must not be used as a security boundary. Output pieces
+are provisional until finish succeeds; a failed stream must be discarded.
