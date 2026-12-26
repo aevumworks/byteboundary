@@ -1,0 +1,24 @@
+{
+  "forms": {
+    "NFC": {
+      "cuts": 288043,
+      "maximum_retained_scalars": 6,
+      "mismatches": 0,
+      "whole_inputs": 95370
+    },
+    "NFKC": {
+      "cuts": 288043,
+      "maximum_retained_scalars": 6,
+      "mismatches": 0,
+      "whole_inputs": 95370
+    }
+  },
+  "hangul_control": {
+    "budget_2_refused": true,
+    "budget_3_matches": true,
+    "naive_matches": false
+  },
+  "rows": 19074,
+  "source_sha256": "fb9ac8cc154a80cad6caac9897af55a4e75176af6f4e2bb6edc2bf8b1d57f326",
+  "unicode_data": "15.0.0"
+}

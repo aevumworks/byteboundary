@@ -872,3 +872,64 @@ both reads with 4,096-byte chunks preserves the digest.
 python -B decomposition_digest_replay.py
 python -B -m unittest test_decomposition_digest -v
 ```
+
+
+## Bounded streaming composition: a class-zero boundary can still compose
+
+NFC and NFKC need an additional check beyond the decomposition stream.
+For example, the Hangul scalars U+1100 U+1161 can combine with the
+following U+11A8 even though the latter has canonical combining class
+zero. Independently normalizing these pieces does not yield the whole
+string's NFC.
+
+```python
+from stream_compose import CompositionStream
+stream = CompositionStream("NFC", max_retained_scalars=64)
+pieces = [stream.feed("\u1100"), stream.feed("\u1161"),
+          stream.feed("\u11a8"), stream.finish()]
+assert "".join(pieces) == "\uac01"
+```
+
+The composition stream first decomposes each input scalar with native
+NFD or NFKD. It keeps the unresolved decomposed segment, including a
+starter if present. At a class-zero candidate boundary it checks whether
+native NFC of the normalized left segment plus the new scalar changes
+that concatenation. If it does, the scalar remains in the retained
+segment rather than emitting the left side. Otherwise the left side
+is emitted. At end of input it composes the remaining segment.
+
+The positive carry limit counts **all retained decomposed scalars**,
+not only nonstarters, after expansion. A budget of 2 refuses the
+three-scalar Hangul composition in the example; 3 accepts it.
+Long combining runs may also refuse. Prior emitted pieces remain
+provisional until successful finish. This is a scalar-text interface,
+not UTF-8 decoding, total memory bound, grapheme segmentation, or a
+new Unicode normalization implementation independent of the runtime
+database. It does not silently truncate, insert CGJ, or emit a
+successful completion after failure.
+
+Actual Unicode 15.0 conformance data (same independently pinned
+[NormalizationTest.txt](https://www.unicode.org/Public/15.0.0/ucd/NormalizationTest.txt)
+and CPython 3.12.16 as the decomposition replay):
+
+| Form | Inputs across five columns | Two-chunk cuts | Mismatches | Max retained scalars |
+| --- | ---: | ---: | ---: | ---: |
+| NFC | 95,370 | 288,043 | 0 | 6 |
+| NFKC | 95,370 | 288,043 | 0 | 6 |
+
+All 19,074 corpus rows were tested, including empty-prefix/suffix cuts;
+two complete replays produced byte-identical [observations](observed-stream-composition.json).
+The regression also checks every partition of short mixed cases,
+4,000 seeded mixed-script chunk sequences, Hangul budget rejection,
+and a late lower-class mark after 4,096 marks. These are finite
+conformance and stress observations, not a claim of exhaustive proof
+for every possible input, Unicode version or memory layout.
+
+```sh
+python -B -m unittest test_stream_compose -v
+python -B composition_corpus_replay.py NormalizationTest-15.txt
+```
+
+The new corpus replay uses the already pinned 15.0 normalization data;
+the Unicode conformance CI checks the exact archived result without
+downloading the data in the ordinary offline suite.

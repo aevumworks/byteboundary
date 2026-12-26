@@ -26,9 +26,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Python offline suite (only declared optional SSE skips)
-        run: python -S -B -c "import unittest; r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover('.')); expected={'test_sse_boundary.SSEBoundaryTests.test_general_httpx_line_reader_has_different_delimiter_contract','test_sse_boundary.SSEBoundaryTests.test_sync_and_async_every_two_chunk_cut'}; assert r.wasSuccessful() and r.testsRun >= 39 and {t.id() for t,_ in r.skipped} == expected; print('Only the two explicitly optional SSE fixtures skipped')"
-      - name: Require native decomposition and digest tests
-        run: python -S -B -c "import unittest; r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromNames(['test_stream_decompose','test_decomposition_digest'])); assert r.wasSuccessful() and r.testsRun >= 7 and not r.skipped"
+        run: python -S -B -c "import unittest; r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover('.')); expected={'test_sse_boundary.SSEBoundaryTests.test_general_httpx_line_reader_has_different_delimiter_contract','test_sse_boundary.SSEBoundaryTests.test_sync_and_async_every_two_chunk_cut'}; assert r.wasSuccessful() and r.testsRun >= 43 and {t.id() for t,_ in r.skipped} == expected; print('Only the two explicitly optional SSE fixtures skipped')"
+      - name: Require native composition, decomposition and digest tests
+        run: python -S -B -c "import unittest; r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromNames(['test_stream_decompose','test_decomposition_digest','test_stream_compose'])); assert r.wasSuccessful() and r.testsRun >= 11 and not r.skipped"
       - name: Node offline suite
         run: node --test *.test.mjs
       - name: Verify million-byte delivery replay
@@ -48,3 +48,5 @@ jobs:
         run: curl --fail --location --silent --show-error --max-time 60 --max-filesize 3000000 https://www.unicode.org/Public/15.0.0/ucd/NormalizationTest.txt -o "$RUNNER_TEMP/NormalizationTest-15.txt"
       - name: Require full native replay matching archived zero-mismatch evidence
         run: python -B -c "import json,pathlib,os; from decomposition_corpus_replay import replay; r=replay(pathlib.Path(os.environ['RUNNER_TEMP'])/'NormalizationTest-15.txt'); assert r==json.loads(pathlib.Path('observed-stream-decomposition.json').read_text()) and all(v['mismatches']==0 and v['cuts']==288043 for v in r['forms'].values()); print(json.dumps(r))"
+      - name: Require full native composition replay matching pinned evidence
+        run: python -B -c "import json,pathlib,os; from composition_corpus_replay import replay; r=replay(pathlib.Path(os.environ['RUNNER_TEMP'])/'NormalizationTest-15.txt'); assert r==json.loads(pathlib.Path('observed-stream-composition.json').read_text()) and all(v['mismatches']==0 and v['cuts']==288043 for v in r['forms'].values()); print(json.dumps(r))"
