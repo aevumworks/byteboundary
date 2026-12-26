@@ -756,3 +756,56 @@ and enforces separate 16 MiB maximum compressed and expanded byte budgets
 (adjust down as needed). It does not authenticate origin or replace an
 expected digest. A valid member may still contain the wrong payload.
 No plaintext is printed. Invoke against trusted local inputs.
+
+## Exact streamed decomposition with an explicit carry budget
+
+Unlike normalizing chunks independently, NFD/NFKD can be streamed over
+Unicode scalar text by decomposing each scalar with the native Unicode
+database, retaining consecutive nonzero canonical-combining-class
+characters, and stably ordering them before the next class-zero
+character or end of stream. This is decomposition and canonical ordering,
+not the composition phase of NFC/NFKC; see Unicode
+[UAX #15](https://www.unicode.org/reports/tr15/).
+
+```python
+from stream_decompose import DecompositionStream
+
+stream = DecompositionStream("NFD", max_nonstarters=4096)
+out = stream.feed("a\u0301") + stream.feed("\u0323") + stream.finish()
+```
+
+The retained nonstarter limit applies after decomposition expansion.
+If a later lower-class mark must reorder across a run longer than the
+budget, the stream refuses rather than flushing a wrong prefix or
+inserting new text. A failed stream cannot be resumed. Earlier emitted
+chunks are provisional until finish succeeds: a delivery caller must
+stage or discard them as appropriate. Chunk size and returned output
+buffers remain caller-controlled; the limit bounds retained
+**nonstarter carry**, not total process memory. This is not Unicode
+Stream-Safe Text Process (which may insert CGJ), a UTF-8 decoder,
+an NFC/NFKC implementation, or grapheme segmentation.
+
+### Native conformance replay
+
+Actual CPython 3.12.16 / Unicode database 15.0.0:
+[official Unicode 15.0.0 NormalizationTest.txt](https://www.unicode.org/Public/15.0.0/ucd/NormalizationTest.txt)
+with 19,074 rows and five source columns. Compare every two-chunk cut
+(including empty prefix/suffix) to the file's expected NFD/NFKD columns.
+
+| Form | Input strings | Cuts | Mismatches | Maximum retained nonstarters |
+| --- | ---: | ---: | ---: | ---: |
+| NFD | 95,370 | 288,043 | 0 | 5 |
+| NFKD | 95,370 | 288,043 | 0 | 5 |
+
+The finite corpus does not imply a universal five-code-point carry
+bound. A synthetic counterexample contains 4,096 acute accents followed
+by a dot below; independent chunk normalization differs from whole NFD.
+A 4,096 budget refuses and a 4,097 budget returns exact native NFD.
+Raw [observations](observed-stream-decomposition.json) include the data
+digest; the data file is not bundled. The replay requires a matching
+native Unicode database and exact source bytes.
+
+```sh
+python -B decomposition_corpus_replay.py NormalizationTest-15.txt
+python -B -m unittest test_stream_decompose -v
+```

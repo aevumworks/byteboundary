@@ -1,0 +1,24 @@
+{
+  "unicode_data": "15.0.0",
+  "source_sha256": "fb9ac8cc154a80cad6caac9897af55a4e75176af6f4e2bb6edc2bf8b1d57f326",
+  "rows": 19074,
+  "forms": {
+    "NFD": {
+      "whole_inputs": 95370,
+      "cuts": 288043,
+      "mismatches": 0,
+      "maximum_retained_nonstarters": 5
+    },
+    "NFKD": {
+      "whole_inputs": 95370,
+      "cuts": 288043,
+      "mismatches": 0,
+      "maximum_retained_nonstarters": 5
+    }
+  },
+  "late_mark_control": {
+    "naive_matches": false,
+    "budget_4096_refused": true,
+    "budget_4097_matches": true
+  }
+}
