@@ -25,7 +25,7 @@ python -B decomposition_digest_replay.py
 ```
 
 The [verification workflow](.github/workflows/verify.yml) exercises the
-offline suites and million-byte digest replay on Linux and Windows.
+offline suites and million-byte digest replay on Linux and Windows. The two HTTPX/HTTPX-SSE fixtures require optional packages and are the explicitly allowed offline skips; the decomposition and digest tests must execute without skips.
 A separate Linux job downloads the official pinned Unicode 15.0 source,
 checks its SHA-256 and the native database version, then requires the
 complete conformance replay to equal the archived zero-mismatch results.

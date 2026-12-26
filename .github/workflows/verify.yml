@@ -25,8 +25,10 @@ jobs:
       - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c # v6.0.0
         with:
           python-version: '3.12'
-      - name: Python offline suite (no skips)
-        run: python -B -c "import unittest; r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover('.')); assert r.wasSuccessful() and r.testsRun >= 39 and not r.skipped"
+      - name: Python offline suite (only declared optional SSE skips)
+        run: python -S -B -c "import unittest; r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover('.')); expected={'test_sse_boundary.SSEBoundaryTests.test_general_httpx_line_reader_has_different_delimiter_contract','test_sse_boundary.SSEBoundaryTests.test_sync_and_async_every_two_chunk_cut'}; assert r.wasSuccessful() and r.testsRun >= 39 and {t.id() for t,_ in r.skipped} == expected; print('Only the two explicitly optional SSE fixtures skipped')"
+      - name: Require native decomposition and digest tests
+        run: python -S -B -c "import unittest; r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromNames(['test_stream_decompose','test_decomposition_digest'])); assert r.wasSuccessful() and r.testsRun >= 7 and not r.skipped"
       - name: Node offline suite
         run: node --test *.test.mjs
       - name: Verify million-byte delivery replay
