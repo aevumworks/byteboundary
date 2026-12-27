@@ -35,6 +35,10 @@ jobs:
         run: python -B -c "import json,pathlib; from decomposition_digest_replay import replay; r=replay(); assert r==json.loads(pathlib.Path('observed-decomposition-digest.json').read_text()); print(json.dumps(r))"
       - name: Verify composed million-byte delivery replay
         run: python -B -c "import json,pathlib; from composition_digest_replay import replay; r=replay(); assert r==json.loads(pathlib.Path('observed-composition-digest.json').read_text()); print(json.dumps(r))"
+      - name: Require native XML QName serialization and independent schema replay
+        run: |
+          python -m pip install lxml==6.1.1
+          python -B -c "import json, pathlib; from lxml import etree; from xml_qname_replay import replay; r=replay(schema=True); assert r==json.loads(pathlib.Path('observed-xml-qname-schema.json').read_text()); print(etree.LXML_VERSION, etree.LIBXML_VERSION, json.dumps(r))"
   unicode15:
     name: Unicode 15 pinned conformance
     runs-on: ubuntu-latest

@@ -1,0 +1,38 @@
+{
+  "original": {
+    "xml_parse_ok": true,
+    "qname_receipt_matches": true,
+    "status": "same",
+    "schema_valid": true
+  },
+  "default_canonical": {
+    "xml_parse_ok": true,
+    "qname_receipt_matches": false,
+    "status": "unbound_prefix",
+    "schema_valid": false
+  },
+  "prefix_rewrite": {
+    "xml_parse_ok": true,
+    "qname_receipt_matches": false,
+    "status": "unbound_prefix",
+    "schema_valid": false
+  },
+  "aware_canonical": {
+    "xml_parse_ok": true,
+    "qname_receipt_matches": true,
+    "status": "same",
+    "schema_valid": true
+  },
+  "aware_rewrite": {
+    "xml_parse_ok": true,
+    "qname_receipt_matches": true,
+    "status": "same",
+    "schema_valid": true
+  },
+  "valid_changed_type": {
+    "xml_parse_ok": true,
+    "qname_receipt_matches": false,
+    "status": "changed",
+    "schema_valid": true
+  }
+}

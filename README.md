@@ -982,3 +982,47 @@ evidence, not an assurance of semantic interchangeability of texts.
 python -B composition_digest_replay.py
 python -B -m unittest test_decomposition_digest -v
 ```
+
+## XML can parse after canonicalization while QName values lose their binding
+
+[Python ElementTree canonicalization](https://docs.python.org/3.12/library/xml.etree.elementtree.html#xml.etree.ElementTree.canonicalize)
+documents explicitly QName-aware attributes and prefix rewriting.
+[XML Schema](https://www.w3.org/TR/xmlschema11-1/) uses QName-valued
+`xsi:type` declarations. A syntactically well-formed XML document can
+therefore still lose the selected attribute's namespace identity.
+
+```sh
+python -S -B xml_qname_receipt.py approved.xml delivery.xml
+```
+
+The default selection is `{http://www.w3.org/2001/XMLSchema-instance}type`;
+use `--attribute '{urn:example}name'` only for a field known independently
+to contain a QName. This compares expanded identities under the in-scope
+namespace bindings, alongside expanded element names and depth in preorder.
+Identical element structure is required before reporting ordinal-by-ordinal
+differences. It does not compare other attributes or text, check XML
+signatures, validate an arbitrary schema, or infer which fields contain QNames.
+Only UTF-8 XML 1.0 ≤1 MiB, up to 10,000 elements and depth 64, no DTD
+or custom entities, and an ASCII QName lexical subset are supported (unsupported
+selected values are not treated as successes). The exact selected values are
+not echoed. Exit 0 means selected expanded values match, 1 means different,
+2 means review unavailable.
+
+```sh
+python -S -B xml_qname_replay.py
+# Optional independent schema replay with lxml 6.1.1:
+python -B xml_qname_replay.py --schema
+```
+
+The [six-case observation](observed-xml-qname-schema.json) uses invented
+XML and XSD, actual CPython 3.12 ElementTree canonicalization and independent
+lxml schema validation. All six XML files parse. The two canonicalizations
+without QName-awareness drop a prefix used only in the attribute value:
+both schema validation and the receipt reject them. QName-aware
+canonicalization with and without prefix rewriting preserves the selected
+expanded identity and schema validity. Changing to another declared type
+keeps the document schema-valid but the receipt detects the changed identity.
+The test also checks local namespace rebinding, default namespaces,
+structure mismatch, missing attributes, and refusal of DTD input.
+This is a selected-value acceptance check, not a general XML losslessness
+or canonical signature verification claim.
