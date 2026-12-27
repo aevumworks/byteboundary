@@ -1026,3 +1026,47 @@ The test also checks local namespace rebinding, default namespaces,
 structure mismatch, missing attributes, and refusal of DTD input.
 This is a selected-value acceptance check, not a general XML losslessness
 or canonical signature verification claim.
+
+## Successful gzip decoding does not establish the intended member sequence
+
+The [multi-member receipt](gzip_members_receipt.py) is independent of
+the preceding strict single-member checker. CPython's documented
+[`gzip.decompress`](https://docs.python.org/3.12/library/gzip.html)
+supports concatenated members;
+[`zlib.decompressobj`](https://docs.python.org/3.12/library/zlib.html)
+exposes native EOF and unused input at a boundary.
+
+Actual CPython 3.12 replay: three independently compressed shards
+containing 600, zero and 1,100 bytes produce a 95-byte gzip file.
+Plain `zlib.decompress(raw,31)` returns the first 600 bytes without
+raising; native `gzip.decompress` returns all 1,700 bytes.
+The receipt verifies all three native integrity trailers, records
+each compressed offset and expanded digest, and agrees across all
+96 two-chunk cuts plus one-byte transport chunking. A prefix cut
+at a complete member boundary is itself valid gzip; the independently
+approved member count refuses it. An extra empty member leaves the
+aggregate decoded hash unchanged but fails the approved count.
+Python's gzip decoder also accepts zero padding; this explicit strict
+policy rejects it and other trailing bytes, as well as trailer
+corruption and incomplete members.
+
+```sh
+python -B gzip_members_receipt.py received.gz --expected-members 3
+python -S -B -m unittest test_gzip_members_receipt -v
+```
+
+Supply `--expected-sha256` for an independently approved decoded
+digest if available. Exit 0 means the native member sequence is
+complete under the strict policy and supplied expectations match;
+1 means a valid sequence differs from its expectation; 2 means
+invalid or unavailable evidence. No digest is emitted for a
+truncated, corrupted or budget-exceeded member sequence.
+The CLI reads 64 KiB chunks, caps compressed and expanded totals
+at 16 MiB each and member count at 1,024 (adjust down as needed);
+the caller's chunks determine intermediate buffer size when
+using the library. No decoded content is printed or written.
+The member records contain exact half-open compressed offsets and
+decoded hashes, but do not authenticate origin, prove intended
+member boundaries without independent expectations, or provide
+a general compression-format validator. The native decoder
+difference is expected API behavior, not a zlib defect.

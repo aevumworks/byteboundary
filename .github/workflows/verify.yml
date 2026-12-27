@@ -29,6 +29,8 @@ jobs:
         run: python -S -B -c "import unittest; r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover('.')); expected={'test_sse_boundary.SSEBoundaryTests.test_general_httpx_line_reader_has_different_delimiter_contract','test_sse_boundary.SSEBoundaryTests.test_sync_and_async_every_two_chunk_cut'}; assert r.wasSuccessful() and r.testsRun >= 44 and {t.id() for t,_ in r.skipped} == expected; print('Only the two explicitly optional SSE fixtures skipped')"
       - name: Require native composition, decomposition and digest tests
         run: python -S -B -c "import unittest; r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromNames(['test_stream_decompose','test_decomposition_digest','test_stream_compose'])); assert r.wasSuccessful() and r.testsRun >= 12 and not r.skipped"
+      - name: Require native multi-member gzip boundary and count checks
+        run: python -S -B -c "import unittest; r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromNames(['test_gzip_members_receipt'])); assert r.wasSuccessful() and r.testsRun==4 and not r.skipped"
       - name: Node offline suite
         run: node --test *.test.mjs
       - name: Verify million-byte delivery replay
