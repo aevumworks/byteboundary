@@ -1070,3 +1070,46 @@ decoded hashes, but do not authenticate origin, prove intended
 member boundaries without independent expectations, or provide
 a general compression-format validator. The native decoder
 difference is expected API behavior, not a zlib defect.
+
+### Same complete decoded bytes and member count can still hide a changed boundary
+
+[Ordered source-shard manifest](gzip_member_manifest.py) compiles
+an independent expectation from explicitly approved **uncompressed**
+shards, in the order they must be delivered. It verifies the
+received gzip using the complete-member receipt, followed by each
+member's ordered length and SHA-256, aggregate digest and count.
+
+```sh
+python gzip_member_manifest.py compile approved-1.bin approved-empty.bin approved-3.bin > approved-members.json
+python gzip_member_manifest.py verify approved-members.json received.gz
+python -S -B -m unittest test_gzip_member_manifest -v
+```
+
+Actual three-shard gzip controls preserve the same aggregate decoded
+bytes and member count in every case:
+
+| Delivery | Member manifest |
+| --- | --- |
+| Original independent compression | match |
+| Recompressed with another level and gzip timestamp | match |
+| Move the empty member to the end | different: members 2, 3 |
+| Move the final byte of shard 1 into shard 2 | different: members 1, 2 |
+
+All four decompress natively to the exact same bytes. The stricter
+ordered ledger accepts recompression rather than checking compressed
+byte equality. A separate actual GNU gzip 1.13 producer emits three
+members, including an empty member, that match a manifest compiled
+from the original shards. Linux CI explicitly executes that native
+producer control, while both operating systems execute the standard
+library cases.
+
+The JSON report lists only ordinal differences and aggregate/count
+matches; no names or decoded bytes. Trusted source files and manifest
+must belong to the same independently approved snapshot. Compilation
+reads source bytes once in caller-selected order, does not infer their
+intended ordering, does not authenticate a manifest, and cannot
+guarantee the sources remain unchanged afterward.
+Verify exits 0 on match, 1 on a valid different delivery, 2 when
+evidence is unavailable. The strict native member and byte limits
+continue to apply. Recompression is intentionally permitted because
+only ordered decoded shard identity is the declared contract.

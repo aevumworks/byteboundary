@@ -31,6 +31,11 @@ jobs:
         run: python -S -B -c "import unittest; r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromNames(['test_stream_decompose','test_decomposition_digest','test_stream_compose'])); assert r.wasSuccessful() and r.testsRun >= 12 and not r.skipped"
       - name: Require native multi-member gzip boundary and count checks
         run: python -S -B -c "import unittest; r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromNames(['test_gzip_members_receipt'])); assert r.wasSuccessful() and r.testsRun==4 and not r.skipped"
+      - name: Require approved gzip member manifest controls
+        run: python -S -B -c "import unittest; r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromNames(['test_gzip_member_manifest'])); assert r.wasSuccessful() and r.testsRun==2 and not r.skipped"
+      - name: Require actual GNU gzip producer compatibility
+        if: matrix.os == 'ubuntu-latest'
+        run: python -S -B -c "import unittest; r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromName('test_gzip_member_manifest.GzipManifestTests.native_gnu_gzip_independent_producer')); assert r.wasSuccessful() and r.testsRun==1 and not r.skipped"
       - name: Node offline suite
         run: node --test *.test.mjs
       - name: Verify million-byte delivery replay
