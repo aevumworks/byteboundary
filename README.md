@@ -1143,3 +1143,12 @@ invalid input or an incorrect source pin. The report does not echo text
 or identifiers. Both files are read only, capped at 4 MiB each. This
 does not validate how the producer obtained its input or guarantee
 privacy of count/digest metadata.
+
+## Strict instruction-file intake
+
+The [instruction text receipt](INSTRUCTION-TEXT-RECEIPT.md) distinguishes
+raw bytes and exact decoded UTF-8 text for BOM-marked UTF-16/32 and UTF-8.
+Ten positive and nine negative invented files calibrate actual pinned
+Gemini CLI decoding helpers, including incomplete code units, legitimate
+replacement characters and ambiguous imports. The read-only command refuses
+invalid text and optionally checks independent raw/text pins.

@@ -70,3 +70,19 @@ jobs:
         run: python -B -c "import json,pathlib,os; from decomposition_corpus_replay import replay; r=replay(pathlib.Path(os.environ['RUNNER_TEMP'])/'NormalizationTest-15.txt'); assert r==json.loads(pathlib.Path('observed-stream-decomposition.json').read_text()) and all(v['mismatches']==0 and v['cuts']==288043 for v in r['forms'].values()); print(json.dumps(r))"
       - name: Require full native composition replay matching pinned evidence
         run: python -B -c "import json,pathlib,os; from composition_corpus_replay import replay; r=replay(pathlib.Path(os.environ['RUNNER_TEMP'])/'NormalizationTest-15.txt'); assert r==json.loads(pathlib.Path('observed-stream-composition.json').read_text()) and all(v['mismatches']==0 and v['cuts']==288043 for v in r['forms'].values()); print(json.dumps(r))"
+  gemini-instruction-encoding:
+    name: Pinned Gemini instruction decoding helper
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+      - run: |
+          mkdir -p gemini-source
+          for f in fileUtils.ts memoryDiscovery.ts memoryImportProcessor.ts; do
+            curl -fsSL --retry 2 --max-time 30 "https://raw.githubusercontent.com/google-gemini/gemini-cli/65067659da4db7a7f354379b7aa118b3cf2b749a/packages/core/src/utils/$f" -o "gemini-source/$f"
+          done
+          node gemini-instruction-encoding-replay.mjs gemini-source > observed-encoding.json
+          cmp observed-encoding.json observed-gemini-instruction-encoding.json
+          node --test instruction-text-receipt.test.mjs
