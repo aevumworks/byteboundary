@@ -1,0 +1,151 @@
+{
+  "cases": [
+    {
+      "pattern": "",
+      "rows": 12,
+      "type": "string",
+      "wrong": 7
+    },
+    {
+      "pattern": "a",
+      "rows": 12,
+      "type": "string",
+      "wrong": 0
+    },
+    {
+      "pattern": "aa",
+      "rows": 12,
+      "type": "string",
+      "wrong": 0
+    },
+    {
+      "pattern": "\u00e9",
+      "rows": 12,
+      "type": "string",
+      "wrong": 0
+    },
+    {
+      "pattern": "\u65e5\u672c",
+      "rows": 12,
+      "type": "string",
+      "wrong": 0
+    },
+    {
+      "pattern": "\u0000",
+      "rows": 12,
+      "type": "string",
+      "wrong": 0
+    },
+    {
+      "pattern": "",
+      "rows": 12,
+      "type": "large_string",
+      "wrong": 7
+    },
+    {
+      "pattern": "a",
+      "rows": 12,
+      "type": "large_string",
+      "wrong": 0
+    },
+    {
+      "pattern": "aa",
+      "rows": 12,
+      "type": "large_string",
+      "wrong": 0
+    },
+    {
+      "pattern": "\u00e9",
+      "rows": 12,
+      "type": "large_string",
+      "wrong": 0
+    },
+    {
+      "pattern": "\u65e5\u672c",
+      "rows": 12,
+      "type": "large_string",
+      "wrong": 0
+    },
+    {
+      "pattern": "\u0000",
+      "rows": 12,
+      "type": "large_string",
+      "wrong": 0
+    },
+    {
+      "pattern": "",
+      "rows": 12,
+      "type": "binary",
+      "wrong": 0
+    },
+    {
+      "pattern": "a",
+      "rows": 12,
+      "type": "binary",
+      "wrong": 0
+    },
+    {
+      "pattern": "aa",
+      "rows": 12,
+      "type": "binary",
+      "wrong": 0
+    },
+    {
+      "pattern": "\u00e9",
+      "rows": 12,
+      "type": "binary",
+      "wrong": 0
+    },
+    {
+      "pattern": "\u65e5\u672c",
+      "rows": 12,
+      "type": "binary",
+      "wrong": 0
+    },
+    {
+      "pattern": "\u0000",
+      "rows": 12,
+      "type": "binary",
+      "wrong": 0
+    },
+    {
+      "pattern": "",
+      "rows": 12,
+      "type": "large_binary",
+      "wrong": 0
+    },
+    {
+      "pattern": "a",
+      "rows": 12,
+      "type": "large_binary",
+      "wrong": 0
+    },
+    {
+      "pattern": "aa",
+      "rows": 12,
+      "type": "large_binary",
+      "wrong": 0
+    },
+    {
+      "pattern": "\u00e9",
+      "rows": 12,
+      "type": "large_binary",
+      "wrong": 0
+    },
+    {
+      "pattern": "\u65e5\u672c",
+      "rows": 12,
+      "type": "large_binary",
+      "wrong": 0
+    },
+    {
+      "pattern": "\u0000",
+      "rows": 12,
+      "type": "large_binary",
+      "wrong": 0
+    }
+  ],
+  "pyarrow": "25.0.1",
+  "rows": 288,
+  "wrong": 14
+}

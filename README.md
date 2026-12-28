@@ -1113,3 +1113,33 @@ Verify exits 0 on match, 1 on a valid different delivery, 2 when
 evidence is unavailable. The strict native member and byte limits
 continue to apply. Recompression is intentionally permitted because
 only ordered decoded shard identity is the declared contract.
+
+### Literal match-count delivery across Unicode and binary columns
+
+[Arrow #56396](https://github.com/apache/arrow/issues/56396) reports a
+UTF-8 empty-match counting discrepancy. On actual PyArrow 25.0.1 and
+27.0.0, `arrow_literal_count_replay.py` checks 288 counts per version
+(12 rows, six literal patterns, four column types). Both versions give
+14 wrong counts: seven Unicode rows each for string and large_string
+with an empty pattern. Binary and nonempty literal cases agree with
+the stated contract. See the two archived `observed-arrow-literal-count-*.json`
+files. These are literal, case-sensitive, non-overlapping counts; they
+do not establish regex, grapheme, normalization or locale semantics.
+
+Use the dependency-free acceptance check on your own exported counts.
+The source is an independently approved UTF-8 JSON object, e.g.
+`{"unit":"codepoint","pattern":"","rows":[{"id":"r1","text":"日本"}]}`.
+The producer result is a JSON array, e.g. `[{"id":"r1","count":3}]`.
+For a byte-based contract use `"unit":"utf8-byte"` instead (expected 7).
+Null source values must have null outputs. Supply the independently
+recorded source SHA-256:
+
+```sh
+python literal_count_receipt.py source.json counts.json --source-sha256 APPROVED_SHA256
+```
+
+Exit 0 means exact row identity and counts; 1 means a mismatch; 2 means
+invalid input or an incorrect source pin. The report does not echo text
+or identifiers. Both files are read only, capped at 4 MiB each. This
+does not validate how the producer obtained its input or guarantee
+privacy of count/digest metadata.

@@ -36,6 +36,13 @@ jobs:
       - name: Require actual GNU gzip producer compatibility
         if: matrix.os == 'ubuntu-latest'
         run: python -S -B -c "import unittest; r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromName('test_gzip_member_manifest.GzipManifestTests.native_gnu_gzip_independent_producer')); assert r.wasSuccessful() and r.testsRun==1 and not r.skipped"
+      - name: Require native Arrow literal count controls on two versions
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          python -m pip install pyarrow==25.0.1
+          python -B -c "import json,pathlib; from arrow_literal_count_replay import replay; r=replay(); assert r==json.loads(pathlib.Path('observed-arrow-literal-count-25.json').read_text()); print(json.dumps(r))"
+          python -m pip install pyarrow==27.0.0
+          python -B -c "import json,pathlib; from arrow_literal_count_replay import replay; r=replay(); assert r==json.loads(pathlib.Path('observed-arrow-literal-count-27.json').read_text()); print(json.dumps(r))"
       - name: Node offline suite
         run: node --test *.test.mjs
       - name: Verify million-byte delivery replay
