@@ -54,6 +54,13 @@ jobs:
         run: |
           python -S -B launcher_text_replay.py > native-launcher.json
           cmp native-launcher.json observed-launcher-text.json
+      - name: Require native literal selection replay
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          if ! command -v rg >/dev/null; then sudo apt-get update && sudo apt-get install -y ripgrep; fi
+          python -S -B literal_file_roster_replay.py > native-literal-file-roster.json
+          cmp native-literal-file-roster.json observed-literal-file-roster.json
+          python -O -S -B -m unittest test_literal_file_roster -v
       - name: Node offline suite
         run: node --test *.test.mjs
       - name: Verify million-byte delivery replay

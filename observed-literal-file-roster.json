@@ -1,0 +1,213 @@
+{
+  "cases": [
+    {
+      "exit": 0,
+      "expected": [
+        "app.ts",
+        "docs/语言 x.ts",
+        "src/a.ts"
+      ],
+      "extra": [],
+      "matched": true,
+      "missing": [],
+      "pattern": "*.ts",
+      "scope": "literal_file_hit_roster",
+      "selected_count": 4,
+      "tool": "rg"
+    },
+    {
+      "exit": 0,
+      "expected": [
+        "app.ts",
+        "docs/语言 x.ts",
+        "src/a.ts"
+      ],
+      "extra": [],
+      "matched": true,
+      "missing": [],
+      "pattern": "*.ts",
+      "scope": "literal_file_hit_roster",
+      "selected_count": 4,
+      "tool": "git"
+    },
+    {
+      "exit": 0,
+      "expected": [
+        "app.ts",
+        "docs/语言 x.ts",
+        "src/a.ts"
+      ],
+      "extra": [],
+      "matched": true,
+      "missing": [],
+      "pattern": "*.ts",
+      "scope": "literal_file_hit_roster",
+      "selected_count": 4,
+      "tool": "grep"
+    },
+    {
+      "exit": 0,
+      "expected": [
+        "app.ts",
+        "docs/语言 x.ts",
+        "src/a.ts",
+        "src/b.tsx",
+        "src/ui/c.tsx"
+      ],
+      "extra": [],
+      "matched": true,
+      "missing": [],
+      "pattern": "*.{ts,tsx}",
+      "scope": "literal_file_hit_roster",
+      "selected_count": 6,
+      "tool": "rg"
+    },
+    {
+      "exit": 1,
+      "expected": [
+        "app.ts",
+        "docs/语言 x.ts",
+        "src/a.ts",
+        "src/b.tsx",
+        "src/ui/c.tsx"
+      ],
+      "extra": [],
+      "matched": false,
+      "missing": [
+        "app.ts",
+        "docs/语言 x.ts",
+        "src/a.ts",
+        "src/b.tsx",
+        "src/ui/c.tsx"
+      ],
+      "pattern": "*.{ts,tsx}",
+      "scope": "literal_file_hit_roster",
+      "selected_count": 6,
+      "tool": "git"
+    },
+    {
+      "exit": 1,
+      "expected": [
+        "app.ts",
+        "docs/语言 x.ts",
+        "src/a.ts",
+        "src/b.tsx",
+        "src/ui/c.tsx"
+      ],
+      "extra": [],
+      "matched": false,
+      "missing": [
+        "app.ts",
+        "docs/语言 x.ts",
+        "src/a.ts",
+        "src/b.tsx",
+        "src/ui/c.tsx"
+      ],
+      "pattern": "*.{ts,tsx}",
+      "scope": "literal_file_hit_roster",
+      "selected_count": 6,
+      "tool": "grep"
+    },
+    {
+      "exit": 0,
+      "expected": [
+        "app.ts",
+        "docs/语言 x.ts",
+        "src/a.ts"
+      ],
+      "extra": [],
+      "matched": true,
+      "missing": [],
+      "pattern": "**/*.ts",
+      "scope": "literal_file_hit_roster",
+      "selected_count": 4,
+      "tool": "rg"
+    },
+    {
+      "exit": 0,
+      "expected": [
+        "app.ts",
+        "docs/语言 x.ts",
+        "src/a.ts"
+      ],
+      "extra": [],
+      "matched": false,
+      "missing": [
+        "app.ts"
+      ],
+      "pattern": "**/*.ts",
+      "scope": "literal_file_hit_roster",
+      "selected_count": 4,
+      "tool": "git"
+    },
+    {
+      "exit": 1,
+      "expected": [
+        "app.ts",
+        "docs/语言 x.ts",
+        "src/a.ts"
+      ],
+      "extra": [],
+      "matched": false,
+      "missing": [
+        "app.ts",
+        "docs/语言 x.ts",
+        "src/a.ts"
+      ],
+      "pattern": "**/*.ts",
+      "scope": "literal_file_hit_roster",
+      "selected_count": 4,
+      "tool": "grep"
+    },
+    {
+      "exit": 0,
+      "expected": [
+        "src/a.ts",
+        "src/b.tsx",
+        "src/ui/c.tsx"
+      ],
+      "extra": [],
+      "matched": true,
+      "missing": [],
+      "pattern": "src/**",
+      "scope": "literal_file_hit_roster",
+      "selected_count": 3,
+      "tool": "rg"
+    },
+    {
+      "exit": 0,
+      "expected": [
+        "src/a.ts",
+        "src/b.tsx",
+        "src/ui/c.tsx"
+      ],
+      "extra": [],
+      "matched": true,
+      "missing": [],
+      "pattern": "src/**",
+      "scope": "literal_file_hit_roster",
+      "selected_count": 3,
+      "tool": "git"
+    },
+    {
+      "exit": 1,
+      "expected": [
+        "src/a.ts",
+        "src/b.tsx",
+        "src/ui/c.tsx"
+      ],
+      "extra": [],
+      "matched": false,
+      "missing": [
+        "src/a.ts",
+        "src/b.tsx",
+        "src/ui/c.tsx"
+      ],
+      "pattern": "src/**",
+      "scope": "literal_file_hit_roster",
+      "selected_count": 3,
+      "tool": "grep"
+    }
+  ],
+  "matched": 7
+}
