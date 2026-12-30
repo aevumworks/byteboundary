@@ -16,6 +16,18 @@ class CasefoldSpanTests(unittest.TestCase):
                               for i in range(len(source)) for j in range(i+1,len(source)+1)
                               if source[i:j].casefold()==q.casefold()]
                     self.assertEqual(locate(source.encode(),q.encode())["spans"],expected)
+    def test_sparse_long_source_and_ascii_overlap(self):
+        text="甲🦤"+"x"*30000+"ß"+"y"*30000+"ﬃ"
+        raw=text.encode()
+        prefix=len(("甲🦤"+"x"*30000).encode())
+        out=locate(raw,b"s")
+        self.assertEqual((out["spans"],out["partial_fold_hits"],out["folded_hits"]),([],2,2))
+        self.assertEqual(locate(raw,b"ss")["spans"],[[prefix,prefix+2]])
+        self.assertEqual(locate(raw,b"ffi")["spans"],[[len(raw)-3,len(raw)]])
+        self.assertEqual(locate(raw,b"absent")["folded_hits"],0)
+        self.assertEqual(locate(b"AAAaa",b"aa")["spans"],[[0,2],[1,3],[2,4],[3,5]])
+        self.assertEqual(len(locate(b"a"*4096,b"a")["spans"]),4096)
+
     def test_recorded_native_replay_and_boundaries(self):
         d=run();expected=json.loads((ROOT/"observed-casefold-spans.json").read_text())
         self.assertEqual(d,expected)

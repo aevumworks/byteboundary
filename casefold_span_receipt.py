@@ -11,24 +11,32 @@ def locate(source,query):
         raise ValueError("bounded UTF-8 source and nonempty query required")
     text=source.decode("utf-8","strict");needle=query.decode("utf-8","strict").casefold()
     if not needle:raise ValueError("empty folded query")
-    pieces=[];boundary={0:0};pos=0;offset=0
-    for c in text:
-        part=c.casefold()
-        if not part:raise ValueError("unsupported empty scalar fold")
-        pieces.append(part);pos+=len(part);offset+=len(c.encode("utf-8"));boundary[pos]=offset
-    folded="".join(pieces)
-    if folded!=text.casefold():raise ValueError("unsupported contextual fold")
-    cursor=0;spans=[];partial=0;hits=0
+    folded=text.casefold()
+    cursor=0;pairs=[]
     while True:
         i=folded.find(needle,cursor)
         if i<0:break
-        hits+=1
-        if hits>MAX_MATCHES:raise ValueError("match budget")
-        j=i+len(needle)
-        if i in boundary and j in boundary:
-            spans.append([boundary[i],boundary[j]])
-        else:partial+=1
+        if len(pairs)>=MAX_MATCHES:raise ValueError("match budget")
+        pairs.append((i,i+len(needle)))
         cursor=i+1
+    hits=len(pairs)
+    # ASCII folding preserves every byte boundary; for the full Unicode
+    # path retain only endpoints used by actual folded matches.
+    if text.isascii():
+        spans=[list(pair) for pair in pairs];partial=0
+    else:
+        wanted={v for pair in pairs for v in pair}
+        boundary={0:0} if 0 in wanted else {}
+        pos=offset=0
+        for c in text:
+            part=c.casefold()
+            if not part:raise ValueError("unsupported empty scalar fold")
+            if not folded.startswith(part,pos):raise ValueError("unsupported contextual fold")
+            pos+=len(part);offset+=len(c.encode("utf-8"))
+            if pos in wanted:boundary[pos]=offset
+        if pos!=len(folded):raise ValueError("unsupported contextual fold")
+        spans=[[boundary[i],boundary[j]] for i,j in pairs if i in boundary and j in boundary]
+        partial=hits-len(spans)
     return {"source_sha256":hashlib.sha256(source).hexdigest(),"query_sha256":hashlib.sha256(query).hexdigest(),
             "unicode_version":unicodedata.unidata_version,"spans":spans,"partial_fold_hits":partial,"folded_hits":hits}
 
