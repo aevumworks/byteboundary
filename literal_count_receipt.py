@@ -63,18 +63,30 @@ def receipt(source, observed):
     expected = exact_counts(source)
     if type(observed) is not list:
         raise ValueError("invalid observed rows")
-    actual = {}
+    expected_rows = len(expected)
+    extra_ids = set()
+    absent, consumed = object(), object()
+    shared = wrong = 0
     for row in observed:
         if type(row) is not dict or set(row) != {"id", "count"}:
             raise ValueError("invalid result row")
         key, count = row["id"], row["count"]
-        if type(key) is not str or not key or key in actual or (count is not None and (type(count) is not int or count < 0)):
+        if type(key) is not str or not key or (count is not None and (type(count) is not int or count < 0)):
             raise ValueError("invalid or duplicate result")
-        actual[key] = count
-    missing = sum(k not in actual for k in expected)
-    extra = sum(k not in expected for k in actual)
-    wrong = sum(k in actual and actual[k] != v for k, v in expected.items())
-    return {"expected_rows": len(expected), "observed_rows": len(actual), "missing": missing,
+        # Mark the already validated source ledger in place. Only unknown
+        # identities need a separate set for duplicate detection.
+        wanted = expected.get(key, absent)
+        if wanted is consumed or (wanted is absent and key in extra_ids):
+            raise ValueError("invalid or duplicate result")
+        if wanted is absent:
+            extra_ids.add(key)
+        else:
+            expected[key] = consumed
+            shared += 1
+            wrong += wanted != count
+    missing = expected_rows - shared
+    extra = len(extra_ids)
+    return {"expected_rows": expected_rows, "observed_rows": shared+extra, "missing": missing,
             "extra": extra, "wrong_counts": wrong, "accepted": missing == extra == wrong == 0}
 
 

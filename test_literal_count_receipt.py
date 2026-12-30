@@ -67,3 +67,25 @@ class LiteralCountTests(unittest.TestCase):
                 exact_counts(plan)
             with self.assertRaises(UnicodeError):
                 exact_counts(dict(plan,pattern="\udfff"))
+
+    def test_consumed_ledger_matches_independent_roster_oracle(self):
+        from itertools import product
+        source={"unit":"codepoint","pattern":"é","rows":[
+            {"id":"a","text":"éé"},{"id":"b","text":None},{"id":"中","text":"e\u0301"}]}
+        values={"a":2,"b":None,"中":0}
+        for size in range(4):
+            for roster in product(("a","b","中","extra"),repeat=size):
+                for counts in product((None,0,2),repeat=size):
+                    observed=[{"id":k,"count":v} for k,v in zip(roster,counts)]
+                    if len(set(roster))!=len(roster):
+                        with self.assertRaises(ValueError):receipt(source,observed)
+                        continue
+                    result=dict(zip(roster,counts))
+                    missing=len(values.keys()-result.keys());extra=len(result.keys()-values.keys())
+                    wrong=sum(values[k]!=result[k] for k in values.keys()&result.keys())
+                    self.assertEqual(receipt(source,observed),{
+                      "expected_rows":3,"observed_rows":size,"missing":missing,"extra":extra,
+                      "wrong_counts":wrong,"accepted":not (missing or extra or wrong)})
+        with self.assertRaises(ValueError):
+            receipt(source,[{"id":"extra","count":0},{"id":"a","count":True}])
+        self.assertEqual(exact_counts(source),values)
