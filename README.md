@@ -1152,3 +1152,30 @@ Ten positive and nine negative invented files calibrate actual pinned
 Gemini CLI decoding helpers, including incomplete code units, legitimate
 replacement characters and ambiguous imports. The read-only command refuses
 invalid text and optionally checks independent raw/text pins.
+
+### Case-insensitive search positions are not original byte positions
+
+Python's [default Unicode casefold](https://docs.python.org/3.12/library/stdtypes.html#str.casefold)
+can expand a scalar (for example, sharp s into two letters), changing
+both lengths and match boundaries. An index in the transformed string
+is not an index into the original source.
+
+Nine original fixtures, CPython 3.12 / Unicode 15.0, contain 22 folded
+hits. Naively using folded code-point offsets to slice the source finds
+only eight valid slices. Eighteen hits are exact whole-scalar original
+substrings; four land inside an expanded scalar and are explicitly
+reported separately. UTF-8 byte spans are half-open and overlapping
+matches are retained. The reference checks every short substring
+independently over an 11-character alphabet and nine queries.
+
+```sh
+python -S -B -m unittest test_casefold_span_receipt
+python -B casefold_span_replay.py
+python -S -B casefold_span_receipt.py source.txt query.txt --require-source-sha256 SHA256
+```
+
+Read-only, bounded exact literal matching under Python default casefold,
+not locale-sensitive casing, normalization, regex, grapheme boundaries,
+or edit authorization. Source and query hashes plus Unicode version
+identify a capture; no source text is emitted. A result can legitimately
+have zero spans and exits 0 if the search completed, 2 if unavailable.
