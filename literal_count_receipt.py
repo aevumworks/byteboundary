@@ -25,13 +25,21 @@ def read_json(path, pin=None):
     return json.loads(raw.decode('utf-8'), object_pairs_hook=unique), digest
 
 
+def _utf8_length(value):
+    """Validate strict UTF-8 scalars and count bytes in bounded scratch."""
+    if value.isascii():
+        return len(value)
+    return sum(len(value[i:i+16384].encode("utf-8","strict"))
+               for i in range(0,len(value),16384))
+
+
 def exact_counts(source):
     if not isinstance(source, dict) or set(source) != {"unit", "pattern", "rows"}:
         raise ValueError("invalid source")
     unit, pattern, rows = source["unit"], source["pattern"], source["rows"]
     if unit not in ("codepoint", "utf8-byte") or type(pattern) is not str or type(rows) is not list:
         raise ValueError("invalid count contract")
-    pattern.encode("utf-8", "strict")
+    _utf8_length(pattern)
     result = {}
     for row in rows:
         if type(row) is not dict or set(row) != {"id", "text"}:
@@ -39,12 +47,15 @@ def exact_counts(source):
         key, value = row["id"], row["text"]
         if type(key) is not str or not key or key in result or (value is not None and type(value) is not str):
             raise ValueError("invalid or duplicate row identity/value")
-        key.encode("utf-8", "strict")
+        _utf8_length(key)
         if value is None:
             result[key] = None
         else:
-            raw = value.encode("utf-8", "strict")
-            result[key] = value.count(pattern) if unit == "codepoint" else raw.count(pattern.encode("utf-8"))
+            length = _utf8_length(value)
+            # A nonempty valid UTF-8 pattern begins with a leading byte,
+            # never a continuation byte. Its matches are exactly the same
+            # scalar sequences; only the empty pattern has different units.
+            result[key] = length + 1 if unit == "utf8-byte" and not pattern else value.count(pattern)
     return result
 
 

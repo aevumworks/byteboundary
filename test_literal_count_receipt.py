@@ -38,3 +38,32 @@ class LiteralCountTests(unittest.TestCase):
             out_path.write_text('[{"id":"x","count":2}]')
             self.assertEqual(subprocess.run(cmd+[pin], capture_output=True).returncode, 0)
             self.assertEqual(subprocess.run(cmd+["0"*64], capture_output=True).returncode, 2)
+
+
+    def test_utf8_nonempty_equivalence_and_chunked_length(self):
+        from itertools import product
+        chars=("a","é","鹈","🙂","\u0301","\x00")
+        texts=["".join(p) for n in range(4) for p in product(chars,repeat=n)]
+        patterns=["".join(p) for n in range(3) for p in product(chars,repeat=n)]
+        rows=[{"id":str(i),"text":v} for i,v in enumerate(texts)]
+        for pattern in patterns:
+            for unit in ("codepoint","utf8-byte"):
+                plan={"unit":unit,"pattern":pattern,"rows":rows}
+                native={str(i):(v.count(pattern) if unit=="codepoint" else
+                                 v.encode("utf-8").count(pattern.encode("utf-8")))
+                        for i,v in enumerate(texts)}
+                self.assertEqual(exact_counts(plan),native)
+        # Include matches across validation-chunk boundaries and a malformed
+        # scalar at the very end, after an earlier row already matched.
+        long="鹈"*16383+"a🙂"+"a"*16383+"🙂"
+        for pattern in ("","a🙂","🙂","鹈鹈"):
+            plan={"unit":"utf8-byte","pattern":pattern,
+                  "rows":[{"id":"long","text":long}]}
+            self.assertEqual(exact_counts(plan),{"long":long.encode().count(pattern.encode())})
+        for unit in ("codepoint","utf8-byte"):
+            plan={"unit":unit,"pattern":"a","rows":[{"id":"ok","text":"a"},
+                  {"id":"bad","text":long+"\ud800"}]}
+            with self.assertRaises(UnicodeError):
+                exact_counts(plan)
+            with self.assertRaises(UnicodeError):
+                exact_counts(dict(plan,pattern="\udfff"))
