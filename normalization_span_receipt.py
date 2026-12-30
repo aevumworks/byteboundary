@@ -21,7 +21,12 @@ def locate(source,query,form):
         if len(positions)>=MAX_MATCHES:raise ValueError('normalized hit budget')
         positions.append(k);cursor=k+1
     hits=len(positions);unmapped=0;spans=[]
-    if positions:
+    if positions and text.isascii():
+        # ASCII is invariant under NFC/NFKC and each scalar is one byte.
+        # Any normalized hit has exactly one separable original span,
+        # even when the *query* normalizes from non-ASCII to ASCII.
+        spans=[[k,k+len(needle)] for k in positions]
+    elif positions:
         needed={v for k in positions for v in (k,k+len(needle))}
         offsets=[0]
         for ch in text:offsets.append(offsets[-1]+len(ch.encode('utf8')))

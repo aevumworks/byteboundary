@@ -1,4 +1,15 @@
-"""Reproduce exact normalized search and compare retained prefix/suffix storage."""
+"""Reproduce exact normalized search and compare retained prefix/suffix storage.
+
+For entirely ASCII sources NFC/NFKC preserves bytes and code points;
+even non-ASCII queries that normalize to ASCII can map hits directly.
+Comparison with 3c0850f on Python 3.12: 1,024 ASCII "a" characters
+and the NFKC query "ａａ" yield 1,023 overlapping identical source spans.
+Twenty alternating runs gave median 4.27 ms vs 0.533 ms; traced peak
+374,402 vs 134,754 bytes with inputs already allocated. Mixed Unicode
+uses the original cut procedure (ligature control report and traced
+peak unchanged). These are local bounded function measurements,
+not general Unicode search throughput or total process memory.
+"""
 from collections import defaultdict
 import json
 import time

@@ -46,3 +46,21 @@ class NormalizeSpans(unittest.TestCase):
             report=locate(b'a'*1024,b'Z','NFC')
             self.assertEqual(report['normalized_hits'],0)
             self.assertEqual(wrapped.call_count,2)
+
+
+    def test_ascii_direct_spans_with_normalized_nonascii_queries(self):
+        from unittest.mock import patch
+        for source in (b'', b'aaa', b'A A A', b'ffi ffi', b'\x00a\r\na\t'):
+            for query in ('a','aa','Ａ','A','ﬃ','fi','é','\x00','\r\n'):
+                for form in ('NFC','NFKC'):
+                    with self.subTest(source=source,query=query,form=form):
+                        expected = self.oracle(source.decode(),query,form)
+                        actual = locate(source,query.encode(),form)
+                        self.assertEqual(actual['spans'],expected)
+                        self.assertEqual(actual['normalized_hits'],len(expected))
+                        self.assertEqual(actual['unmapped_hits'],0)
+        # Dense overlapping hits should not renormalize each cut/middle.
+        with patch.object(unicodedata,'normalize',wraps=unicodedata.normalize) as calls:
+            r=locate(b'a'*1024,'ａａ'.encode(),'NFKC')
+        self.assertEqual(r['spans'],[[i,i+2] for i in range(1023)])
+        self.assertEqual(calls.call_count,2)
