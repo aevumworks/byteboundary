@@ -1,5 +1,8 @@
 """Bounded retained carry for exact streaming NFD/NFKD over scalar text chunks."""
 import unicodedata as ud
+import re
+
+_ASCII_RUNS=re.compile(r"[\x00-\x7f]+|[^\x00-\x7f]+")
 
 
 class CarryBudgetExceeded(ValueError):
@@ -25,19 +28,29 @@ class DecompositionStream:
     def feed(self, chunk):
         if self.closed: raise ValueError("stream already finished or failed")
         if not isinstance(chunk,str): raise TypeError("expected scalar text")
+        if not chunk:return ""
+        # ASCII scalars are unchanged by NFD/NFKD and all have combining
+        # class zero. The first one flushes any retained nonstarter run.
+        if chunk.isascii():return self._flush()+chunk if self.pending else chunk
         out=[]
         try:
-            for cp in chunk:
-                if 0xD800<=ord(cp)<=0xDFFF: raise ValueError("isolated surrogate")
-                for char in ud.normalize(self.form,cp):
-                    if ud.combining(char)==0:
-                        out.append(self._flush())
-                        out.append(char)
-                    else:
-                        if len(self.pending)>=self.max_nonstarters:
-                            raise CarryBudgetExceeded("decomposed nonstarter carry exceeds budget")
-                        self.pending.append(char)
-                        self.max_pending=max(self.max_pending,len(self.pending))
+            for match in _ASCII_RUNS.finditer(chunk):
+                run=match.group()
+                if run.isascii():
+                    if self.pending:out.append(self._flush())
+                    out.append(run)
+                    continue
+                for cp in run:
+                    if 0xD800<=ord(cp)<=0xDFFF: raise ValueError("isolated surrogate")
+                    for char in ud.normalize(self.form,cp):
+                        if ud.combining(char)==0:
+                            out.append(self._flush())
+                            out.append(char)
+                        else:
+                            if len(self.pending)>=self.max_nonstarters:
+                                raise CarryBudgetExceeded("decomposed nonstarter carry exceeds budget")
+                            self.pending.append(char)
+                            self.max_pending=max(self.max_pending,len(self.pending))
         except ValueError:
             self.closed=True
             self.pending.clear()

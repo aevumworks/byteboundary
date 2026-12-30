@@ -35,5 +35,24 @@ class StreamingDecompositionTests(unittest.TestCase):
         for form in ("NFC","NFKC"):
             with self.assertRaises(ValueError):DecompositionStream(form)
 
+    def test_ascii_runs_flush_once_and_keep_carry_budget(self):
+        ascii_text="".join(map(chr,range(128)))*20
+        for form in ("NFD","NFKD"):
+            st=DecompositionStream(form,3)
+            self.assertEqual(st.feed("\u0301\u0323"),"")
+            self.assertEqual(st.feed(""),"")
+            self.assertEqual(st.feed(ascii_text),ud.normalize(form,"\u0301\u0323")+ascii_text)
+            self.assertEqual(st.max_pending,2)
+            mixed=ascii_text+"é\u0323"+ascii_text+"ﬃ\u0301"
+            result=st.feed(mixed)+st.finish()
+            self.assertEqual(result,ud.normalize(form,mixed))
+            limited=DecompositionStream(form,1)
+            with self.assertRaises(CarryBudgetExceeded):
+                limited.feed(ascii_text+"é\u0323"+ascii_text)
+            with self.assertRaises(ValueError):limited.finish()
+            surrogate=DecompositionStream(form)
+            with self.assertRaises(ValueError):surrogate.feed(ascii_text+"\ud800"+ascii_text)
+            with self.assertRaises(ValueError):surrogate.feed(ascii_text)
+
 
 if __name__=="__main__":unittest.main()
