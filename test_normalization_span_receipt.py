@@ -1,0 +1,29 @@
+import itertools,unittest,unicodedata
+from normalization_span_receipt import locate
+from normalization_span_replay import CASES
+
+class NormalizeSpans(unittest.TestCase):
+    def oracle(self,s,q,form):
+        n=lambda v:unicodedata.normalize(form,v);needle=n(q);whole=n(s);out=[]
+        for i in range(len(s)):
+            for j in range(i+1,len(s)+1):
+                if n(s[i:j])==needle and n(s[:i])+needle+n(s[j:])==whole:out.append([len(s[:i].encode()),len(s[:j].encode())])
+        return sorted(out)
+    def test_native_known_edges(self):
+        for _,s,q in CASES:
+            for form in ('NFC','NFKC'):
+                self.assertEqual(sorted(locate(s.encode(),q.encode(),form)['spans']),self.oracle(s,q,form))
+        self.assertEqual(locate('ﬃ'.encode(),b'fi','NFKC')['unmapped_hits'],1)
+        self.assertEqual(locate('a\u0315\u0300'.encode(),'à'.encode(),'NFC')['unmapped_hits'],1)
+    def test_all_small_strings_and_queries(self):
+        alphabet=('e','\u0301','\u0315','\u0300','ﬃ','f','i','é','🦤')
+        for length in range(4):
+            for chars in itertools.product(alphabet,repeat=length):
+                s=''.join(chars)
+                for q in ('e','é','fi','ffi','\u0315','🦤'):
+                    for form in ('NFC','NFKC'):
+                        self.assertEqual(sorted(locate(s.encode(),q.encode(),form)['spans']),self.oracle(s,q,form))
+    def test_invalid(self):
+        for x,y in ((b'\xff',b'a'),(b'a',b''),(b'a'*1025,b'a')):
+            with self.assertRaises(ValueError):locate(x,y,'NFC')
+        with self.assertRaises(ValueError):locate(b'a',b'a','NFD')

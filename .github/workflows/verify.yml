@@ -43,6 +43,10 @@ jobs:
           python -B -c "import json,pathlib; from arrow_literal_count_replay import replay; r=replay(); assert r==json.loads(pathlib.Path('observed-arrow-literal-count-25.json').read_text()); print(json.dumps(r))"
           python -m pip install pyarrow==27.0.0
           python -B -c "import json,pathlib; from arrow_literal_count_replay import replay; r=replay(); assert r==json.loads(pathlib.Path('observed-arrow-literal-count-27.json').read_text()); print(json.dumps(r))"
+      - name: Require exact normalization span receipts
+        run: |
+          python -O -S -B -m unittest test_normalization_span_receipt
+          python -S -B -c "import json,pathlib; from normalization_span_replay import replay; assert replay()==json.loads(pathlib.Path('observed-normalization-spans.json').read_text())"
       - name: Node offline suite
         run: node --test *.test.mjs
       - name: Verify million-byte delivery replay

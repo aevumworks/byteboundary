@@ -1179,3 +1179,16 @@ not locale-sensitive casing, normalization, regex, grapheme boundaries,
 or edit authorization. Source and query hashes plus Unicode version
 identify a capture; no source text is emitted. A result can legitimately
 have zero spans and exits 0 if the search completed, 2 if unavailable.
+
+### A normalized search result is not automatically an editable original span
+
+The [normalization span receipt](normalization_span_receipt.py) binds each complete whole-text NFC or NFKC match to original byte boundaries only when normalizing the left prefix, matched original span, and right suffix separately gives exactly the whole normalized text. A compatibility ligature `ﬃ` contains a normalized `fi` match but no whole original scalar span for just `fi`. Likewise canonical combining-mark reordering can make a normalized `à` appear before a mark that preceded the combining grave in the original. That partial match has no separable contiguous original span under this contract. The tool does not infer edit permission or modify text.
+
+```sh
+python -S -B normalization_span_receipt.py approved.txt query.txt --form NFC --require-source-sha256 HEX
+python -S -B normalization_span_replay.py
+python -O -S -B -m unittest test_normalization_span_receipt
+node --test normalization-span-native.test.mjs
+```
+
+On nine original fixtures × both normalization forms, 34 normalized hits include 3 unmapped hits (one partial ligature, two canonical-reordering cases). All 31 admitted original spans are independently checked. The CPython exhaustive independent oracle covers 9,840 short-string/query/form combinations; a separate V8 normalization and Buffer byte-length oracle checks all 18 fixed captures. No regex matching, editing, grapheme safety, streaming or general locale semantics are implied. In particular this is not an isolated-substring search: a raw `e` before an acute combining mark need not survive as a separate `e` in whole-text NFC. The bounded algorithm uses at most 1,024 Unicode scalars, 16 KiB source bytes, 1 KiB nonempty query, and 4,096 normalized hits. It reports zero-based half-open UTF-8 spans, raw source and query digests, normalization form and runtime Unicode version. Exit 0 means a report exists (even zero mapped spans), 2 unavailable. Retain approved source bytes independently. [Recorded results](observed-normalization-spans.json).
