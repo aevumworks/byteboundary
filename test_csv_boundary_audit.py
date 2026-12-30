@@ -52,3 +52,31 @@ class CSVBoundaryTests(unittest.TestCase):
         self.assertTrue(all(x["same_rows"] for x in control["comparison"].values()))
         with self.assertRaises(UnicodeDecodeError):assess(b'\xff')
         with self.assertRaises(csv.Error):assess(b'id,text\n1,"unterminated')
+
+    def test_streamed_alternates_match_native_materialized_oracle(self):
+        from itertools import product
+        def oracle(text):
+            reference=list(csv.reader(io.StringIO(text,newline=""),strict=True))
+            shape=[len(row) for row in reference];out={}
+            for name,source in (("universal_newlines",io.StringIO(text,newline=None)),
+                                ("splitlines",text.splitlines()),
+                                ("splitlines_keepends",text.splitlines(keepends=True)),
+                                ("split_lf",text.split("\n"))):
+                try:rows=list(csv.reader(source,strict=True))
+                except csv.Error:
+                    out[name]={"parsed":False,"same_rows":False}
+                    continue
+                aligned=shape==[len(r) for r in rows]
+                out[name]={"parsed":True,"row_count":len(rows),"same_shape":aligned,
+                           "same_rows":rows==reference,"different_cells_if_aligned":
+                           sum(a!=b for x,y in zip(reference,rows) for a,b in zip(x,y)) if aligned else None}
+            return {"reference_row_count":len(reference),"reference_field_count":sum(shape),"comparison":out}
+        fields=("", "a,b", 'a"b', "你好", "x\r\ny", "x\ry", "a\u2028b", "a\u0085b")
+        for a,b,e in product(fields,fields,("\n","\r\n","\r")):
+            f=io.StringIO(newline="")
+            writer=csv.writer(f,lineterminator=e,quoting=csv.QUOTE_ALL)
+            writer.writerow(["id","note"]);writer.writerow([a,b]);writer.writerow([b,a])
+            for text in (f.getvalue(),f.getvalue()[:-len(e)]):
+                self.assertEqual(assess(text.encode()),oracle(text))
+        for text in ("","\n","\r\n","a,b\r\nc,d\n",TEXT*1000):
+            self.assertEqual(assess(text.encode()),oracle(text))

@@ -54,3 +54,26 @@ tested policies agree with the reference on this file, exit 1 means at
 least one differs (not that the original CSV is invalid), and exit 2
 means the comparison could not be made. It does not establish schema,
 identities, numeric types or content correctness.
+
+### One alternate policy at a time
+
+The comparison retains the native reference but streams each alternate
+parser to completion. It constructs only one alternate line source at
+a time and never retains an entire second parsed table. A late parser
+error still returns `parsed: false`, even if earlier rows differed.
+Different-cell counts remain available only when the complete row shapes
+match.
+
+Local Python 3.12 calibration with the same full reports:
+
+| Input | Median before / after (s) | Peak extra Python allocation, before / after |
+| --- | ---: | ---: |
+| 80,000 quoted CRLF data rows | 0.617 / 0.193 | 58,758,468 / 19,668,955 bytes |
+| 30,000 repeated mixed Unicode / quoted-newline groups | 0.464 / 0.366 | 88,374,305 / 27,808,063 bytes |
+
+These are local synthetic measurements, not a universal performance
+guarantee. The 389 materialized native-parser oracle comparisons
+exercise CR/LF/CRLF records, quoted multiline and Unicode line separators,
+empty and escaped fields, and missing terminal newlines. The reference
+and a single alternate line source can still require memory proportional
+to the capped input.

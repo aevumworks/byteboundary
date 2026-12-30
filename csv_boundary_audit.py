@@ -19,25 +19,36 @@ def assess(raw):
         raise ValueError("input too large")
     text=raw.decode("utf-8","strict")
     reference=parse(io.StringIO(text,newline=""))
-    shape=[len(r) for r in reference]
     modes={
-        "universal_newlines":io.StringIO(text,newline=None),
-        "splitlines":text.splitlines(),
-        "splitlines_keepends":text.splitlines(keepends=True),
-        "split_lf":text.split("\n"),
+        "universal_newlines":lambda:io.StringIO(text,newline=None),
+        "splitlines":text.splitlines,
+        "splitlines_keepends":lambda:text.splitlines(keepends=True),
+        "split_lf":lambda:text.split("\n"),
     }
-    results={}
-    for mode,source in modes.items():
+    def compare_source(source):
+        # Retain only the approved native reference. Each alternate line
+        # source is created and parsed separately; late parser failures
+        # still override earlier mismatches, as in the materialized path.
+        count=changed=0
+        same_shape=same_rows=True
         try:
-            rows=parse(source)
+            for row in csv.reader(source,strict=True):
+                if count>=len(reference):
+                    same_shape=same_rows=False
+                else:
+                    expected=reference[count]
+                    if len(row)!=len(expected):same_shape=False
+                    if row!=expected:
+                        same_rows=False
+                        if same_shape:changed+=sum(a!=b for a,b in zip(row,expected))
+                count+=1
         except csv.Error:
-            results[mode]={"parsed":False,"same_rows":False}
-            continue
-        same_shape=[len(r) for r in rows]==shape
-        changed=sum(a!=b for r,s in zip(reference,rows) for a,b in zip(r,s)) if same_shape else None
-        results[mode]={"parsed":True,"row_count":len(rows),"same_shape":same_shape,
-                       "same_rows":rows==reference,"different_cells_if_aligned":changed}
-    return {"reference_row_count":len(reference),"reference_field_count":sum(shape),
+            return {"parsed":False,"same_rows":False}
+        if count!=len(reference):same_shape=same_rows=False
+        return {"parsed":True,"row_count":count,"same_shape":same_shape,
+                "same_rows":same_rows,"different_cells_if_aligned":changed if same_shape else None}
+    results={mode:compare_source(factory()) for mode,factory in modes.items()}
+    return {"reference_row_count":len(reference),"reference_field_count":sum(map(len,reference)),
             "comparison":results}
 
 
