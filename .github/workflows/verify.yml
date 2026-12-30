@@ -47,6 +47,13 @@ jobs:
         run: |
           python -O -S -B -m unittest test_normalization_span_receipt
           python -S -B -c "import json,pathlib; from normalization_span_replay import replay; assert replay()==json.loads(pathlib.Path('observed-normalization-spans.json').read_text())"
+      - name: Verify portable launcher contract
+        run: python -O -S -B -m unittest test_launcher_text_receipt -v
+      - name: Require actual Linux interpreter and direct launcher distinction
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          python -S -B launcher_text_replay.py > native-launcher.json
+          cmp native-launcher.json observed-launcher-text.json
       - name: Node offline suite
         run: node --test *.test.mjs
       - name: Verify million-byte delivery replay

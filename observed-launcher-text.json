@@ -1,0 +1,71 @@
+{
+  "cases": [
+    {
+      "bom": false,
+      "crlf": false,
+      "direct": "printed",
+      "explicit": "printed",
+      "receipt_matches": true,
+      "runtime": "node"
+    },
+    {
+      "bom": false,
+      "crlf": true,
+      "direct": "failed",
+      "explicit": "printed",
+      "receipt_matches": false,
+      "runtime": "node"
+    },
+    {
+      "bom": true,
+      "crlf": false,
+      "direct": "exec_format_error",
+      "explicit": "failed",
+      "receipt_matches": false,
+      "runtime": "node"
+    },
+    {
+      "bom": true,
+      "crlf": true,
+      "direct": "exec_format_error",
+      "explicit": "failed",
+      "receipt_matches": false,
+      "runtime": "node"
+    },
+    {
+      "bom": false,
+      "crlf": false,
+      "direct": "printed",
+      "explicit": "printed",
+      "receipt_matches": true,
+      "runtime": "python3"
+    },
+    {
+      "bom": false,
+      "crlf": true,
+      "direct": "failed",
+      "explicit": "printed",
+      "receipt_matches": false,
+      "runtime": "python3"
+    },
+    {
+      "bom": true,
+      "crlf": false,
+      "direct": "exec_format_error",
+      "explicit": "printed",
+      "receipt_matches": false,
+      "runtime": "python3"
+    },
+    {
+      "bom": true,
+      "crlf": true,
+      "direct": "exec_format_error",
+      "explicit": "printed",
+      "receipt_matches": false,
+      "runtime": "python3"
+    }
+  ],
+  "direct_successes": 2,
+  "explicit_successes": 6,
+  "native_launches": 16
+}

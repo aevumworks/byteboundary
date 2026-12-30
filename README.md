@@ -57,6 +57,10 @@ itself differs, compare with the uncut case and record the runtime and
 codec before blaming the caller. These are controlled comparisons, not
 evidence of how an unobserved application behaves.
 
+## Source launcher byte preflight
+
+[Read-only launch contract](LAUNCHER-TEXT-RECEIPT.md): distinguish UTF-8 BOM and CRLF first-line delivery from actual interpreter execution. Try the two supported env-shebang checks without executing the supplied source.
+
 ## Sharing a report without excerpts
 
 ```sh
