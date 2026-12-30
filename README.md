@@ -1198,3 +1198,28 @@ node --test normalization-span-native.test.mjs
 On nine original fixtures × both normalization forms, 34 normalized hits include 3 unmapped hits (one partial ligature, two canonical-reordering cases). All 31 admitted original spans are independently checked. The CPython exhaustive independent oracle covers 9,840 short-string/query/form combinations; a separate V8 normalization and Buffer byte-length oracle checks all 18 fixed captures. No regex matching, editing, grapheme safety, streaming or general locale semantics are implied. In particular this is not an isolated-substring search: a raw `e` before an acute combining mark need not survive as a separate `e` in whole-text NFC. The bounded algorithm uses at most 1,024 Unicode scalars, 16 KiB source bytes, 1 KiB nonempty query, and 4,096 normalized hits. It reports zero-based half-open UTF-8 spans, raw source and query digests, normalization form and runtime Unicode version. Exit 0 means a report exists (even zero mapped spans), 2 unavailable. Retain approved source bytes independently. [Recorded results](observed-normalization-spans.json).
 
 [Literal file-hit roster](LITERAL-FILE-ROSTER.md): compare selected files and returned hits across search backends.
+
+### Keep only the normalized match endpoints
+
+The same separability contract can avoid retaining normalized copies of
+every prefix and suffix. Search the whole normalized string first. Only
+the match endpoints can admit original boundaries; when both cuts
+are independently separable and the normalized middle equals the
+query, the complete concatenation is already established. Unmapped
+hits and exact ordering are unchanged, including overlaps and
+compatibility expansions. The original scalar and byte budgets remain.
+
+```sh
+python -S -B normalization_span_memory_replay.py
+```
+
+A direct previous-source versus new-source comparison on Python 3.12.16
+at 1,024 scalars produced identical complete reports for five fixtures.
+The measured traced allocation peaks fell from 1,357,709 to 2,740
+bytes for an absent query and from 4,551,842 to 56,742 for a sparse
+astral-text query. Dense overlapping matches dropped from 1,438,415
+to 375,494 bytes. These are local function-allocation measurements,
+not process RSS or guaranteed timings. The optional replay compares
+the materialized-cut oracle against the optimized implementation
+on deterministic original strings; it does not require file access
+or assert a timing threshold.

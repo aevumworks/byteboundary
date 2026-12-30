@@ -12,29 +12,36 @@ def locate(source,query,form):
     text=source.decode('utf8','strict');needle=unicodedata.normalize(form,query.decode('utf8','strict'))
     if len(text)>SCALAR_LIMIT or not needle:raise ValueError('source scalar budget or empty query')
     norm=lambda s:unicodedata.normalize(form,s)
-    whole=norm(text);offsets=[0]
-    for ch in text:offsets.append(offsets[-1]+len(ch.encode('utf8')))
-    # Admit a cut only when independently normalizing the two sides gives
-    # exactly the complete normalized string. This avoids guessing across
-    # composition, reordering and compatibility expansions.
-    starts={};prefix=[];suffix=[]
-    for i in range(len(text)+1):
-        p,s=norm(text[:i]),norm(text[i:]);prefix.append(p);suffix.append(s)
-        if p+s==whole:starts.setdefault(len(p),[]).append(i)
-    cursor=0;hits=0;unmapped=0;spans=[]
+    whole=norm(text)
+    # Find normalized occurrences first; only their endpoints can admit spans.
+    cursor=0;positions=[]
     while True:
         k=whole.find(needle,cursor)
         if k<0:break
-        hits+=1
-        if hits>MAX_MATCHES:raise ValueError('normalized hit budget')
-        end=k+len(needle);valid=[]
-        for i in starts.get(k,[]):
-            for j in starts.get(end,[]):
-                if i<j and norm(text[i:j])==needle and prefix[i]+needle+suffix[j]==whole:valid.append([offsets[i],offsets[j]])
-        if len(valid)>1:raise ValueError('ambiguous original span')
-        if valid:spans.extend(valid)
-        else:unmapped+=1
-        cursor=k+1
+        if len(positions)>=MAX_MATCHES:raise ValueError('normalized hit budget')
+        positions.append(k);cursor=k+1
+    hits=len(positions);unmapped=0;spans=[]
+    if positions:
+        needed={v for k in positions for v in (k,k+len(needle))}
+        offsets=[0]
+        for ch in text:offsets.append(offsets[-1]+len(ch.encode('utf8')))
+        # A separable cut must produce exactly the prefix and suffix at its
+        # normalized position. Retain only raw indices, not copies of both sides.
+        starts={}
+        for i in range(len(text)+1):
+            p=norm(text[:i]);k=len(p)
+            if k in needed and whole.startswith(p) and norm(text[i:])==whole[k:]:
+                starts.setdefault(k,[]).append(i)
+        for k in positions:
+            end=k+len(needle);valid=[]
+            for i in starts.get(k,[]):
+                for j in starts.get(end,[]):
+                    # Both independently admitted cuts establish the exterior
+                    # sides; matching the normalized middle completes the proof.
+                    if i<j and norm(text[i:j])==needle:valid.append([offsets[i],offsets[j]])
+            if len(valid)>1:raise ValueError('ambiguous original span')
+            if valid:spans.extend(valid)
+            else:unmapped+=1
     return {'source_sha256':hashlib.sha256(source).hexdigest(),'query_sha256':hashlib.sha256(query).hexdigest(),'form':form,'unicode_version':unicodedata.unidata_version,'spans':spans,'normalized_hits':hits,'unmapped_hits':unmapped,'scope':'separable_normalized_whole_text_occurrences'}
 
 

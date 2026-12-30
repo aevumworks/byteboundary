@@ -27,3 +27,22 @@ class NormalizeSpans(unittest.TestCase):
         for x,y in ((b'\xff',b'a'),(b'a',b''),(b'a'*1025,b'a')):
             with self.assertRaises(ValueError):locate(x,y,'NFC')
         with self.assertRaises(ValueError):locate(b'a',b'a','NFD')
+
+    def test_large_sparse_dense_and_unmapped_controls(self):
+        self.assertEqual(locate(b'a'*1024,b'Z','NFC')['spans'],[])
+        sparse=('a'*511+'ﬃ'+'b'*512).encode()
+        self.assertEqual(locate(sparse,b'ffi','NFKC')['spans'],[[511,514]])
+        dense=locate(b'a'*1024,b'aa','NFC')
+        self.assertEqual(dense['spans'],[[i,i+2] for i in range(1023)])
+        marks=locate(('a\u0315\u0300'*341).encode(),'à'.encode(),'NFC')
+        self.assertEqual((marks['normalized_hits'],marks['unmapped_hits'],marks['spans']),(341,341,[]))
+        astral=locate(('🦤'*1023+'e').encode(),b'e','NFC')
+        self.assertEqual(astral['spans'],[[4092,4093]])
+
+    def test_absent_query_does_not_normalize_all_prefixes(self):
+        from unittest.mock import patch
+        normalize=unicodedata.normalize
+        with patch.object(unicodedata,'normalize',wraps=normalize) as wrapped:
+            report=locate(b'a'*1024,b'Z','NFC')
+            self.assertEqual(report['normalized_hits'],0)
+            self.assertEqual(wrapped.call_count,2)
