@@ -1,0 +1,25 @@
+name: Native exact byte edit receipt
+on:
+  push:
+    paths: ['byte_edit*.py','test_byte_edit_receipt.py','byte-edit-native-observed.json','.github/workflows/byte-edit-native.yml']
+  pull_request:
+    paths: ['byte_edit*.py','test_byte_edit_receipt.py','byte-edit-native-observed.json','.github/workflows/byte-edit-native.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          root="$(mktemp -d)"
+          curl -fsSL --max-time 30 https://raw.githubusercontent.com/openai/openai-agents-python/v0.30.0/src/agents/apply_diff.py -o "$root/apply_diff.py"
+          test "$(git hash-object "$root/apply_diff.py")" = a1d7ab09594e14ea0e799b95eb727f46af258465
+          python -S -B byte_edit_native_replay.py "$root/apply_diff.py" > actual.json
+          cmp actual.json byte-edit-native-observed.json
+          python -S -B -m unittest test_byte_edit_receipt
