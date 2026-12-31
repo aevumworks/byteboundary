@@ -31,3 +31,15 @@ installed, `python -B tokenizer_id_file_trials.py` captures actual
 synthetic before/after encodings over 24 cases and checks the receipt
 against the live experiment. Its baseline is a controlled before snapshot,
 not a verified model's intended encoding.
+
+Try the actual command-line path without installing a tokenizer:
+
+```sh
+python -S -B examples/try_token_id_delivery.py
+```
+
+Seven invented captures distinguish unchanged records, changed ID/text,
+changed order, omitted/duplicate query identities and a wrong approval
+pin. All files are temporary and checked unchanged after each call.
+The trial does not execute native tokenizers; the independent native
+study above is separate.

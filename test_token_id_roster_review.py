@@ -42,5 +42,20 @@ class TestRoster(unittest.TestCase):
             self.assertEqual(review(a,b,pin),{"status":"unavailable"})
 
 
+    def test_no_install_trial(self):
+        from examples.try_token_id_delivery import main
+        result = main()
+        self.assertTrue(result["trial_ok"])
+        self.assertTrue(result["files_unchanged"])
+        self.assertEqual(result["native_tokenizers_executed"], 0)
+        cases={row["case"]:row for row in result["cases"]}
+        self.assertEqual(cases["id_changed"]["id_changes"], [0])
+        self.assertEqual(cases["text_changed"]["text_changes"], [0])
+        self.assertTrue(cases["reordered"]["order_changed"])
+        self.assertEqual(cases["omitted"]["missing"], [2])
+        self.assertEqual(cases["wrong_pin"]["status"], "unavailable")
+        self.assertEqual(cases["duplicate"]["status"], "unavailable")
+
+
 if __name__ == "__main__":
     unittest.main()
