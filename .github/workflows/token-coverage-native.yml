@@ -1,0 +1,29 @@
+name: Native synthetic tokenizer coverage
+on:
+  push:
+    paths: ['.github/workflows/token-coverage-native.yml','token_coverage_receipt.py','tiktoken_coverage_replay.py','test_token_coverage_receipt.py','observed-tiktoken-coverage-*.json']
+  pull_request:
+    paths: ['.github/workflows/token-coverage-native.yml','token_coverage_receipt.py','tiktoken_coverage_replay.py','test_token_coverage_receipt.py','observed-tiktoken-coverage-*.json']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - {version: '0.13.0', tag: '013'}
+          - {version: '0.14.0', tag: '014'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install tiktoken==${{ matrix.version }} regex==2026.12.32
+      - run: python -S -B -m unittest test_token_coverage_receipt
+      - run: |
+          python -B tiktoken_coverage_replay.py > actual.json
+          python -c "import json; assert json.load(open('actual.json'))==json.load(open('observed-tiktoken-coverage-${{ matrix.tag }}.json'))"

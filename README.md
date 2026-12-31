@@ -61,6 +61,10 @@ evidence of how an unobserved application behaves.
 
 [Read-only launch contract](LAUNCHER-TEXT-RECEIPT.md): distinguish UTF-8 BOM and CRLF first-line delivery from actual interpreter execution. Try the two supported env-shebang checks without executing the supplied source.
 
+## Tokenizer input coverage
+
+[Tokenizer coverage receipt](TOKEN-COVERAGE-RECEIPT.md): separately verify regex coverage and exact decoded bytes. Two actual tiktoken releases preserved all 96 native inputs, but the educational capture-group route silently changed 35 and raised errors on 15 per version. Uses a synthetic local vocabulary only.
+
 ## Sharing a report without excerpts
 
 ```sh
