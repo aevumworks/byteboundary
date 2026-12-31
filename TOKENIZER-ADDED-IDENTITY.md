@@ -36,3 +36,5 @@ evidence. With the selected tokenizers release installed,
 `python -B tokenizer_added_identity_trials.py` repeats twelve fresh
 processes. Native CI checks invariants and the current 1.0.1 control,
 not the specific earlier stochastic distribution.
+
+Related: [configuration import versus ready-encoder startup](studies/tokenizer-startup/README.md) measures the native compile boundary.
