@@ -1,9 +1,9 @@
 name: Native added-token ID replay
 on:
   push:
-    paths: ['tokenizer_added_identity_*.py','test_tokenizer_added_identity.py','tokenizer-added-*.json','TOKENIZER-ADDED-IDENTITY.md','.github/workflows/tokenizer-added-identity.yml']
+    paths: ['tokenizer_added_identity_*.py','tokenizer_id_file_trials.py','token_id_roster_review.py','test_token_id_roster_review.py','TOKEN-ID-ROSTER-REVIEW.md','test_tokenizer_added_identity.py','tokenizer-added-*.json','TOKENIZER-ADDED-IDENTITY.md','.github/workflows/tokenizer-added-identity.yml']
   pull_request:
-    paths: ['tokenizer_added_identity_*.py','test_tokenizer_added_identity.py','tokenizer-added-*.json','TOKENIZER-ADDED-IDENTITY.md','.github/workflows/tokenizer-added-identity.yml']
+    paths: ['tokenizer_added_identity_*.py','tokenizer_id_file_trials.py','token_id_roster_review.py','test_token_id_roster_review.py','TOKEN-ID-ROSTER-REVIEW.md','test_tokenizer_added_identity.py','tokenizer-added-*.json','TOKENIZER-ADDED-IDENTITY.md','.github/workflows/tokenizer-added-identity.yml']
 permissions:
   contents: read
 jobs:
@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -S -B -m unittest test_tokenizer_added_identity
+      - run: python -S -B -m unittest test_tokenizer_added_identity test_token_id_roster_review
       - run: python -m pip install tokenizers==${{ matrix.version }}
       - run: |
           python -B tokenizer_added_identity_trials.py > actual.json
@@ -33,3 +33,4 @@ jobs:
           if d['tokenizers']=='1.0.1': assert d['roundtrip_matches']==288
           print(d['tokenizers'],d['roundtrip_matches'])
           PY
+      - run: python -B tokenizer_id_file_trials.py

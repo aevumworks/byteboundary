@@ -1231,3 +1231,7 @@ or assert a timing threshold.
 [Added-token ID identity](TOKENIZER-ADDED-IDENTITY.md): 576 actual synthetic
 Python configuration round-trips distinguish unchanged token declarations
 from actual encoding IDs, with twelve fresh processes per version.
+
+## Exact token-ID delivery
+
+[Token-ID roster review](TOKEN-ID-ROSTER-REVIEW.md) compares approved query text and ordered token IDs with a pinned read-only file receipt; it does not execute a tokenizer.
