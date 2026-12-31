@@ -1,0 +1,29 @@
+name: Native gettext note identity
+on:
+  push:
+    paths: ['.github/workflows/gettext-note.yml','gettext_note*.py','test_gettext_note_receipt.py','gettext-note-*-observed.json','GETTEXT-NOTE-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/gettext-note.yml','gettext_note*.py','test_gettext_note_receipt.py','gettext-note-*-observed.json','GETTEXT-NOTE-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - {jinja: '3.1.5', babel: '2.17.0', tag: '315'}
+          - {jinja: '3.1.6', babel: '2.19.0', tag: '316'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_gettext_note_receipt
+      - run: python -m pip install Jinja2==${{ matrix.jinja }} Babel==${{ matrix.babel }} MarkupSafe==3.0.4
+      - run: |
+          python -B gettext_note_replay.py > actual.json
+          python -c "import json; assert json.load(open('actual.json'))==json.load(open('gettext-note-${{ matrix.tag }}-observed.json'))"

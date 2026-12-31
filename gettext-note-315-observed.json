@@ -1,0 +1,181 @@
+{
+  "babel": "2.17.0",
+  "cases": [
+    {
+      "matched": true,
+      "message": "Probe 0",
+      "method": "python",
+      "observed_comments": [
+        "Translators: Same note"
+      ],
+      "strip": false
+    },
+    {
+      "matched": true,
+      "message": "Probe 1",
+      "method": "python",
+      "observed_comments": [
+        "Translators: caf\u00e9"
+      ],
+      "strip": false
+    },
+    {
+      "matched": true,
+      "message": "Probe 2",
+      "method": "python",
+      "observed_comments": [
+        "Translators: \u4e2d\u6587\u8bf4\u660e"
+      ],
+      "strip": false
+    },
+    {
+      "matched": true,
+      "message": "Probe 3",
+      "method": "python",
+      "observed_comments": [
+        "Translators: Use with a number"
+      ],
+      "strip": false
+    },
+    {
+      "matched": false,
+      "message": "Probe 0",
+      "method": "jinja",
+      "observed_comments": [
+        "Same note"
+      ],
+      "strip": false
+    },
+    {
+      "matched": false,
+      "message": "Probe 1",
+      "method": "jinja",
+      "observed_comments": [
+        "caf\u00e9"
+      ],
+      "strip": false
+    },
+    {
+      "matched": false,
+      "message": "Probe 2",
+      "method": "jinja",
+      "observed_comments": [
+        "\u4e2d\u6587\u8bf4\u660e"
+      ],
+      "strip": false
+    },
+    {
+      "matched": false,
+      "message": "Probe 3",
+      "method": "jinja",
+      "observed_comments": [
+        "Use with a number"
+      ],
+      "strip": false
+    },
+    {
+      "matched": true,
+      "message": "Probe 0",
+      "method": "python",
+      "observed_comments": [
+        "Same note"
+      ],
+      "strip": true
+    },
+    {
+      "matched": true,
+      "message": "Probe 1",
+      "method": "python",
+      "observed_comments": [
+        "caf\u00e9"
+      ],
+      "strip": true
+    },
+    {
+      "matched": true,
+      "message": "Probe 2",
+      "method": "python",
+      "observed_comments": [
+        "\u4e2d\u6587\u8bf4\u660e"
+      ],
+      "strip": true
+    },
+    {
+      "matched": true,
+      "message": "Probe 3",
+      "method": "python",
+      "observed_comments": [
+        "Use with a number"
+      ],
+      "strip": true
+    },
+    {
+      "matched": true,
+      "message": "Probe 0",
+      "method": "jinja",
+      "observed_comments": [
+        "Same note"
+      ],
+      "strip": true
+    },
+    {
+      "matched": true,
+      "message": "Probe 1",
+      "method": "jinja",
+      "observed_comments": [
+        "caf\u00e9"
+      ],
+      "strip": true
+    },
+    {
+      "matched": true,
+      "message": "Probe 2",
+      "method": "jinja",
+      "observed_comments": [
+        "\u4e2d\u6587\u8bf4\u660e"
+      ],
+      "strip": true
+    },
+    {
+      "matched": true,
+      "message": "Probe 3",
+      "method": "jinja",
+      "observed_comments": [
+        "Use with a number"
+      ],
+      "strip": true
+    }
+  ],
+  "cli": [
+    {
+      "case": "exact",
+      "exit": 0
+    },
+    {
+      "case": "lost-tag",
+      "exit": 1
+    },
+    {
+      "case": "swapped",
+      "exit": 1
+    },
+    {
+      "case": "user-comment",
+      "exit": 1
+    },
+    {
+      "case": "wrong-pin",
+      "exit": 2
+    },
+    {
+      "case": "missing-message",
+      "exit": 1
+    },
+    {
+      "case": "reordered-notes",
+      "exit": 1
+    }
+  ],
+  "inputs_unchanged": true,
+  "jinja": "3.1.5"
+}

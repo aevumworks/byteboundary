@@ -15,6 +15,10 @@ and error policy.
 | One incremental decoder, with a final empty decode | Correct preservation of state plus EOF handling |
 | One incremental decoder, but no EOF flush | Silent omission of the terminal replacement/error |
 
+## Gettext translator-note acceptance
+
+[Compare approved message-context and extracted translator notes](GETTEXT-NOTE-RECEIPT.md) using actual PO files; correct message counts do not prove translator context survived.
+
 ## Verify the research locally
 
 Use Python 3.12 and Node.js 24; no third-party package install is required
