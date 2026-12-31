@@ -1,9 +1,9 @@
 name: Native pandas literal replacement budget
 on:
   push:
-    paths: ['pandas_literal_budget_replay.py','literal_replace_budget.py','test_literal_replace_budget.py','*-nonempty.json','LITERAL-REPLACE-BUDGET.md','.github/workflows/pandas-literal-budget.yml']
+    paths: ['pandas_literal_budget_replay.py','pandas_literal_file_trials.py','literal_replace_file_review.py','test_literal_replace_file_review.py','literal_count_receipt.py','literal_replace_budget.py','test_literal_replace_budget.py','*-nonempty.json','LITERAL-REPLACE-BUDGET.md','.github/workflows/pandas-literal-budget.yml']
   pull_request:
-    paths: ['pandas_literal_budget_replay.py','literal_replace_budget.py','test_literal_replace_budget.py','*-nonempty.json','LITERAL-REPLACE-BUDGET.md','.github/workflows/pandas-literal-budget.yml']
+    paths: ['pandas_literal_budget_replay.py','pandas_literal_file_trials.py','literal_replace_file_review.py','test_literal_replace_file_review.py','literal_count_receipt.py','literal_replace_budget.py','test_literal_replace_budget.py','*-nonempty.json','LITERAL-REPLACE-BUDGET.md','.github/workflows/pandas-literal-budget.yml']
 permissions:
   contents: read
 jobs:
@@ -24,8 +24,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -S -B -m unittest test_literal_replace_budget
+      - run: python -S -B -m unittest test_literal_replace_budget test_literal_replace_file_review
       - run: python -m pip install pandas==${{ matrix.version }} numpy==2.3.5 pyarrow==25.0.1
       - run: |
           python -B pandas_literal_budget_replay.py > native.json
           python -B -c "import json,pathlib; assert json.loads(pathlib.Path('native.json').read_text()) == json.loads(pathlib.Path('${{ matrix.fixture }}').read_text())"
+      - run: python -B pandas_literal_file_trials.py
