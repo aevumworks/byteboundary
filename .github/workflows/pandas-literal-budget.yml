@@ -1,0 +1,31 @@
+name: Native pandas literal replacement budget
+on:
+  push:
+    paths: ['pandas_literal_budget_replay.py','literal_replace_budget.py','test_literal_replace_budget.py','*-nonempty.json','LITERAL-REPLACE-BUDGET.md','.github/workflows/pandas-literal-budget.yml']
+  pull_request:
+    paths: ['pandas_literal_budget_replay.py','literal_replace_budget.py','test_literal_replace_budget.py','*-nonempty.json','LITERAL-REPLACE-BUDGET.md','.github/workflows/pandas-literal-budget.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - version: '2.2.3'
+            fixture: old-nonempty.json
+          - version: '3.1.2'
+            fixture: new-nonempty.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_literal_replace_budget
+      - run: python -m pip install pandas==${{ matrix.version }} numpy==2.3.5 pyarrow==25.0.1
+      - run: |
+          python -B pandas_literal_budget_replay.py > native.json
+          python -B -c "import json,pathlib; assert json.loads(pathlib.Path('native.json').read_text()) == json.loads(pathlib.Path('${{ matrix.fixture }}').read_text())"

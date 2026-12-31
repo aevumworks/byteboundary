@@ -1235,3 +1235,7 @@ from actual encoding IDs, with twelve fresh processes per version.
 ## Exact token-ID delivery
 
 [Token-ID roster review](TOKEN-ID-ROSTER-REVIEW.md) compares approved query text and ordered token IDs with a pinned read-only file receipt; it does not execute a tokenizer.
+
+## Literal replacement budgets
+
+[ASCII literal replacement count acceptance](LITERAL-REPLACE-BUDGET.md): 288 native calls, zero-count results compared separately from unlimited replacements.
