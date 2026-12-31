@@ -1,0 +1,42 @@
+{
+  "cases": 288,
+  "collision_pairs": {
+    "lower:False": {
+      "3->3": 12
+    },
+    "lower:True": {
+      "3->3": 12
+    },
+    "nfc:False": {
+      "3->3": 12
+    },
+    "nfc:True": {
+      "3->3": 12
+    },
+    "nfkc:False": {
+      "3->3": 12
+    },
+    "nfkc:True": {
+      "3->3": 12
+    }
+  },
+  "declared_roster_matches": 288,
+  "per_process_matches": [
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24
+  ],
+  "rounds": 12,
+  "roundtrip_matches": 288,
+  "tokenizers": "1.0.1",
+  "unaffected_tail_matches": 288
+}

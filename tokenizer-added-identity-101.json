@@ -1,0 +1,1403 @@
+{
+  "rows": [
+    {
+      "after": [
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          3,
+          5,
+          6
+        ]
+      ],
+      "before": [
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          3,
+          5,
+          6
+        ]
+      ],
+      "declarations_match": true,
+      "encoding_match": true,
+      "flags": [
+        true,
+        true
+      ],
+      "normalizer": "lower",
+      "queries": [
+        "FOO",
+        "foo",
+        "tailmarker",
+        "endmarker",
+        "FOO foo tailmarker endmarker"
+      ],
+      "reversed": false,
+      "tail_match": true
+    },
+    {
+      "after": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "before": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "declarations_match": true,
+      "encoding_match": true,
+      "flags": [
+        false,
+        false
+      ],
+      "normalizer": "lower",
+      "queries": [
+        "FOO",
+        "foo",
+        "tailmarker",
+        "endmarker",
+        "FOO foo tailmarker endmarker"
+      ],
+      "reversed": false,
+      "tail_match": true
+    },
+    {
+      "after": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "before": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "declarations_match": true,
+      "encoding_match": true,
+      "flags": [
+        true,
+        false
+      ],
+      "normalizer": "lower",
+      "queries": [
+        "FOO",
+        "foo",
+        "tailmarker",
+        "endmarker",
+        "FOO foo tailmarker endmarker"
+      ],
+      "reversed": false,
+      "tail_match": true
+    },
+    {
+      "after": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "before": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "declarations_match": true,
+      "encoding_match": true,
+      "flags": [
+        false,
+        true
+      ],
+      "normalizer": "lower",
+      "queries": [
+        "FOO",
+        "foo",
+        "tailmarker",
+        "endmarker",
+        "FOO foo tailmarker endmarker"
+      ],
+      "reversed": false,
+      "tail_match": true
+    },
+    {
+      "after": [
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          3,
+          5,
+          6
+        ]
+      ],
+      "before": [
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          3,
+          5,
+          6
+        ]
+      ],
+      "declarations_match": true,
+      "encoding_match": true,
+      "flags": [
+        true,
+        true
+      ],
+      "normalizer": "lower",
+      "queries": [
+        "foo",
+        "FOO",
+        "tailmarker",
+        "endmarker",
+        "foo FOO tailmarker endmarker"
+      ],
+      "reversed": true,
+      "tail_match": true
+    },
+    {
+      "after": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "before": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "declarations_match": true,
+      "encoding_match": true,
+      "flags": [
+        false,
+        false
+      ],
+      "normalizer": "lower",
+      "queries": [
+        "foo",
+        "FOO",
+        "tailmarker",
+        "endmarker",
+        "foo FOO tailmarker endmarker"
+      ],
+      "reversed": true,
+      "tail_match": true
+    },
+    {
+      "after": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "before": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "declarations_match": true,
+      "encoding_match": true,
+      "flags": [
+        true,
+        false
+      ],
+      "normalizer": "lower",
+      "queries": [
+        "foo",
+        "FOO",
+        "tailmarker",
+        "endmarker",
+        "foo FOO tailmarker endmarker"
+      ],
+      "reversed": true,
+      "tail_match": true
+    },
+    {
+      "after": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "before": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "declarations_match": true,
+      "encoding_match": true,
+      "flags": [
+        false,
+        true
+      ],
+      "normalizer": "lower",
+      "queries": [
+        "foo",
+        "FOO",
+        "tailmarker",
+        "endmarker",
+        "foo FOO tailmarker endmarker"
+      ],
+      "reversed": true,
+      "tail_match": true
+    },
+    {
+      "after": [
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          3,
+          5,
+          6
+        ]
+      ],
+      "before": [
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          3,
+          5,
+          6
+        ]
+      ],
+      "declarations_match": true,
+      "encoding_match": true,
+      "flags": [
+        true,
+        true
+      ],
+      "normalizer": "nfc",
+      "queries": [
+        "é",
+        "é",
+        "tailmarker",
+        "endmarker",
+        "é é tailmarker endmarker"
+      ],
+      "reversed": false,
+      "tail_match": true
+    },
+    {
+      "after": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "before": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "declarations_match": true,
+      "encoding_match": true,
+      "flags": [
+        false,
+        false
+      ],
+      "normalizer": "nfc",
+      "queries": [
+        "é",
+        "é",
+        "tailmarker",
+        "endmarker",
+        "é é tailmarker endmarker"
+      ],
+      "reversed": false,
+      "tail_match": true
+    },
+    {
+      "after": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "before": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "declarations_match": true,
+      "encoding_match": true,
+      "flags": [
+        true,
+        false
+      ],
+      "normalizer": "nfc",
+      "queries": [
+        "é",
+        "é",
+        "tailmarker",
+        "endmarker",
+        "é é tailmarker endmarker"
+      ],
+      "reversed": false,
+      "tail_match": true
+    },
+    {
+      "after": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "before": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "declarations_match": true,
+      "encoding_match": true,
+      "flags": [
+        false,
+        true
+      ],
+      "normalizer": "nfc",
+      "queries": [
+        "é",
+        "é",
+        "tailmarker",
+        "endmarker",
+        "é é tailmarker endmarker"
+      ],
+      "reversed": false,
+      "tail_match": true
+    },
+    {
+      "after": [
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          3,
+          5,
+          6
+        ]
+      ],
+      "before": [
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          3,
+          5,
+          6
+        ]
+      ],
+      "declarations_match": true,
+      "encoding_match": true,
+      "flags": [
+        true,
+        true
+      ],
+      "normalizer": "nfc",
+      "queries": [
+        "é",
+        "é",
+        "tailmarker",
+        "endmarker",
+        "é é tailmarker endmarker"
+      ],
+      "reversed": true,
+      "tail_match": true
+    },
+    {
+      "after": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "before": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "declarations_match": true,
+      "encoding_match": true,
+      "flags": [
+        false,
+        false
+      ],
+      "normalizer": "nfc",
+      "queries": [
+        "é",
+        "é",
+        "tailmarker",
+        "endmarker",
+        "é é tailmarker endmarker"
+      ],
+      "reversed": true,
+      "tail_match": true
+    },
+    {
+      "after": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "before": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "declarations_match": true,
+      "encoding_match": true,
+      "flags": [
+        true,
+        false
+      ],
+      "normalizer": "nfc",
+      "queries": [
+        "é",
+        "é",
+        "tailmarker",
+        "endmarker",
+        "é é tailmarker endmarker"
+      ],
+      "reversed": true,
+      "tail_match": true
+    },
+    {
+      "after": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "before": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "declarations_match": true,
+      "encoding_match": true,
+      "flags": [
+        false,
+        true
+      ],
+      "normalizer": "nfc",
+      "queries": [
+        "é",
+        "é",
+        "tailmarker",
+        "endmarker",
+        "é é tailmarker endmarker"
+      ],
+      "reversed": true,
+      "tail_match": true
+    },
+    {
+      "after": [
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          3,
+          5,
+          6
+        ]
+      ],
+      "before": [
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          3,
+          5,
+          6
+        ]
+      ],
+      "declarations_match": true,
+      "encoding_match": true,
+      "flags": [
+        true,
+        true
+      ],
+      "normalizer": "nfkc",
+      "queries": [
+        "Ａ",
+        "A",
+        "tailmarker",
+        "endmarker",
+        "Ａ A tailmarker endmarker"
+      ],
+      "reversed": false,
+      "tail_match": true
+    },
+    {
+      "after": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "before": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "declarations_match": true,
+      "encoding_match": true,
+      "flags": [
+        false,
+        false
+      ],
+      "normalizer": "nfkc",
+      "queries": [
+        "Ａ",
+        "A",
+        "tailmarker",
+        "endmarker",
+        "Ａ A tailmarker endmarker"
+      ],
+      "reversed": false,
+      "tail_match": true
+    },
+    {
+      "after": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "before": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "declarations_match": true,
+      "encoding_match": true,
+      "flags": [
+        true,
+        false
+      ],
+      "normalizer": "nfkc",
+      "queries": [
+        "Ａ",
+        "A",
+        "tailmarker",
+        "endmarker",
+        "Ａ A tailmarker endmarker"
+      ],
+      "reversed": false,
+      "tail_match": true
+    },
+    {
+      "after": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "before": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "declarations_match": true,
+      "encoding_match": true,
+      "flags": [
+        false,
+        true
+      ],
+      "normalizer": "nfkc",
+      "queries": [
+        "Ａ",
+        "A",
+        "tailmarker",
+        "endmarker",
+        "Ａ A tailmarker endmarker"
+      ],
+      "reversed": false,
+      "tail_match": true
+    },
+    {
+      "after": [
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          3,
+          5,
+          6
+        ]
+      ],
+      "before": [
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          3,
+          5,
+          6
+        ]
+      ],
+      "declarations_match": true,
+      "encoding_match": true,
+      "flags": [
+        true,
+        true
+      ],
+      "normalizer": "nfkc",
+      "queries": [
+        "A",
+        "Ａ",
+        "tailmarker",
+        "endmarker",
+        "A Ａ tailmarker endmarker"
+      ],
+      "reversed": true,
+      "tail_match": true
+    },
+    {
+      "after": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "before": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "declarations_match": true,
+      "encoding_match": true,
+      "flags": [
+        false,
+        false
+      ],
+      "normalizer": "nfkc",
+      "queries": [
+        "A",
+        "Ａ",
+        "tailmarker",
+        "endmarker",
+        "A Ａ tailmarker endmarker"
+      ],
+      "reversed": true,
+      "tail_match": true
+    },
+    {
+      "after": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "before": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "declarations_match": true,
+      "encoding_match": true,
+      "flags": [
+        true,
+        false
+      ],
+      "normalizer": "nfkc",
+      "queries": [
+        "A",
+        "Ａ",
+        "tailmarker",
+        "endmarker",
+        "A Ａ tailmarker endmarker"
+      ],
+      "reversed": true,
+      "tail_match": true
+    },
+    {
+      "after": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "before": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "declarations_match": true,
+      "encoding_match": true,
+      "flags": [
+        false,
+        true
+      ],
+      "normalizer": "nfkc",
+      "queries": [
+        "A",
+        "Ａ",
+        "tailmarker",
+        "endmarker",
+        "A Ａ tailmarker endmarker"
+      ],
+      "reversed": true,
+      "tail_match": true
+    }
+  ],
+  "summary": {
+    "cases": 24,
+    "declaration_matches": 24,
+    "encoding_matches": 24,
+    "tail_matches": 24
+  },
+  "tokenizers": "1.0.1"
+}

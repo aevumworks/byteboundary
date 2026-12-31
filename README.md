@@ -1227,3 +1227,7 @@ not process RSS or guaranteed timings. The optional replay compares
 the materialized-cut oracle against the optimized implementation
 on deterministic original strings; it does not require file access
 or assert a timing threshold.
+
+[Added-token ID identity](TOKENIZER-ADDED-IDENTITY.md): 576 actual synthetic
+Python configuration round-trips distinguish unchanged token declarations
+from actual encoding IDs, with twelve fresh processes per version.
