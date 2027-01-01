@@ -1,0 +1,324 @@
+{
+  "python": "3.12.16",
+  "observations": [
+    {
+      "module": "argparse",
+      "source_sha256": "7cc582dcb3b76e2c957f78a3f74e9809d6c311d6aab7bcaa2c9954d0cbff5f30",
+      "source_bytes": 101155,
+      "nodes": 11925,
+      "status": "match",
+      "mismatch_count": 0,
+      "first_differences": []
+    },
+    {
+      "module": "base64",
+      "source_sha256": "8d1f608dbf030d11d6ec4df9e4c55b73fb68cdfbd9f53a7c91684a93b55564b5",
+      "source_bytes": 20635,
+      "nodes": 2677,
+      "status": "match",
+      "mismatch_count": 0,
+      "first_differences": []
+    },
+    {
+      "module": "bisect",
+      "source_sha256": "f1cf7b85fc36b5da249813fc5ab97d9464f8cc1bc817f7146206fa2713e35999",
+      "source_bytes": 3423,
+      "nodes": 414,
+      "status": "match",
+      "mismatch_count": 0,
+      "first_differences": []
+    },
+    {
+      "module": "calendar",
+      "source_sha256": "0010004d32c694e4afa554db2434952040819c09c438e88d465dcf6d9fb63718",
+      "source_bytes": 25864,
+      "nodes": 4138,
+      "status": "match",
+      "mismatch_count": 0,
+      "first_differences": []
+    },
+    {
+      "module": "codecs",
+      "source_sha256": "7b7839e53a77961153240aecfe11edc8054d05b1dedd83894450dae21ec05785",
+      "source_bytes": 36870,
+      "nodes": 3006,
+      "status": "match",
+      "mismatch_count": 0,
+      "first_differences": []
+    },
+    {
+      "module": "collections/__init__",
+      "source_sha256": "7fdb04dd248ab37909f46d2085bfee56b32d7e91e49ad3a2fad99c453295659b",
+      "source_bytes": 52378,
+      "nodes": 6972,
+      "status": "match",
+      "mismatch_count": 0,
+      "first_differences": []
+    },
+    {
+      "module": "contextlib",
+      "source_sha256": "8b7a477f978a8532852fd81e241c78182516bc4975d672d580a5848a76e11eb6",
+      "source_bytes": 27637,
+      "nodes": 2192,
+      "status": "match",
+      "mismatch_count": 0,
+      "first_differences": []
+    },
+    {
+      "module": "copy",
+      "source_sha256": "cbd25547933176fcf6bb05c2adc9f4796d15ac20b9b82dcf890daea7203daeab",
+      "source_bytes": 8412,
+      "nodes": 1326,
+      "status": "match",
+      "mismatch_count": 0,
+      "first_differences": []
+    },
+    {
+      "module": "csv",
+      "source_sha256": "2fd2a39ec59a5cbcd71596a93205001e593c65dc2ca3bef6028f148372028a88",
+      "source_bytes": 17132,
+      "nodes": 2214,
+      "status": "match",
+      "mismatch_count": 0,
+      "first_differences": []
+    },
+    {
+      "module": "dataclasses",
+      "source_sha256": "d242aea5fcf6408b1c1f622442f88f68b9526ce1f8bd2890d74a144677c427d9",
+      "source_bytes": 62085,
+      "nodes": 5195,
+      "status": "match",
+      "mismatch_count": 0,
+      "first_differences": []
+    },
+    {
+      "module": "difflib",
+      "source_sha256": "3eb2d371b4a171b063921de6bbf115108bc39de8bf72866315868ce2599213b7",
+      "source_bytes": 83368,
+      "nodes": 6762,
+      "status": "match",
+      "mismatch_count": 0,
+      "first_differences": []
+    },
+    {
+      "module": "enum",
+      "source_sha256": "f35e542d8c4c1d2b5e910138d726fa48774925f3c4dc5462793ebcb66aa55501",
+      "source_bytes": 81540,
+      "nodes": 10136,
+      "status": "match",
+      "mismatch_count": 0,
+      "first_differences": []
+    },
+    {
+      "module": "fnmatch",
+      "source_sha256": "6683da36e47af523f3f41e18ad244d837783e19e98911cc0b7415dea81494ebc",
+      "source_bytes": 5999,
+      "nodes": 1016,
+      "status": "match",
+      "mismatch_count": 0,
+      "first_differences": []
+    },
+    {
+      "module": "fractions",
+      "source_sha256": "d52d1ab9d5be26924e4914a5e40069c992bbfa68f773694c2e5ee8452d0766a0",
+      "source_bytes": 38147,
+      "nodes": 4215,
+      "status": "match",
+      "mismatch_count": 0,
+      "first_differences": []
+    },
+    {
+      "module": "functools",
+      "source_sha256": "de4a1d37c795e2a065124b5c49357893433bc6bb111b41277ccc9930ef08d4c9",
+      "source_bytes": 37940,
+      "nodes": 4398,
+      "status": "match",
+      "mismatch_count": 0,
+      "first_differences": []
+    },
+    {
+      "module": "hashlib",
+      "source_sha256": "6dbdebf270868b391080e21dc9687eddfaf321c965ad979f68d3f5c423c613ab",
+      "source_bytes": 9349,
+      "nodes": 741,
+      "status": "match",
+      "mismatch_count": 0,
+      "first_differences": []
+    },
+    {
+      "module": "heapq",
+      "source_sha256": "6d43277e5c76fc0f073cd388fcff852d14d068f6bb6d4886c340f8b75a1229a9",
+      "source_bytes": 23024,
+      "nodes": 1932,
+      "status": "match",
+      "mismatch_count": 0,
+      "first_differences": []
+    },
+    {
+      "module": "html/__init__",
+      "source_sha256": "923d82d821e75e8d235392c10c145ab8587927b3faf9c952bbd48081eebd8522",
+      "source_bytes": 4775,
+      "nodes": 492,
+      "status": "match",
+      "mismatch_count": 0,
+      "first_differences": []
+    },
+    {
+      "module": "inspect",
+      "source_sha256": "5c54ebf0bfdc25397750e5d0f63800751650ee50e65325ff3ea4069c9bfa5f75",
+      "source_bytes": 127125,
+      "nodes": 14800,
+      "status": "match",
+      "mismatch_count": 0,
+      "first_differences": []
+    },
+    {
+      "module": "json/__init__",
+      "source_sha256": "d5d41e2c29049515d295d81a6d40b4890fbec8d8482cfb401630f8ef2f77e4d5",
+      "source_bytes": 14020,
+      "nodes": 719,
+      "status": "match",
+      "mismatch_count": 0,
+      "first_differences": []
+    },
+    {
+      "module": "json/decoder",
+      "source_sha256": "382cd02af6f7efede5a6d4abbcda1015e5c7a75794b0016022878f9cf32a24f6",
+      "source_bytes": 12525,
+      "nodes": 1695,
+      "status": "match",
+      "mismatch_count": 0,
+      "first_differences": []
+    },
+    {
+      "module": "json/encoder",
+      "source_sha256": "52bfb1b66029cc70fa3bd7fe11df9f2e03922d413407a341b387a22c987f24f8",
+      "source_bytes": 16075,
+      "nodes": 1667,
+      "status": "match",
+      "mismatch_count": 0,
+      "first_differences": []
+    },
+    {
+      "module": "math",
+      "status": "unavailable"
+    },
+    {
+      "module": "numbers",
+      "source_sha256": "ac381960a3dc1db0498b0bd43d8ef278d6599713121a186b153ff09d9552e0db",
+      "source_bytes": 11467,
+      "nodes": 742,
+      "status": "match",
+      "mismatch_count": 0,
+      "first_differences": []
+    },
+    {
+      "module": "operator",
+      "source_sha256": "b2af20f67667203c1730e686cc5d0427becc94db4c97f1d3efe3ed2158473f6a",
+      "source_bytes": 10965,
+      "nodes": 1783,
+      "status": "match",
+      "mismatch_count": 0,
+      "first_differences": []
+    },
+    {
+      "module": "pathlib",
+      "source_sha256": "10ba48ae8063cfe7589436041d0d4628c05f427c7709cf8e75e486f8930cc32c",
+      "source_bytes": 51052,
+      "nodes": 5813,
+      "status": "match",
+      "mismatch_count": 0,
+      "first_differences": []
+    },
+    {
+      "module": "pprint",
+      "source_sha256": "1585c8d74d7f485590db2af46680ae0a73737ca9fb66022b2bcbbc4c4925e203",
+      "source_bytes": 24158,
+      "nodes": 4248,
+      "status": "match",
+      "mismatch_count": 0,
+      "first_differences": []
+    },
+    {
+      "module": "random",
+      "source_sha256": "de48263a837339c7e01cf9f3c4d756696e0e0775f7778eb9cf81ad5b00134569",
+      "source_bytes": 34689,
+      "nodes": 3846,
+      "status": "match",
+      "mismatch_count": 0,
+      "first_differences": []
+    },
+    {
+      "module": "re/__init__",
+      "source_sha256": "8ff3c37c63b917fcf8dc8d50993a502292a3dc159e41de4f4018c72a53d1c07b",
+      "source_bytes": 16315,
+      "nodes": 1138,
+      "status": "match",
+      "mismatch_count": 0,
+      "first_differences": []
+    },
+    {
+      "module": "statistics",
+      "source_sha256": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6",
+      "source_bytes": 50227,
+      "nodes": 4951,
+      "status": "match",
+      "mismatch_count": 0,
+      "first_differences": []
+    },
+    {
+      "module": "string",
+      "source_sha256": "24aeae1f0526250f442022022bf98df9a823b1cb330543ee79e70e44907462e9",
+      "source_bytes": 11786,
+      "nodes": 1231,
+      "status": "match",
+      "mismatch_count": 0,
+      "first_differences": []
+    },
+    {
+      "module": "textwrap",
+      "source_sha256": "62867e40cdea6669b361f72af4d7daf0359f207c92cbeddfc7c7506397c1f31c",
+      "source_bytes": 19718,
+      "nodes": 1551,
+      "status": "match",
+      "mismatch_count": 0,
+      "first_differences": []
+    },
+    {
+      "module": "timeit",
+      "source_sha256": "d47d9deb6be0136d817e04d0e4824aa66c66efa01fe61cf62860fff08ecfe83a",
+      "source_bytes": 13464,
+      "nodes": 1269,
+      "status": "match",
+      "mismatch_count": 0,
+      "first_differences": []
+    },
+    {
+      "module": "typing",
+      "source_sha256": "be92d60fb8382bb29ead21c128825d7c96d0e8c915b44f840791e49f5a8d554c",
+      "source_bytes": 118836,
+      "nodes": 12107,
+      "status": "match",
+      "mismatch_count": 0,
+      "first_differences": []
+    },
+    {
+      "module": "uuid",
+      "source_sha256": "fe357bff7241e9fd6f86ee81567fd20aeec2e17460428ea9b7924bebf57301fc",
+      "source_bytes": 29656,
+      "nodes": 3033,
+      "status": "match",
+      "mismatch_count": 0,
+      "first_differences": []
+    },
+    {
+      "module": "warnings",
+      "source_sha256": "6405e281882932205eae641b2d31fba7776f94517a206d289465a1caffbf310e",
+      "source_bytes": 21909,
+      "nodes": 2797,
+      "status": "match",
+      "mismatch_count": 0,
+      "first_differences": []
+    }
+  ]
+}

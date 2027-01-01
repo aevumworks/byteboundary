@@ -15,7 +15,7 @@ jobs:
             capture: '312'
           - version: '3.13.5'
             capture: '313'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
@@ -26,3 +26,6 @@ jobs:
           python-version: ${{ matrix.version }}
       - run: python python_ast_native.py > actual.json && cmp actual.json python-ast-${{ matrix.capture }}-observed.json
       - run: python -S -B -m unittest test_python_ast_receipt
+      - run: |
+          python python_ast_stdlib_study.py > stdlib.json
+          python -c "import json; r=json.load(open('stdlib.json'))['observations']; assert len(r)==36 and sum(x['status'] in ('match','mismatch') for x in r)>=30"
