@@ -1,2 +1,7 @@
 /examples/weekday-date/*.json -text
 /weekday-date-*-summary.json -text
+
+/ast_batch_receipt.py text eol=lf
+/python_ast_receipt.py text eol=lf
+/LICENSE text eol=lf
+/examples/ast-batch/ast-batch.pyz -text

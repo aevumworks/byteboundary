@@ -62,3 +62,5 @@ Run `python python_ast_stdlib_study.py`.
 [3.13 source study](python-ast-stdlib-313.json).
 CI uses Ubuntu 24.04 because the pinned 3.13.5 binary is not
 available in the official setup-python manifest for Ubuntu 26.04.
+
+For an install-free batch of pinned source pairs, use [AST Batch](AST-BATCH-QUICKSTART.md).
