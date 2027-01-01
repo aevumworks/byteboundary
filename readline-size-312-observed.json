@@ -1,0 +1,1362 @@
+{
+  "python": "3.12.16",
+  "rows": [
+    {
+      "source": "hello\nworld\n",
+      "calls": [
+        {
+          "operation": "readline",
+          "size": 2
+        },
+        {
+          "operation": "readline",
+          "size": 2
+        },
+        {
+          "operation": "readline",
+          "size": -1
+        },
+        {
+          "operation": "read",
+          "size": -1
+        }
+      ],
+      "actual_file": [
+        "he",
+        "ll",
+        "o\n",
+        "world\n"
+      ],
+      "mock": [
+        "hello\n",
+        "world\n",
+        "",
+        ""
+      ],
+      "review": {
+        "matches": false,
+        "calls": 4,
+        "mismatch_count": 4,
+        "first_differences": [
+          {
+            "call": 0,
+            "expected_codepoints": 2,
+            "observed_codepoints": 6
+          },
+          {
+            "call": 1,
+            "expected_codepoints": 2,
+            "observed_codepoints": 6
+          },
+          {
+            "call": 2,
+            "expected_codepoints": 2,
+            "observed_codepoints": 0
+          },
+          {
+            "call": 3,
+            "expected_codepoints": 6,
+            "observed_codepoints": 0
+          }
+        ]
+      }
+    },
+    {
+      "source": "hello\nworld\n",
+      "calls": [
+        {
+          "operation": "readline",
+          "size": 0
+        },
+        {
+          "operation": "readline",
+          "size": 1
+        },
+        {
+          "operation": "read",
+          "size": 2
+        },
+        {
+          "operation": "readline",
+          "size": -1
+        },
+        {
+          "operation": "read",
+          "size": -1
+        }
+      ],
+      "actual_file": [
+        "",
+        "h",
+        "el",
+        "lo\n",
+        "world\n"
+      ],
+      "mock": [
+        "hello\n",
+        "world\n",
+        "",
+        "",
+        ""
+      ],
+      "review": {
+        "matches": false,
+        "calls": 5,
+        "mismatch_count": 5,
+        "first_differences": [
+          {
+            "call": 0,
+            "expected_codepoints": 0,
+            "observed_codepoints": 6
+          },
+          {
+            "call": 1,
+            "expected_codepoints": 1,
+            "observed_codepoints": 6
+          },
+          {
+            "call": 2,
+            "expected_codepoints": 2,
+            "observed_codepoints": 0
+          },
+          {
+            "call": 3,
+            "expected_codepoints": 3,
+            "observed_codepoints": 0
+          },
+          {
+            "call": 4,
+            "expected_codepoints": 6,
+            "observed_codepoints": 0
+          }
+        ]
+      }
+    },
+    {
+      "source": "hello\nworld\n",
+      "calls": [
+        {
+          "operation": "readline",
+          "size": 99
+        },
+        {
+          "operation": "readline",
+          "size": -1
+        },
+        {
+          "operation": "readline",
+          "size": -1
+        }
+      ],
+      "actual_file": [
+        "hello\n",
+        "world\n",
+        ""
+      ],
+      "mock": [
+        "hello\n",
+        "world\n",
+        ""
+      ],
+      "review": {
+        "matches": true,
+        "calls": 3,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "hello\nworld\n",
+      "calls": [
+        {
+          "operation": "read",
+          "size": 1
+        },
+        {
+          "operation": "readline",
+          "size": 1
+        },
+        {
+          "operation": "read",
+          "size": 0
+        },
+        {
+          "operation": "readline",
+          "size": -1
+        }
+      ],
+      "actual_file": [
+        "h",
+        "e",
+        "",
+        "llo\n"
+      ],
+      "mock": [
+        "h",
+        "ello\n",
+        "",
+        "world\n"
+      ],
+      "review": {
+        "matches": false,
+        "calls": 4,
+        "mismatch_count": 2,
+        "first_differences": [
+          {
+            "call": 1,
+            "expected_codepoints": 1,
+            "observed_codepoints": 5
+          },
+          {
+            "call": 3,
+            "expected_codepoints": 4,
+            "observed_codepoints": 6
+          }
+        ]
+      }
+    },
+    {
+      "source": "hello\nworld\n",
+      "calls": [
+        {
+          "operation": "readline",
+          "size": -1
+        },
+        {
+          "operation": "readline",
+          "size": -1
+        },
+        {
+          "operation": "read",
+          "size": -1
+        }
+      ],
+      "actual_file": [
+        "hello\n",
+        "world\n",
+        ""
+      ],
+      "mock": [
+        "hello\n",
+        "world\n",
+        ""
+      ],
+      "review": {
+        "matches": true,
+        "calls": 3,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "\u7532\ud83d\ude00\u4e59\n\u7ec8",
+      "calls": [
+        {
+          "operation": "readline",
+          "size": 2
+        },
+        {
+          "operation": "readline",
+          "size": 2
+        },
+        {
+          "operation": "readline",
+          "size": -1
+        },
+        {
+          "operation": "read",
+          "size": -1
+        }
+      ],
+      "actual_file": [
+        "\u7532\ud83d\ude00",
+        "\u4e59\n",
+        "\u7ec8",
+        ""
+      ],
+      "mock": [
+        "\u7532\ud83d\ude00\u4e59\n",
+        "\u7ec8",
+        "",
+        ""
+      ],
+      "review": {
+        "matches": false,
+        "calls": 4,
+        "mismatch_count": 3,
+        "first_differences": [
+          {
+            "call": 0,
+            "expected_codepoints": 2,
+            "observed_codepoints": 4
+          },
+          {
+            "call": 1,
+            "expected_codepoints": 2,
+            "observed_codepoints": 1
+          },
+          {
+            "call": 2,
+            "expected_codepoints": 1,
+            "observed_codepoints": 0
+          }
+        ]
+      }
+    },
+    {
+      "source": "\u7532\ud83d\ude00\u4e59\n\u7ec8",
+      "calls": [
+        {
+          "operation": "readline",
+          "size": 0
+        },
+        {
+          "operation": "readline",
+          "size": 1
+        },
+        {
+          "operation": "read",
+          "size": 2
+        },
+        {
+          "operation": "readline",
+          "size": -1
+        },
+        {
+          "operation": "read",
+          "size": -1
+        }
+      ],
+      "actual_file": [
+        "",
+        "\u7532",
+        "\ud83d\ude00\u4e59",
+        "\n",
+        "\u7ec8"
+      ],
+      "mock": [
+        "\u7532\ud83d\ude00\u4e59\n",
+        "\u7ec8",
+        "",
+        "",
+        ""
+      ],
+      "review": {
+        "matches": false,
+        "calls": 5,
+        "mismatch_count": 5,
+        "first_differences": [
+          {
+            "call": 0,
+            "expected_codepoints": 0,
+            "observed_codepoints": 4
+          },
+          {
+            "call": 1,
+            "expected_codepoints": 1,
+            "observed_codepoints": 1
+          },
+          {
+            "call": 2,
+            "expected_codepoints": 2,
+            "observed_codepoints": 0
+          },
+          {
+            "call": 3,
+            "expected_codepoints": 1,
+            "observed_codepoints": 0
+          },
+          {
+            "call": 4,
+            "expected_codepoints": 1,
+            "observed_codepoints": 0
+          }
+        ]
+      }
+    },
+    {
+      "source": "\u7532\ud83d\ude00\u4e59\n\u7ec8",
+      "calls": [
+        {
+          "operation": "readline",
+          "size": 99
+        },
+        {
+          "operation": "readline",
+          "size": -1
+        },
+        {
+          "operation": "readline",
+          "size": -1
+        }
+      ],
+      "actual_file": [
+        "\u7532\ud83d\ude00\u4e59\n",
+        "\u7ec8",
+        ""
+      ],
+      "mock": [
+        "\u7532\ud83d\ude00\u4e59\n",
+        "\u7ec8",
+        ""
+      ],
+      "review": {
+        "matches": true,
+        "calls": 3,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "\u7532\ud83d\ude00\u4e59\n\u7ec8",
+      "calls": [
+        {
+          "operation": "read",
+          "size": 1
+        },
+        {
+          "operation": "readline",
+          "size": 1
+        },
+        {
+          "operation": "read",
+          "size": 0
+        },
+        {
+          "operation": "readline",
+          "size": -1
+        }
+      ],
+      "actual_file": [
+        "\u7532",
+        "\ud83d\ude00",
+        "",
+        "\u4e59\n"
+      ],
+      "mock": [
+        "\u7532",
+        "\ud83d\ude00\u4e59\n",
+        "",
+        "\u7ec8"
+      ],
+      "review": {
+        "matches": false,
+        "calls": 4,
+        "mismatch_count": 2,
+        "first_differences": [
+          {
+            "call": 1,
+            "expected_codepoints": 1,
+            "observed_codepoints": 3
+          },
+          {
+            "call": 3,
+            "expected_codepoints": 2,
+            "observed_codepoints": 1
+          }
+        ]
+      }
+    },
+    {
+      "source": "\u7532\ud83d\ude00\u4e59\n\u7ec8",
+      "calls": [
+        {
+          "operation": "readline",
+          "size": -1
+        },
+        {
+          "operation": "readline",
+          "size": -1
+        },
+        {
+          "operation": "read",
+          "size": -1
+        }
+      ],
+      "actual_file": [
+        "\u7532\ud83d\ude00\u4e59\n",
+        "\u7ec8",
+        ""
+      ],
+      "mock": [
+        "\u7532\ud83d\ude00\u4e59\n",
+        "\u7ec8",
+        ""
+      ],
+      "review": {
+        "matches": true,
+        "calls": 3,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "a\r\nb\r\n",
+      "calls": [
+        {
+          "operation": "readline",
+          "size": 2
+        },
+        {
+          "operation": "readline",
+          "size": 2
+        },
+        {
+          "operation": "readline",
+          "size": -1
+        },
+        {
+          "operation": "read",
+          "size": -1
+        }
+      ],
+      "actual_file": [
+        "a\r",
+        "\n",
+        "b\r\n",
+        ""
+      ],
+      "mock": [
+        "a\r\n",
+        "b\r\n",
+        "",
+        ""
+      ],
+      "review": {
+        "matches": false,
+        "calls": 4,
+        "mismatch_count": 3,
+        "first_differences": [
+          {
+            "call": 0,
+            "expected_codepoints": 2,
+            "observed_codepoints": 3
+          },
+          {
+            "call": 1,
+            "expected_codepoints": 1,
+            "observed_codepoints": 3
+          },
+          {
+            "call": 2,
+            "expected_codepoints": 3,
+            "observed_codepoints": 0
+          }
+        ]
+      }
+    },
+    {
+      "source": "a\r\nb\r\n",
+      "calls": [
+        {
+          "operation": "readline",
+          "size": 0
+        },
+        {
+          "operation": "readline",
+          "size": 1
+        },
+        {
+          "operation": "read",
+          "size": 2
+        },
+        {
+          "operation": "readline",
+          "size": -1
+        },
+        {
+          "operation": "read",
+          "size": -1
+        }
+      ],
+      "actual_file": [
+        "",
+        "a",
+        "\r\n",
+        "b\r\n",
+        ""
+      ],
+      "mock": [
+        "a\r\n",
+        "b\r\n",
+        "",
+        "",
+        ""
+      ],
+      "review": {
+        "matches": false,
+        "calls": 5,
+        "mismatch_count": 4,
+        "first_differences": [
+          {
+            "call": 0,
+            "expected_codepoints": 0,
+            "observed_codepoints": 3
+          },
+          {
+            "call": 1,
+            "expected_codepoints": 1,
+            "observed_codepoints": 3
+          },
+          {
+            "call": 2,
+            "expected_codepoints": 2,
+            "observed_codepoints": 0
+          },
+          {
+            "call": 3,
+            "expected_codepoints": 3,
+            "observed_codepoints": 0
+          }
+        ]
+      }
+    },
+    {
+      "source": "a\r\nb\r\n",
+      "calls": [
+        {
+          "operation": "readline",
+          "size": 99
+        },
+        {
+          "operation": "readline",
+          "size": -1
+        },
+        {
+          "operation": "readline",
+          "size": -1
+        }
+      ],
+      "actual_file": [
+        "a\r\n",
+        "b\r\n",
+        ""
+      ],
+      "mock": [
+        "a\r\n",
+        "b\r\n",
+        ""
+      ],
+      "review": {
+        "matches": true,
+        "calls": 3,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "a\r\nb\r\n",
+      "calls": [
+        {
+          "operation": "read",
+          "size": 1
+        },
+        {
+          "operation": "readline",
+          "size": 1
+        },
+        {
+          "operation": "read",
+          "size": 0
+        },
+        {
+          "operation": "readline",
+          "size": -1
+        }
+      ],
+      "actual_file": [
+        "a",
+        "\r",
+        "",
+        "\n"
+      ],
+      "mock": [
+        "a",
+        "\r\n",
+        "",
+        "b\r\n"
+      ],
+      "review": {
+        "matches": false,
+        "calls": 4,
+        "mismatch_count": 2,
+        "first_differences": [
+          {
+            "call": 1,
+            "expected_codepoints": 1,
+            "observed_codepoints": 2
+          },
+          {
+            "call": 3,
+            "expected_codepoints": 1,
+            "observed_codepoints": 3
+          }
+        ]
+      }
+    },
+    {
+      "source": "a\r\nb\r\n",
+      "calls": [
+        {
+          "operation": "readline",
+          "size": -1
+        },
+        {
+          "operation": "readline",
+          "size": -1
+        },
+        {
+          "operation": "read",
+          "size": -1
+        }
+      ],
+      "actual_file": [
+        "a\r\n",
+        "b\r\n",
+        ""
+      ],
+      "mock": [
+        "a\r\n",
+        "b\r\n",
+        ""
+      ],
+      "review": {
+        "matches": true,
+        "calls": 3,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "\n\nabc",
+      "calls": [
+        {
+          "operation": "readline",
+          "size": 2
+        },
+        {
+          "operation": "readline",
+          "size": 2
+        },
+        {
+          "operation": "readline",
+          "size": -1
+        },
+        {
+          "operation": "read",
+          "size": -1
+        }
+      ],
+      "actual_file": [
+        "\n",
+        "\n",
+        "abc",
+        ""
+      ],
+      "mock": [
+        "\n",
+        "\n",
+        "abc",
+        ""
+      ],
+      "review": {
+        "matches": true,
+        "calls": 4,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "\n\nabc",
+      "calls": [
+        {
+          "operation": "readline",
+          "size": 0
+        },
+        {
+          "operation": "readline",
+          "size": 1
+        },
+        {
+          "operation": "read",
+          "size": 2
+        },
+        {
+          "operation": "readline",
+          "size": -1
+        },
+        {
+          "operation": "read",
+          "size": -1
+        }
+      ],
+      "actual_file": [
+        "",
+        "\n",
+        "\na",
+        "bc",
+        ""
+      ],
+      "mock": [
+        "\n",
+        "\n",
+        "ab",
+        "c",
+        ""
+      ],
+      "review": {
+        "matches": false,
+        "calls": 5,
+        "mismatch_count": 3,
+        "first_differences": [
+          {
+            "call": 0,
+            "expected_codepoints": 0,
+            "observed_codepoints": 1
+          },
+          {
+            "call": 2,
+            "expected_codepoints": 2,
+            "observed_codepoints": 2
+          },
+          {
+            "call": 3,
+            "expected_codepoints": 2,
+            "observed_codepoints": 1
+          }
+        ]
+      }
+    },
+    {
+      "source": "\n\nabc",
+      "calls": [
+        {
+          "operation": "readline",
+          "size": 99
+        },
+        {
+          "operation": "readline",
+          "size": -1
+        },
+        {
+          "operation": "readline",
+          "size": -1
+        }
+      ],
+      "actual_file": [
+        "\n",
+        "\n",
+        "abc"
+      ],
+      "mock": [
+        "\n",
+        "\n",
+        "abc"
+      ],
+      "review": {
+        "matches": true,
+        "calls": 3,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "\n\nabc",
+      "calls": [
+        {
+          "operation": "read",
+          "size": 1
+        },
+        {
+          "operation": "readline",
+          "size": 1
+        },
+        {
+          "operation": "read",
+          "size": 0
+        },
+        {
+          "operation": "readline",
+          "size": -1
+        }
+      ],
+      "actual_file": [
+        "\n",
+        "\n",
+        "",
+        "abc"
+      ],
+      "mock": [
+        "\n",
+        "\n",
+        "",
+        "abc"
+      ],
+      "review": {
+        "matches": true,
+        "calls": 4,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "\n\nabc",
+      "calls": [
+        {
+          "operation": "readline",
+          "size": -1
+        },
+        {
+          "operation": "readline",
+          "size": -1
+        },
+        {
+          "operation": "read",
+          "size": -1
+        }
+      ],
+      "actual_file": [
+        "\n",
+        "\n",
+        "abc"
+      ],
+      "mock": [
+        "\n",
+        "\n",
+        "abc"
+      ],
+      "review": {
+        "matches": true,
+        "calls": 3,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "no newline",
+      "calls": [
+        {
+          "operation": "readline",
+          "size": 2
+        },
+        {
+          "operation": "readline",
+          "size": 2
+        },
+        {
+          "operation": "readline",
+          "size": -1
+        },
+        {
+          "operation": "read",
+          "size": -1
+        }
+      ],
+      "actual_file": [
+        "no",
+        " n",
+        "ewline",
+        ""
+      ],
+      "mock": [
+        "no newline",
+        "",
+        "",
+        ""
+      ],
+      "review": {
+        "matches": false,
+        "calls": 4,
+        "mismatch_count": 3,
+        "first_differences": [
+          {
+            "call": 0,
+            "expected_codepoints": 2,
+            "observed_codepoints": 10
+          },
+          {
+            "call": 1,
+            "expected_codepoints": 2,
+            "observed_codepoints": 0
+          },
+          {
+            "call": 2,
+            "expected_codepoints": 6,
+            "observed_codepoints": 0
+          }
+        ]
+      }
+    },
+    {
+      "source": "no newline",
+      "calls": [
+        {
+          "operation": "readline",
+          "size": 0
+        },
+        {
+          "operation": "readline",
+          "size": 1
+        },
+        {
+          "operation": "read",
+          "size": 2
+        },
+        {
+          "operation": "readline",
+          "size": -1
+        },
+        {
+          "operation": "read",
+          "size": -1
+        }
+      ],
+      "actual_file": [
+        "",
+        "n",
+        "o ",
+        "newline",
+        ""
+      ],
+      "mock": [
+        "no newline",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "review": {
+        "matches": false,
+        "calls": 5,
+        "mismatch_count": 4,
+        "first_differences": [
+          {
+            "call": 0,
+            "expected_codepoints": 0,
+            "observed_codepoints": 10
+          },
+          {
+            "call": 1,
+            "expected_codepoints": 1,
+            "observed_codepoints": 0
+          },
+          {
+            "call": 2,
+            "expected_codepoints": 2,
+            "observed_codepoints": 0
+          },
+          {
+            "call": 3,
+            "expected_codepoints": 7,
+            "observed_codepoints": 0
+          }
+        ]
+      }
+    },
+    {
+      "source": "no newline",
+      "calls": [
+        {
+          "operation": "readline",
+          "size": 99
+        },
+        {
+          "operation": "readline",
+          "size": -1
+        },
+        {
+          "operation": "readline",
+          "size": -1
+        }
+      ],
+      "actual_file": [
+        "no newline",
+        "",
+        ""
+      ],
+      "mock": [
+        "no newline",
+        "",
+        ""
+      ],
+      "review": {
+        "matches": true,
+        "calls": 3,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "no newline",
+      "calls": [
+        {
+          "operation": "read",
+          "size": 1
+        },
+        {
+          "operation": "readline",
+          "size": 1
+        },
+        {
+          "operation": "read",
+          "size": 0
+        },
+        {
+          "operation": "readline",
+          "size": -1
+        }
+      ],
+      "actual_file": [
+        "n",
+        "o",
+        "",
+        " newline"
+      ],
+      "mock": [
+        "n",
+        "o newline",
+        "",
+        ""
+      ],
+      "review": {
+        "matches": false,
+        "calls": 4,
+        "mismatch_count": 2,
+        "first_differences": [
+          {
+            "call": 1,
+            "expected_codepoints": 1,
+            "observed_codepoints": 9
+          },
+          {
+            "call": 3,
+            "expected_codepoints": 8,
+            "observed_codepoints": 0
+          }
+        ]
+      }
+    },
+    {
+      "source": "no newline",
+      "calls": [
+        {
+          "operation": "readline",
+          "size": -1
+        },
+        {
+          "operation": "readline",
+          "size": -1
+        },
+        {
+          "operation": "read",
+          "size": -1
+        }
+      ],
+      "actual_file": [
+        "no newline",
+        "",
+        ""
+      ],
+      "mock": [
+        "no newline",
+        "",
+        ""
+      ],
+      "review": {
+        "matches": true,
+        "calls": 3,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "",
+      "calls": [
+        {
+          "operation": "readline",
+          "size": 2
+        },
+        {
+          "operation": "readline",
+          "size": 2
+        },
+        {
+          "operation": "readline",
+          "size": -1
+        },
+        {
+          "operation": "read",
+          "size": -1
+        }
+      ],
+      "actual_file": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "mock": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "review": {
+        "matches": true,
+        "calls": 4,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "",
+      "calls": [
+        {
+          "operation": "readline",
+          "size": 0
+        },
+        {
+          "operation": "readline",
+          "size": 1
+        },
+        {
+          "operation": "read",
+          "size": 2
+        },
+        {
+          "operation": "readline",
+          "size": -1
+        },
+        {
+          "operation": "read",
+          "size": -1
+        }
+      ],
+      "actual_file": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "mock": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "review": {
+        "matches": true,
+        "calls": 5,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "",
+      "calls": [
+        {
+          "operation": "readline",
+          "size": 99
+        },
+        {
+          "operation": "readline",
+          "size": -1
+        },
+        {
+          "operation": "readline",
+          "size": -1
+        }
+      ],
+      "actual_file": [
+        "",
+        "",
+        ""
+      ],
+      "mock": [
+        "",
+        "",
+        ""
+      ],
+      "review": {
+        "matches": true,
+        "calls": 3,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "",
+      "calls": [
+        {
+          "operation": "read",
+          "size": 1
+        },
+        {
+          "operation": "readline",
+          "size": 1
+        },
+        {
+          "operation": "read",
+          "size": 0
+        },
+        {
+          "operation": "readline",
+          "size": -1
+        }
+      ],
+      "actual_file": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "mock": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "review": {
+        "matches": true,
+        "calls": 4,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "",
+      "calls": [
+        {
+          "operation": "readline",
+          "size": -1
+        },
+        {
+          "operation": "readline",
+          "size": -1
+        },
+        {
+          "operation": "read",
+          "size": -1
+        }
+      ],
+      "actual_file": [
+        "",
+        "",
+        ""
+      ],
+      "mock": [
+        "",
+        "",
+        ""
+      ],
+      "review": {
+        "matches": true,
+        "calls": 3,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    }
+  ]
+}
