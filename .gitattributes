@@ -1,0 +1,2 @@
+/examples/weekday-date/*.json -text
+/weekday-date-*-summary.json -text

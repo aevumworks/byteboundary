@@ -1243,3 +1243,5 @@ from actual encoding IDs, with twelve fresh processes per version.
 ## Literal replacement budgets
 
 [ASCII literal replacement count acceptance](LITERAL-REPLACE-BUDGET.md): 288 native calls, zero-count results compared separately from unlimited replacements.
+
+- [Calendar date + weekday receipt](WEEKDAY-DATE-RECEIPT.md): independently validate a redundant weekday token without silently shifting the approved date.

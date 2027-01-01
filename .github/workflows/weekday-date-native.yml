@@ -1,0 +1,29 @@
+name: Native calendar weekday identity
+on:
+  push:
+    paths: ['weekday_date_*.py','test_weekday_date_receipt.py','weekday-date-*-summary.json','examples/weekday-date/**','.github/workflows/weekday-date-native.yml']
+  pull_request:
+    paths: ['weekday_date_*.py','test_weekday_date_receipt.py','weekday-date-*-summary.json','examples/weekday-date/**','.github/workflows/weekday-date-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - {version: '3.2.0', tag: '320'}
+          - {version: '3.3.0', tag: '330'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_weekday_date_receipt
+      - run: python -m pip install pendulum==${{ matrix.version }}
+      - run: |
+          python -B weekday_date_native.py actual.json > summary.json
+          cmp summary.json weekday-date-${{ matrix.tag }}-summary.json
