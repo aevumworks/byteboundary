@@ -1249,3 +1249,7 @@ from actual encoding IDs, with twelve fresh processes per version.
 [ASCII literal replacement count acceptance](LITERAL-REPLACE-BUDGET.md): 288 native calls, zero-count results compared separately from unlimited replacements.
 
 - [Calendar date + weekday receipt](WEEKDAY-DATE-RECEIPT.md): independently validate a redundant weekday token without silently shifting the approved date.
+
+## Exact tag handoff
+
+[Tag-case receipt](TAG-CASE-RECEIPT.md) checks explicit ordered approved labels against delivered labels and reports distinct-label collisions. Native string conversion from Linkwarden #1970 changes 11 of 24 invented labels and collapses nine pairs; no server or database was run.

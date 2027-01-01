@@ -1,0 +1,184 @@
+{
+  "approved": [
+    "REST API",
+    "Rest Api",
+    "AWS Lambda",
+    "Aws Lambda",
+    "HTML",
+    "Html",
+    "PostgreSQL",
+    "Postgresql",
+    "AI Agents",
+    "Ai Agents",
+    "SQL",
+    "AI",
+    "iOS",
+    "iOS App",
+    "IoS App",
+    "机器学习",
+    "ÅPI Tools",
+    "Åpi Tools",
+    "𠀀",
+    "A  B",
+    "A  b",
+    "emoji 🌙",
+    "v2 API",
+    "V2 Api"
+  ],
+  "delivered": [
+    "Rest Api",
+    "Rest Api",
+    "Aws Lambda",
+    "Aws Lambda",
+    "Html",
+    "Html",
+    "Postgresql",
+    "Postgresql",
+    "Ai Agents",
+    "Ai Agents",
+    "SQL",
+    "AI",
+    "iOS",
+    "Ios App",
+    "Ios App",
+    "机器学习",
+    "Åpi Tools",
+    "Åpi Tools",
+    "𠀀",
+    "A  B",
+    "A  B",
+    "Emoji 🌙",
+    "V2 Api",
+    "V2 Api"
+  ],
+  "report": {
+    "ok": false,
+    "changed": [
+      {
+        "index": 0,
+        "approved": "REST API",
+        "delivered": "Rest Api"
+      },
+      {
+        "index": 2,
+        "approved": "AWS Lambda",
+        "delivered": "Aws Lambda"
+      },
+      {
+        "index": 4,
+        "approved": "HTML",
+        "delivered": "Html"
+      },
+      {
+        "index": 6,
+        "approved": "PostgreSQL",
+        "delivered": "Postgresql"
+      },
+      {
+        "index": 8,
+        "approved": "AI Agents",
+        "delivered": "Ai Agents"
+      },
+      {
+        "index": 13,
+        "approved": "iOS App",
+        "delivered": "Ios App"
+      },
+      {
+        "index": 14,
+        "approved": "IoS App",
+        "delivered": "Ios App"
+      },
+      {
+        "index": 16,
+        "approved": "ÅPI Tools",
+        "delivered": "Åpi Tools"
+      },
+      {
+        "index": 20,
+        "approved": "A  b",
+        "delivered": "A  B"
+      },
+      {
+        "index": 21,
+        "approved": "emoji 🌙",
+        "delivered": "Emoji 🌙"
+      },
+      {
+        "index": 22,
+        "approved": "v2 API",
+        "delivered": "V2 Api"
+      }
+    ],
+    "collisions": [
+      {
+        "delivered": "Rest Api",
+        "approved": [
+          "REST API",
+          "Rest Api"
+        ]
+      },
+      {
+        "delivered": "Aws Lambda",
+        "approved": [
+          "AWS Lambda",
+          "Aws Lambda"
+        ]
+      },
+      {
+        "delivered": "Html",
+        "approved": [
+          "HTML",
+          "Html"
+        ]
+      },
+      {
+        "delivered": "Postgresql",
+        "approved": [
+          "PostgreSQL",
+          "Postgresql"
+        ]
+      },
+      {
+        "delivered": "Ai Agents",
+        "approved": [
+          "AI Agents",
+          "Ai Agents"
+        ]
+      },
+      {
+        "delivered": "Ios App",
+        "approved": [
+          "iOS App",
+          "IoS App"
+        ]
+      },
+      {
+        "delivered": "Åpi Tools",
+        "approved": [
+          "ÅPI Tools",
+          "Åpi Tools"
+        ]
+      },
+      {
+        "delivered": "A  B",
+        "approved": [
+          "A  B",
+          "A  b"
+        ]
+      },
+      {
+        "delivered": "V2 Api",
+        "approved": [
+          "v2 API",
+          "V2 Api"
+        ]
+      }
+    ]
+  },
+  "unchanged": {
+    "ok": true,
+    "changed": [],
+    "collisions": []
+  }
+}
