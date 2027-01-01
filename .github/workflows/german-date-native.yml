@@ -1,0 +1,25 @@
+name: Native German document date candidates
+on:
+  push:
+    paths: ['german_date*.py','test_german_date_candidates.py','german-date-observed.json','GERMAN-DATE-CANDIDATES.md','.github/workflows/german-date-native.yml']
+  pull_request:
+    paths: ['german_date*.py','test_german_date_candidates.py','german-date-observed.json','GERMAN-DATE-CANDIDATES.md','.github/workflows/german-date-native.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install dateparser==1.5.1 regex==2026.9.10 python-dateutil==2.9.0.post0 pytz==2025.2 tzlocal==5.3.1 six==1.17.0
+      - run: |
+          curl -fsSL https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/v3.6.3/src/documents/plugins/date_parsing/regex_parser.py -o /tmp/regex_parser.py
+          python german_date_native.py /tmp/regex_parser.py > actual.json
+          cmp actual.json german-date-observed.json
+      - run: python -S -B -m unittest test_german_date_candidates

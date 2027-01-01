@@ -1,0 +1,655 @@
+{
+  "source_blob": "07a9e24f0fdc27c2a8fccabf16f00c4283cf93e0",
+  "dateparser": "1.5.1",
+  "regex": "2026.9.10",
+  "observations": [
+    {
+      "text": "Rechnungsdatum: 15. Jan 2026",
+      "native": [
+        "2026-01-15"
+      ],
+      "expected": "2026-01-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 28,
+          "iso_date": "2026-01-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15.\u00a0Jan\u00a02026",
+      "native": [],
+      "expected": "2026-01-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 28,
+          "iso_date": "2026-01-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15. Jan. 2026",
+      "native": [],
+      "expected": "2026-01-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 29,
+          "iso_date": "2026-01-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15.\u00a0Jan.\u00a02026",
+      "native": [],
+      "expected": "2026-01-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 29,
+          "iso_date": "2026-01-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15. Feb 2026",
+      "native": [
+        "2026-02-15"
+      ],
+      "expected": "2026-02-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 28,
+          "iso_date": "2026-02-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15.\u00a0Feb\u00a02026",
+      "native": [],
+      "expected": "2026-02-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 28,
+          "iso_date": "2026-02-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15. Feb. 2026",
+      "native": [],
+      "expected": "2026-02-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 29,
+          "iso_date": "2026-02-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15.\u00a0Feb.\u00a02026",
+      "native": [],
+      "expected": "2026-02-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 29,
+          "iso_date": "2026-02-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15. M\u00e4r 2026",
+      "native": [
+        "2026-03-15"
+      ],
+      "expected": "2026-03-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 28,
+          "iso_date": "2026-03-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15.\u00a0M\u00e4r\u00a02026",
+      "native": [],
+      "expected": "2026-03-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 28,
+          "iso_date": "2026-03-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15. M\u00e4r. 2026",
+      "native": [],
+      "expected": "2026-03-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 29,
+          "iso_date": "2026-03-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15.\u00a0M\u00e4r.\u00a02026",
+      "native": [],
+      "expected": "2026-03-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 29,
+          "iso_date": "2026-03-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15. Apr 2026",
+      "native": [
+        "2026-04-15"
+      ],
+      "expected": "2026-04-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 28,
+          "iso_date": "2026-04-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15.\u00a0Apr\u00a02026",
+      "native": [],
+      "expected": "2026-04-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 28,
+          "iso_date": "2026-04-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15. Apr. 2026",
+      "native": [],
+      "expected": "2026-04-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 29,
+          "iso_date": "2026-04-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15.\u00a0Apr.\u00a02026",
+      "native": [],
+      "expected": "2026-04-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 29,
+          "iso_date": "2026-04-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15. Mai 2026",
+      "native": [
+        "2026-05-15"
+      ],
+      "expected": "2026-05-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 28,
+          "iso_date": "2026-05-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15.\u00a0Mai\u00a02026",
+      "native": [],
+      "expected": "2026-05-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 28,
+          "iso_date": "2026-05-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15. Mai. 2026",
+      "native": [],
+      "expected": "2026-05-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 29,
+          "iso_date": "2026-05-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15.\u00a0Mai.\u00a02026",
+      "native": [],
+      "expected": "2026-05-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 29,
+          "iso_date": "2026-05-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15. Jun 2026",
+      "native": [
+        "2026-06-15"
+      ],
+      "expected": "2026-06-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 28,
+          "iso_date": "2026-06-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15.\u00a0Jun\u00a02026",
+      "native": [],
+      "expected": "2026-06-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 28,
+          "iso_date": "2026-06-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15. Jun. 2026",
+      "native": [],
+      "expected": "2026-06-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 29,
+          "iso_date": "2026-06-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15.\u00a0Jun.\u00a02026",
+      "native": [],
+      "expected": "2026-06-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 29,
+          "iso_date": "2026-06-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15. Jul 2026",
+      "native": [
+        "2026-07-15"
+      ],
+      "expected": "2026-07-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 28,
+          "iso_date": "2026-07-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15.\u00a0Jul\u00a02026",
+      "native": [],
+      "expected": "2026-07-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 28,
+          "iso_date": "2026-07-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15. Jul. 2026",
+      "native": [],
+      "expected": "2026-07-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 29,
+          "iso_date": "2026-07-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15.\u00a0Jul.\u00a02026",
+      "native": [],
+      "expected": "2026-07-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 29,
+          "iso_date": "2026-07-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15. Aug 2026",
+      "native": [
+        "2026-08-15"
+      ],
+      "expected": "2026-08-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 28,
+          "iso_date": "2026-08-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15.\u00a0Aug\u00a02026",
+      "native": [],
+      "expected": "2026-08-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 28,
+          "iso_date": "2026-08-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15. Aug. 2026",
+      "native": [],
+      "expected": "2026-08-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 29,
+          "iso_date": "2026-08-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15.\u00a0Aug.\u00a02026",
+      "native": [],
+      "expected": "2026-08-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 29,
+          "iso_date": "2026-08-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15. Sep 2026",
+      "native": [
+        "2026-09-15"
+      ],
+      "expected": "2026-09-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 28,
+          "iso_date": "2026-09-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15.\u00a0Sep\u00a02026",
+      "native": [],
+      "expected": "2026-09-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 28,
+          "iso_date": "2026-09-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15. Sep. 2026",
+      "native": [],
+      "expected": "2026-09-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 29,
+          "iso_date": "2026-09-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15.\u00a0Sep.\u00a02026",
+      "native": [],
+      "expected": "2026-09-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 29,
+          "iso_date": "2026-09-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15. Okt 2026",
+      "native": [
+        "2026-10-15"
+      ],
+      "expected": "2026-10-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 28,
+          "iso_date": "2026-10-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15.\u00a0Okt\u00a02026",
+      "native": [],
+      "expected": "2026-10-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 28,
+          "iso_date": "2026-10-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15. Okt. 2026",
+      "native": [],
+      "expected": "2026-10-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 29,
+          "iso_date": "2026-10-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15.\u00a0Okt.\u00a02026",
+      "native": [],
+      "expected": "2026-10-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 29,
+          "iso_date": "2026-10-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15. Nov 2026",
+      "native": [
+        "2026-11-15"
+      ],
+      "expected": "2026-11-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 28,
+          "iso_date": "2026-11-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15.\u00a0Nov\u00a02026",
+      "native": [],
+      "expected": "2026-11-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 28,
+          "iso_date": "2026-11-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15. Nov. 2026",
+      "native": [],
+      "expected": "2026-11-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 29,
+          "iso_date": "2026-11-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15.\u00a0Nov.\u00a02026",
+      "native": [],
+      "expected": "2026-11-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 29,
+          "iso_date": "2026-11-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15. Dez 2026",
+      "native": [
+        "2026-12-15"
+      ],
+      "expected": "2026-12-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 28,
+          "iso_date": "2026-12-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15.\u00a0Dez\u00a02026",
+      "native": [],
+      "expected": "2026-12-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 28,
+          "iso_date": "2026-12-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15. Dez. 2026",
+      "native": [],
+      "expected": "2026-12-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 29,
+          "iso_date": "2026-12-15",
+          "status": "valid_candidate"
+        }
+      ]
+    },
+    {
+      "text": "Rechnungsdatum: 15.\u00a0Dez.\u00a02026",
+      "native": [],
+      "expected": "2026-12-15",
+      "control": [
+        {
+          "start": 16,
+          "end": 29,
+          "iso_date": "2026-12-15",
+          "status": "valid_candidate"
+        }
+      ]
+    }
+  ]
+}
