@@ -1,6 +1,7 @@
 # ByteBoundary
 
 [Terminal heading display-width receipt](TERMINAL-HEADING-RECEIPT.md) checks CJK and ASCII failure headings in actual terminal columns and produces an exact-width plain separator.
+[JUnit XML label preflight](JUNIT-LABEL-PREFLIGHT.md) checks suite/class prefixes before running tests and detects collisions in proposed visible substitutions.
 [![Text boundary verification](https://github.com/aevumworks/byteboundary/actions/workflows/verify.yml/badge.svg)](https://github.com/aevumworks/byteboundary/actions/workflows/verify.yml)
 
 **Same bytes. Same encoding. The text changes when you move a chunk boundary.**

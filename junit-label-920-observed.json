@@ -1,0 +1,362 @@
+[
+  {
+    "family": "xunit1",
+    "field": "suite",
+    "label": "ascii",
+    "literal_label_preserved": true,
+    "parsed": true,
+    "pytest_exit": 0,
+    "xml10_label_valid": true
+  },
+  {
+    "family": "xunit1",
+    "field": "suite",
+    "label": "cjk",
+    "literal_label_preserved": true,
+    "parsed": true,
+    "pytest_exit": 0,
+    "xml10_label_valid": true
+  },
+  {
+    "family": "xunit1",
+    "field": "suite",
+    "label": "punctuation",
+    "literal_label_preserved": true,
+    "parsed": true,
+    "pytest_exit": 0,
+    "xml10_label_valid": true
+  },
+  {
+    "family": "xunit1",
+    "field": "suite",
+    "label": "tab",
+    "literal_label_preserved": true,
+    "parsed": true,
+    "pytest_exit": 0,
+    "xml10_label_valid": true
+  },
+  {
+    "family": "xunit1",
+    "field": "suite",
+    "label": "esc",
+    "literal_label_preserved": null,
+    "parsed": false,
+    "pytest_exit": 0,
+    "xml10_label_valid": false
+  },
+  {
+    "family": "xunit1",
+    "field": "suite",
+    "label": "bel",
+    "literal_label_preserved": null,
+    "parsed": false,
+    "pytest_exit": 0,
+    "xml10_label_valid": false
+  },
+  {
+    "family": "xunit1",
+    "field": "suite",
+    "label": "noncharacter",
+    "literal_label_preserved": null,
+    "parsed": false,
+    "pytest_exit": 0,
+    "xml10_label_valid": false
+  },
+  {
+    "family": "xunit1",
+    "field": "suite",
+    "label": "escaped_esc",
+    "literal_label_preserved": true,
+    "parsed": true,
+    "pytest_exit": 0,
+    "xml10_label_valid": true
+  },
+  {
+    "family": "xunit1",
+    "field": "suite",
+    "label": "escaped_bel",
+    "literal_label_preserved": true,
+    "parsed": true,
+    "pytest_exit": 0,
+    "xml10_label_valid": true
+  },
+  {
+    "family": "xunit1",
+    "field": "suite",
+    "label": "escaped_noncharacter",
+    "literal_label_preserved": true,
+    "parsed": true,
+    "pytest_exit": 0,
+    "xml10_label_valid": true
+  },
+  {
+    "family": "xunit2",
+    "field": "suite",
+    "label": "ascii",
+    "literal_label_preserved": true,
+    "parsed": true,
+    "pytest_exit": 0,
+    "xml10_label_valid": true
+  },
+  {
+    "family": "xunit2",
+    "field": "suite",
+    "label": "cjk",
+    "literal_label_preserved": true,
+    "parsed": true,
+    "pytest_exit": 0,
+    "xml10_label_valid": true
+  },
+  {
+    "family": "xunit2",
+    "field": "suite",
+    "label": "punctuation",
+    "literal_label_preserved": true,
+    "parsed": true,
+    "pytest_exit": 0,
+    "xml10_label_valid": true
+  },
+  {
+    "family": "xunit2",
+    "field": "suite",
+    "label": "tab",
+    "literal_label_preserved": true,
+    "parsed": true,
+    "pytest_exit": 0,
+    "xml10_label_valid": true
+  },
+  {
+    "family": "xunit2",
+    "field": "suite",
+    "label": "esc",
+    "literal_label_preserved": null,
+    "parsed": false,
+    "pytest_exit": 0,
+    "xml10_label_valid": false
+  },
+  {
+    "family": "xunit2",
+    "field": "suite",
+    "label": "bel",
+    "literal_label_preserved": null,
+    "parsed": false,
+    "pytest_exit": 0,
+    "xml10_label_valid": false
+  },
+  {
+    "family": "xunit2",
+    "field": "suite",
+    "label": "noncharacter",
+    "literal_label_preserved": null,
+    "parsed": false,
+    "pytest_exit": 0,
+    "xml10_label_valid": false
+  },
+  {
+    "family": "xunit2",
+    "field": "suite",
+    "label": "escaped_esc",
+    "literal_label_preserved": true,
+    "parsed": true,
+    "pytest_exit": 0,
+    "xml10_label_valid": true
+  },
+  {
+    "family": "xunit2",
+    "field": "suite",
+    "label": "escaped_bel",
+    "literal_label_preserved": true,
+    "parsed": true,
+    "pytest_exit": 0,
+    "xml10_label_valid": true
+  },
+  {
+    "family": "xunit2",
+    "field": "suite",
+    "label": "escaped_noncharacter",
+    "literal_label_preserved": true,
+    "parsed": true,
+    "pytest_exit": 0,
+    "xml10_label_valid": true
+  },
+  {
+    "family": "xunit1",
+    "field": "prefix",
+    "label": "ascii",
+    "literal_label_preserved": true,
+    "parsed": true,
+    "pytest_exit": 0,
+    "xml10_label_valid": true
+  },
+  {
+    "family": "xunit1",
+    "field": "prefix",
+    "label": "cjk",
+    "literal_label_preserved": true,
+    "parsed": true,
+    "pytest_exit": 0,
+    "xml10_label_valid": true
+  },
+  {
+    "family": "xunit1",
+    "field": "prefix",
+    "label": "punctuation",
+    "literal_label_preserved": true,
+    "parsed": true,
+    "pytest_exit": 0,
+    "xml10_label_valid": true
+  },
+  {
+    "family": "xunit1",
+    "field": "prefix",
+    "label": "tab",
+    "literal_label_preserved": true,
+    "parsed": true,
+    "pytest_exit": 0,
+    "xml10_label_valid": true
+  },
+  {
+    "family": "xunit1",
+    "field": "prefix",
+    "label": "esc",
+    "literal_label_preserved": null,
+    "parsed": false,
+    "pytest_exit": 0,
+    "xml10_label_valid": false
+  },
+  {
+    "family": "xunit1",
+    "field": "prefix",
+    "label": "bel",
+    "literal_label_preserved": null,
+    "parsed": false,
+    "pytest_exit": 0,
+    "xml10_label_valid": false
+  },
+  {
+    "family": "xunit1",
+    "field": "prefix",
+    "label": "noncharacter",
+    "literal_label_preserved": null,
+    "parsed": false,
+    "pytest_exit": 0,
+    "xml10_label_valid": false
+  },
+  {
+    "family": "xunit1",
+    "field": "prefix",
+    "label": "escaped_esc",
+    "literal_label_preserved": true,
+    "parsed": true,
+    "pytest_exit": 0,
+    "xml10_label_valid": true
+  },
+  {
+    "family": "xunit1",
+    "field": "prefix",
+    "label": "escaped_bel",
+    "literal_label_preserved": true,
+    "parsed": true,
+    "pytest_exit": 0,
+    "xml10_label_valid": true
+  },
+  {
+    "family": "xunit1",
+    "field": "prefix",
+    "label": "escaped_noncharacter",
+    "literal_label_preserved": true,
+    "parsed": true,
+    "pytest_exit": 0,
+    "xml10_label_valid": true
+  },
+  {
+    "family": "xunit2",
+    "field": "prefix",
+    "label": "ascii",
+    "literal_label_preserved": true,
+    "parsed": true,
+    "pytest_exit": 0,
+    "xml10_label_valid": true
+  },
+  {
+    "family": "xunit2",
+    "field": "prefix",
+    "label": "cjk",
+    "literal_label_preserved": true,
+    "parsed": true,
+    "pytest_exit": 0,
+    "xml10_label_valid": true
+  },
+  {
+    "family": "xunit2",
+    "field": "prefix",
+    "label": "punctuation",
+    "literal_label_preserved": true,
+    "parsed": true,
+    "pytest_exit": 0,
+    "xml10_label_valid": true
+  },
+  {
+    "family": "xunit2",
+    "field": "prefix",
+    "label": "tab",
+    "literal_label_preserved": true,
+    "parsed": true,
+    "pytest_exit": 0,
+    "xml10_label_valid": true
+  },
+  {
+    "family": "xunit2",
+    "field": "prefix",
+    "label": "esc",
+    "literal_label_preserved": null,
+    "parsed": false,
+    "pytest_exit": 0,
+    "xml10_label_valid": false
+  },
+  {
+    "family": "xunit2",
+    "field": "prefix",
+    "label": "bel",
+    "literal_label_preserved": null,
+    "parsed": false,
+    "pytest_exit": 0,
+    "xml10_label_valid": false
+  },
+  {
+    "family": "xunit2",
+    "field": "prefix",
+    "label": "noncharacter",
+    "literal_label_preserved": null,
+    "parsed": false,
+    "pytest_exit": 0,
+    "xml10_label_valid": false
+  },
+  {
+    "family": "xunit2",
+    "field": "prefix",
+    "label": "escaped_esc",
+    "literal_label_preserved": true,
+    "parsed": true,
+    "pytest_exit": 0,
+    "xml10_label_valid": true
+  },
+  {
+    "family": "xunit2",
+    "field": "prefix",
+    "label": "escaped_bel",
+    "literal_label_preserved": true,
+    "parsed": true,
+    "pytest_exit": 0,
+    "xml10_label_valid": true
+  },
+  {
+    "family": "xunit2",
+    "field": "prefix",
+    "label": "escaped_noncharacter",
+    "literal_label_preserved": true,
+    "parsed": true,
+    "pytest_exit": 0,
+    "xml10_label_valid": true
+  }
+]
