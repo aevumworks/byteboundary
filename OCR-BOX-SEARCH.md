@@ -1,0 +1,69 @@
+# Find an exact Han character inside an OCR box
+
+[Immich #34673](https://github.com/immich-app/immich/issues/34673)
+reports a recognized phrase returned for a multi-character query
+but missed when shortened to one Han character. This standalone
+experiment does not run Immich, OCR or its PostgreSQL ranking logic.
+It examines an explicit alternative local **literal substring**
+contract over independently supplied OCR text boxes.
+
+Actual SQLite 3.55.0 with FTS5 `unicode61` and case-sensitive
+`trigram` tokenizers was compared to an indexed literal path over
+20 invented boxes, including repeated labels, same asset with
+separate boxes, supplementary-plane Han characters, punctuation,
+emoji-like/non-BMP symbols, and composed/decomposed text.
+
+| Query | Exact literal boxes | unicode61 MATCH | trigram MATCH |
+| --- | ---: | ---: | ---: |
+| 卡 | 14 | 7 | 0 |
+| 卡详 | 4 | 1 | 0 |
+| 卡详情 | 3 | 1 | 3 |
+| 详情 | 9 | 4 | 0 |
+
+All 15 query results agreed with independent Python literal
+substring and position checks; FTS results differ because those
+tokenizers implement other search semantics. This does not describe
+Immich's exact production results or the quality of OCR recognition.
+
+## Try it without any dependency or account
+
+```sh
+python -S -B ocr_box_search.py ocr-box-demo.json --query 卡 --query 卡详情
+python -S -B -m unittest test_ocr_box_search
+```
+
+The input JSON contains `{"boxes":[{"asset":"a","box":"1","text":"卡详情"}]}`.
+The result returns the asset and box ID plus the zero-based first
+Unicode codepoint offset of the literal hit. It never joins text
+from separate boxes, even if both belong to the same asset.
+Case, normalization, traditional/simplified character variations,
+fuzzy matching and ranking are deliberately not altered. Input files
+remain unchanged, and no upload, OCR API or network is invoked.
+
+The implementation builds an in-memory SQLite posting table of
+distinct codepoints per box. The rarest query character supplies
+candidate boxes, and SQLite `instr` checks exact contiguous text
+within each candidate. Repeated query characters or different
+ordering do not create false hits. The bounded input has at most
+10,000 boxes and 200,000 total characters; repeated calls to the
+`BoxSearch` object reuse its index. 128 seeded mixed-script queries
+over 1,000 invented boxes also matched the independent oracle.
+
+On one local 10,000-box experiment with 73,771 postings, the index
+built in 162 ms. Seven alternating query repetitions matched
+every returned row and position. The 100-hit rare query took
+0.099 ms median via postings versus 0.692 ms by a simple table scan;
+the 10,000-hit common query was slower with postings (13.715 vs
+10.072 ms). The benefit is for selective repeated queries. These
+local measurements exclude index build from query timing and do
+not justify a universal speed claim or a production search replacement.
+
+[Actual FTS comparisons](ocr-box-native-observed.json) ·
+[Local benchmark](ocr-box-benchmark-observed.json).
+Replay those optional native studies:
+```sh
+python -S -B ocr_box_search_native.py
+python -S -B ocr_box_search_benchmark.py
+```
+The first replay requires SQLite with FTS5/trigram; the actual
+literal tool uses only standard SQLite tables and `instr`.

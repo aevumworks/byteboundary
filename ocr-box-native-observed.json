@@ -1,0 +1,470 @@
+{
+  "boxes": [
+    {
+      "asset": "a",
+      "box": "0",
+      "text": "\u5361\u8be6\u60c5"
+    },
+    {
+      "asset": "a",
+      "box": "1",
+      "text": "\u94f6\u884c\u5361"
+    },
+    {
+      "asset": "b",
+      "box": "2",
+      "text": "\u5361"
+    },
+    {
+      "asset": "c",
+      "box": "3",
+      "text": "\u8be6\u60c5\u5361"
+    },
+    {
+      "asset": "d",
+      "box": "4",
+      "text": "\u5361\u5361\u8be6\u60c5"
+    },
+    {
+      "asset": "e",
+      "box": "5",
+      "text": "\u5361"
+    },
+    {
+      "asset": "e",
+      "box": "6",
+      "text": "\u8be6\u60c5"
+    },
+    {
+      "asset": "f",
+      "box": "7",
+      "text": "\u94f6\u884c\u5361\u8be6\u60c5"
+    },
+    {
+      "asset": "g",
+      "box": "8",
+      "text": "\ud834\udd1e\u5361\ud840\udc00"
+    },
+    {
+      "asset": "h",
+      "box": "9",
+      "text": "\u622a\u56fe \u5361"
+    },
+    {
+      "asset": "i",
+      "box": "10",
+      "text": "Cafe\u0301 \u5361"
+    },
+    {
+      "asset": "j",
+      "box": "11",
+      "text": "Caf\u00e9"
+    },
+    {
+      "asset": "k",
+      "box": "12",
+      "text": "\uce74\ub4dc"
+    },
+    {
+      "asset": "k",
+      "box": "13",
+      "text": "\ud840\udc00\u8be6\u60c5"
+    },
+    {
+      "asset": "l",
+      "box": "14",
+      "text": "\u5361-\u8be6\u60c5"
+    },
+    {
+      "asset": "m",
+      "box": "15",
+      "text": ""
+    },
+    {
+      "asset": "n",
+      "box": "16",
+      "text": "a_b%\u5361"
+    },
+    {
+      "asset": "o",
+      "box": "17",
+      "text": "\u8be6\u60c5"
+    },
+    {
+      "asset": "p",
+      "box": "18",
+      "text": "\u5361\u8be6"
+    },
+    {
+      "asset": "q",
+      "box": "19",
+      "text": "\u5361 \u8be6\u60c5"
+    }
+  ],
+  "queries": [
+    {
+      "literal": [
+        {
+          "asset": "a",
+          "box": "0",
+          "first_codepoint": 0
+        },
+        {
+          "asset": "a",
+          "box": "1",
+          "first_codepoint": 2
+        },
+        {
+          "asset": "b",
+          "box": "2",
+          "first_codepoint": 0
+        },
+        {
+          "asset": "c",
+          "box": "3",
+          "first_codepoint": 2
+        },
+        {
+          "asset": "d",
+          "box": "4",
+          "first_codepoint": 0
+        },
+        {
+          "asset": "e",
+          "box": "5",
+          "first_codepoint": 0
+        },
+        {
+          "asset": "f",
+          "box": "7",
+          "first_codepoint": 2
+        },
+        {
+          "asset": "g",
+          "box": "8",
+          "first_codepoint": 1
+        },
+        {
+          "asset": "h",
+          "box": "9",
+          "first_codepoint": 3
+        },
+        {
+          "asset": "i",
+          "box": "10",
+          "first_codepoint": 6
+        },
+        {
+          "asset": "l",
+          "box": "14",
+          "first_codepoint": 0
+        },
+        {
+          "asset": "n",
+          "box": "16",
+          "first_codepoint": 4
+        },
+        {
+          "asset": "p",
+          "box": "18",
+          "first_codepoint": 0
+        },
+        {
+          "asset": "q",
+          "box": "19",
+          "first_codepoint": 0
+        }
+      ],
+      "query": "\u5361",
+      "trigram_boxes": [],
+      "unicode61_boxes": [
+        "2",
+        "5",
+        "9",
+        "10",
+        "14",
+        "16",
+        "19"
+      ]
+    },
+    {
+      "literal": [
+        {
+          "asset": "a",
+          "box": "0",
+          "first_codepoint": 0
+        },
+        {
+          "asset": "d",
+          "box": "4",
+          "first_codepoint": 1
+        },
+        {
+          "asset": "f",
+          "box": "7",
+          "first_codepoint": 2
+        },
+        {
+          "asset": "p",
+          "box": "18",
+          "first_codepoint": 0
+        }
+      ],
+      "query": "\u5361\u8be6",
+      "trigram_boxes": [],
+      "unicode61_boxes": [
+        "18"
+      ]
+    },
+    {
+      "literal": [
+        {
+          "asset": "a",
+          "box": "0",
+          "first_codepoint": 0
+        },
+        {
+          "asset": "d",
+          "box": "4",
+          "first_codepoint": 1
+        },
+        {
+          "asset": "f",
+          "box": "7",
+          "first_codepoint": 2
+        }
+      ],
+      "query": "\u5361\u8be6\u60c5",
+      "trigram_boxes": [
+        "0",
+        "4",
+        "7"
+      ],
+      "unicode61_boxes": [
+        "0"
+      ]
+    },
+    {
+      "literal": [
+        {
+          "asset": "a",
+          "box": "0",
+          "first_codepoint": 1
+        },
+        {
+          "asset": "c",
+          "box": "3",
+          "first_codepoint": 0
+        },
+        {
+          "asset": "d",
+          "box": "4",
+          "first_codepoint": 2
+        },
+        {
+          "asset": "e",
+          "box": "6",
+          "first_codepoint": 0
+        },
+        {
+          "asset": "f",
+          "box": "7",
+          "first_codepoint": 3
+        },
+        {
+          "asset": "k",
+          "box": "13",
+          "first_codepoint": 1
+        },
+        {
+          "asset": "l",
+          "box": "14",
+          "first_codepoint": 2
+        },
+        {
+          "asset": "o",
+          "box": "17",
+          "first_codepoint": 0
+        },
+        {
+          "asset": "q",
+          "box": "19",
+          "first_codepoint": 2
+        }
+      ],
+      "query": "\u8be6\u60c5",
+      "trigram_boxes": [],
+      "unicode61_boxes": [
+        "6",
+        "14",
+        "17",
+        "19"
+      ]
+    },
+    {
+      "literal": [
+        {
+          "asset": "c",
+          "box": "3",
+          "first_codepoint": 0
+        }
+      ],
+      "query": "\u8be6\u60c5\u5361",
+      "trigram_boxes": [
+        "3"
+      ],
+      "unicode61_boxes": [
+        "3"
+      ]
+    },
+    {
+      "literal": [
+        {
+          "asset": "d",
+          "box": "4",
+          "first_codepoint": 0
+        }
+      ],
+      "query": "\u5361\u5361",
+      "trigram_boxes": [],
+      "unicode61_boxes": []
+    },
+    {
+      "literal": [
+        {
+          "asset": "g",
+          "box": "8",
+          "first_codepoint": 2
+        },
+        {
+          "asset": "k",
+          "box": "13",
+          "first_codepoint": 0
+        }
+      ],
+      "query": "\ud840\udc00",
+      "trigram_boxes": [],
+      "unicode61_boxes": []
+    },
+    {
+      "literal": [
+        {
+          "asset": "g",
+          "box": "8",
+          "first_codepoint": 1
+        }
+      ],
+      "query": "\u5361\ud840\udc00",
+      "trigram_boxes": [],
+      "unicode61_boxes": [
+        "8"
+      ]
+    },
+    {
+      "literal": [
+        {
+          "asset": "a",
+          "box": "1",
+          "first_codepoint": 0
+        },
+        {
+          "asset": "f",
+          "box": "7",
+          "first_codepoint": 0
+        }
+      ],
+      "query": "\u94f6\u884c\u5361",
+      "trigram_boxes": [
+        "1",
+        "7"
+      ],
+      "unicode61_boxes": [
+        "1"
+      ]
+    },
+    {
+      "literal": [
+        {
+          "asset": "h",
+          "box": "9",
+          "first_codepoint": 0
+        }
+      ],
+      "query": "\u622a\u56fe",
+      "trigram_boxes": [],
+      "unicode61_boxes": [
+        "9"
+      ]
+    },
+    {
+      "literal": [
+        {
+          "asset": "j",
+          "box": "11",
+          "first_codepoint": 0
+        }
+      ],
+      "query": "Caf\u00e9",
+      "trigram_boxes": [
+        "11"
+      ],
+      "unicode61_boxes": [
+        "10",
+        "11"
+      ]
+    },
+    {
+      "literal": [
+        {
+          "asset": "i",
+          "box": "10",
+          "first_codepoint": 0
+        }
+      ],
+      "query": "Cafe\u0301",
+      "trigram_boxes": [
+        "10"
+      ],
+      "unicode61_boxes": [
+        "10",
+        "11"
+      ]
+    },
+    {
+      "literal": [
+        {
+          "asset": "n",
+          "box": "16",
+          "first_codepoint": 3
+        }
+      ],
+      "query": "%",
+      "trigram_boxes": [],
+      "unicode61_boxes": []
+    },
+    {
+      "literal": [
+        {
+          "asset": "l",
+          "box": "14",
+          "first_codepoint": 0
+        }
+      ],
+      "query": "\u5361-\u8be6\u60c5",
+      "trigram_boxes": [
+        "14"
+      ],
+      "unicode61_boxes": [
+        "14",
+        "19"
+      ]
+    },
+    {
+      "literal": [],
+      "query": "\u4e0d\u5b58\u5728",
+      "trigram_boxes": [],
+      "unicode61_boxes": []
+    }
+  ],
+  "sqlite": "3.55.0"
+}

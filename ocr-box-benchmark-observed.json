@@ -1,0 +1,25 @@
+{
+  "build_seconds": 0.16208734900010313,
+  "postings": 73771,
+  "queries": [
+    {
+      "hits": 100,
+      "index_median_seconds": 9.947899980033981e-05,
+      "query": "\u9ec4\u660f",
+      "scan_median_seconds": 0.0006919239995113458
+    },
+    {
+      "hits": 10000,
+      "index_median_seconds": 0.013714686000639631,
+      "query": "\u5361",
+      "scan_median_seconds": 0.010072064999803843
+    },
+    {
+      "hits": 0,
+      "index_median_seconds": 1.0521000149310566e-05,
+      "query": "\u4e0d\u5b58\u5728",
+      "scan_median_seconds": 0.0004794869992110762
+    }
+  ],
+  "rows": 10000
+}

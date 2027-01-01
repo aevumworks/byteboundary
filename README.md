@@ -15,6 +15,10 @@ and error policy.
 | One incremental decoder, with a final empty decode | Correct preservation of state plus EOF handling |
 | One incremental decoder, but no EOF flush | Silent omission of the terminal replacement/error |
 
+## Literal OCR box search
+
+[Find single-character Chinese text locally](OCR-BOX-SEARCH.md), with exact original box IDs and Unicode offsets; no OCR service or account needed.
+
 ## Gettext translator-note acceptance
 
 [Compare approved message-context and extracted translator notes](GETTEXT-NOTE-RECEIPT.md) using actual PO files; correct message counts do not prove translator context survived.

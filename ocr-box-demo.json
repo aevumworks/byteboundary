@@ -1,0 +1,104 @@
+{
+  "boxes": [
+    {
+      "asset": "a",
+      "box": "0",
+      "text": "卡详情"
+    },
+    {
+      "asset": "a",
+      "box": "1",
+      "text": "银行卡"
+    },
+    {
+      "asset": "b",
+      "box": "2",
+      "text": "卡"
+    },
+    {
+      "asset": "c",
+      "box": "3",
+      "text": "详情卡"
+    },
+    {
+      "asset": "d",
+      "box": "4",
+      "text": "卡卡详情"
+    },
+    {
+      "asset": "e",
+      "box": "5",
+      "text": "卡"
+    },
+    {
+      "asset": "e",
+      "box": "6",
+      "text": "详情"
+    },
+    {
+      "asset": "f",
+      "box": "7",
+      "text": "银行卡详情"
+    },
+    {
+      "asset": "g",
+      "box": "8",
+      "text": "𝄞卡𠀀"
+    },
+    {
+      "asset": "h",
+      "box": "9",
+      "text": "截图 卡"
+    },
+    {
+      "asset": "i",
+      "box": "10",
+      "text": "Café 卡"
+    },
+    {
+      "asset": "j",
+      "box": "11",
+      "text": "Café"
+    },
+    {
+      "asset": "k",
+      "box": "12",
+      "text": "카드"
+    },
+    {
+      "asset": "k",
+      "box": "13",
+      "text": "𠀀详情"
+    },
+    {
+      "asset": "l",
+      "box": "14",
+      "text": "卡-详情"
+    },
+    {
+      "asset": "m",
+      "box": "15",
+      "text": ""
+    },
+    {
+      "asset": "n",
+      "box": "16",
+      "text": "a_b%卡"
+    },
+    {
+      "asset": "o",
+      "box": "17",
+      "text": "详情"
+    },
+    {
+      "asset": "p",
+      "box": "18",
+      "text": "卡详"
+    },
+    {
+      "asset": "q",
+      "box": "19",
+      "text": "卡 详情"
+    }
+  ]
+}
