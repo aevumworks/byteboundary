@@ -1,0 +1,113 @@
+{
+  "boxes": 10000,
+  "build_ms": {
+    "adaptive": 175.764,
+    "baseline": 182.083
+  },
+  "query_results": [
+    {
+      "hits": 1,
+      "median_ms": {
+        "adaptive": 0.005382,
+        "baseline": 0.005165
+      },
+      "query": "\u7532"
+    },
+    {
+      "hits": 10,
+      "median_ms": {
+        "adaptive": 0.010919,
+        "baseline": 0.011194
+      },
+      "query": "\u4e59"
+    },
+    {
+      "hits": 100,
+      "median_ms": {
+        "adaptive": 0.069281,
+        "baseline": 0.072052
+      },
+      "query": "\u4e19"
+    },
+    {
+      "hits": 500,
+      "median_ms": {
+        "adaptive": 0.404824,
+        "baseline": 0.386973
+      },
+      "query": "\u4e01"
+    },
+    {
+      "hits": 1000,
+      "median_ms": {
+        "adaptive": 0.731732,
+        "baseline": 0.790417
+      },
+      "query": "\u620a"
+    },
+    {
+      "hits": 2500,
+      "median_ms": {
+        "adaptive": 2.959768,
+        "baseline": 2.759371
+      },
+      "query": "\u5df1"
+    },
+    {
+      "hits": 5000,
+      "median_ms": {
+        "adaptive": 6.456821,
+        "baseline": 6.543935
+      },
+      "query": "\u5e9a"
+    },
+    {
+      "hits": 7500,
+      "median_ms": {
+        "adaptive": 7.270158,
+        "baseline": 9.236753
+      },
+      "query": "\u8f9b"
+    },
+    {
+      "hits": 10000,
+      "median_ms": {
+        "adaptive": 10.564318,
+        "baseline": 11.725741
+      },
+      "query": "\u58ec"
+    },
+    {
+      "hits": 0,
+      "median_ms": {
+        "adaptive": 0.001836,
+        "baseline": 0.003811
+      },
+      "query": "\u65e0\u6cd5"
+    },
+    {
+      "hits": 0,
+      "median_ms": {
+        "adaptive": 0.00636,
+        "baseline": 0.249889
+      },
+      "query": "\u7532\u58ec"
+    },
+    {
+      "hits": 0,
+      "median_ms": {
+        "adaptive": 0.114043,
+        "baseline": 0.196608
+      },
+      "query": "\u5df1\u620a"
+    },
+    {
+      "hits": 2500,
+      "median_ms": {
+        "adaptive": 2.532231,
+        "baseline": 2.84607
+      },
+      "query": "\u5df1\u5e9a"
+    }
+  ]
+}

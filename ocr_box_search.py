@@ -52,6 +52,38 @@ class BoxSearch:
         return [{"asset":a,"box":b,"first_codepoint":i} for a,b,i in rows]
 
 
+class AdaptiveBoxSearch(BoxSearch):
+    """Immutable local index with cached counts and scan for dense matches.
+
+    The branch is a heuristic for performance only. Both paths use
+    the same literal predicate and the same original row order.
+    """
+    def __init__(self,rows):
+        super().__init__(rows)
+        self.db.execute("CREATE TABLE frequencies(ch TEXT PRIMARY KEY,n INTEGER NOT NULL) WITHOUT ROWID")
+        self.db.execute("INSERT INTO frequencies SELECT ch,count(*) FROM postings GROUP BY ch")
+        self.row_count=len(rows)
+        self.db.commit()
+        self.db.execute("PRAGMA query_only=ON")
+
+    def search(self,query):
+        query=literal(query,128)
+        counts=[]
+        for ch in sorted(set(query)):
+            row=self.db.execute("SELECT n FROM frequencies WHERE ch=?",(ch,)).fetchone()
+            if row is None:return []
+            counts.append((row[0],ch))
+        size,ch=min(counts)
+        if size*2>=self.row_count:
+            rows=self.db.execute("""SELECT asset,box,instr(content,?)-1
+              FROM boxes WHERE instr(content,?)>0 ORDER BY ord""",(query,query))
+        else:
+            rows=self.db.execute("""SELECT asset,box,instr(content,?)-1
+              FROM postings JOIN boxes USING(ord) WHERE ch=? AND instr(content,?)>0
+              ORDER BY ord""",(query,ch,query))
+        return [{"asset":a,"box":b,"first_codepoint":i} for a,b,i in rows]
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("boxes",type=Path);p.add_argument("--query",action="append",required=True);a=p.parse_args()
     def unique(pairs):
@@ -65,7 +97,7 @@ def main():
         if len(raw)>2*1024*1024 or not 1<=len(a.query)<=128:raise ValueError("input budget")
         data=json.loads(raw,object_pairs_hook=unique)
         if type(data) is not dict or set(data)!={"boxes"}:raise ValueError("box roster required")
-        index=BoxSearch(data["boxes"])
+        index=AdaptiveBoxSearch(data["boxes"])
         try:reports=[{"query":q,"matches":index.search(q)} for q in a.query]
         finally:index.close()
     except (ValueError,TypeError,OSError,sqlite3.Error,RecursionError):p.exit(2,"OCR search unavailable\n")

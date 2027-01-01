@@ -67,3 +67,48 @@ python -S -B ocr_box_search_benchmark.py
 ```
 The first replay requires SQLite with FTS5/trigram; the actual
 literal tool uses only standard SQLite tables and `instr`.
+
+## Adaptive execution for repeated large-archive queries
+
+The CLI now uses `AdaptiveBoxSearch`. It stores one immutable
+frequency row per distinct codepoint, so rarest-character selection
+no longer recounts long posting lists on every query. If the rarest
+character occurs in at least half of the boxes, it scans the box
+table instead of joining the dense postings. Both branches still
+use SQLite `instr` and return the same original row order and
+Unicode codepoint offset. The frequency table is built once; the
+underlying SQLite connection is put in query-only mode afterward.
+The original `BoxSearch` remains the baseline.
+
+In one actual 10,000-box, 15-repetition experiment per query over
+13 query shapes, both implementations returned exactly the same
+records as an independent Python scan (390 measured searches).
+Median query times in milliseconds:
+
+| Query | Hits | Baseline | Adaptive |
+| --- | ---: | ---: | ---: |
+| 甲 | 1 | 0.0052 | 0.0054 |
+| 丙 | 100 | 0.0721 | 0.0693 |
+| 辛 | 7500 | 9.237 | 7.270 |
+| 壬 | 10000 | 11.726 | 10.564 |
+| 甲壬 (rare + common, noncontiguous) | 0 | 0.250 | 0.0064 |
+
+The last case improves because the common character's count no
+longer scans its entire posting. Several moderate-density cases
+were slightly slower; the half-roster threshold is an empirical
+heuristic, not a universal optimization guarantee. Build timings
+were 182 and 176 ms respectively in this one run, not evidence
+that the adaptive index builds faster. It has an extra bounded
+frequency table. The test also exercises both actual SQL paths,
+absent characters, noncontiguous queries, and 256 seeded
+mixed-script searches over 800 boxes. Direct writes through the
+adaptive test connection are rejected. These are synthetic OCR
+text inputs; no OCR service, private archive or Immich instance
+was accessed.
+
+```sh
+python -S -B -m unittest test_ocr_box_adaptive test_ocr_box_search
+python -S -B ocr_box_adaptive_benchmark.py
+```
+
+[Measured timing sample](ocr-box-adaptive-observed.json).

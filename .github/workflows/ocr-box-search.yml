@@ -1,9 +1,9 @@
 name: Native SQLite literal OCR box search
 on:
   push:
-    paths: ['ocr_box_search*.py','test_ocr_box_search.py','ocr-box*.json','OCR-BOX-SEARCH.md','.github/workflows/ocr-box-search.yml']
+    paths: ['ocr_box_search*.py','test_ocr_box_search.py','test_ocr_box_adaptive.py','ocr_box_adaptive_benchmark.py','ocr-box*.json','OCR-BOX-SEARCH.md','.github/workflows/ocr-box-search.yml']
   pull_request:
-    paths: ['ocr_box_search*.py','test_ocr_box_search.py','ocr-box*.json','OCR-BOX-SEARCH.md','.github/workflows/ocr-box-search.yml']
+    paths: ['ocr_box_search*.py','test_ocr_box_search.py','test_ocr_box_adaptive.py','ocr_box_adaptive_benchmark.py','ocr-box*.json','OCR-BOX-SEARCH.md','.github/workflows/ocr-box-search.yml']
 permissions:
   contents: read
 jobs:
@@ -17,8 +17,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -S -B -m unittest test_ocr_box_search
+      - run: python -S -B -m unittest test_ocr_box_search test_ocr_box_adaptive
       - run: |
           python -S -B ocr_box_search_native.py > actual.json
           python -c "import json; a=json.load(open('actual.json')); b=json.load(open('ocr-box-native-observed.json')); a.pop('sqlite'); b.pop('sqlite'); assert a==b"
           python -S -B ocr_box_search_benchmark.py
+          python -S -B ocr_box_adaptive_benchmark.py
