@@ -1,0 +1,25 @@
+name: Native Linger preview source replay
+on:
+  push:
+    paths: ['literal_preview_window*.mjs','linger_preview_native.mjs','linger-preview-observed.json','LINGER-PREVIEW-WINDOW.md','.github/workflows/linger-preview-native.yml']
+  pull_request:
+    paths: ['literal_preview_window*.mjs','linger_preview_native.mjs','linger-preview-observed.json','LINGER-PREVIEW-WINDOW.md','.github/workflows/linger-preview-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - run: node --test literal_preview_window.test.mjs
+      - run: |
+          curl -fLsS --retry 2 --max-time 45 https://raw.githubusercontent.com/simplexai-labs/linger/04b08a01da0ca2b2b519cdc07c99a90f95be0c0b/apps/node-services/src/bm25.ts -o upstream-bm25.ts
+          curl -fLsS --retry 2 --max-time 45 https://raw.githubusercontent.com/simplexai-labs/linger/04b08a01da0ca2b2b519cdc07c99a90f95be0c0b/apps/node-services/src/memory/search/content-window.ts -o upstream-window.ts
+          node linger_preview_native.mjs upstream-bm25.ts upstream-window.ts > actual.json
+          cmp actual.json linger-preview-observed.json

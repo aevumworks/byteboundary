@@ -1,0 +1,812 @@
+[
+  {
+    "term": "cobalt",
+    "ending": "lf",
+    "placement": "separate",
+    "limit": 200,
+    "tokens": 1,
+    "originalContainsLiteral": true,
+    "alternativeContainsLiteral": true,
+    "originalLength": 39,
+    "alternativeLength": 199,
+    "span": [
+      2120,
+      2318
+    ]
+  },
+  {
+    "term": "cobalt",
+    "ending": "lf",
+    "placement": "separate",
+    "limit": 1200,
+    "tokens": 1,
+    "originalContainsLiteral": true,
+    "alternativeContainsLiteral": true,
+    "originalLength": 39,
+    "alternativeLength": 1199,
+    "span": [
+      1120,
+      2318
+    ]
+  },
+  {
+    "term": "cobalt",
+    "ending": "lf",
+    "placement": "separate",
+    "limit": 1500,
+    "tokens": 1,
+    "originalContainsLiteral": true,
+    "alternativeContainsLiteral": true,
+    "originalLength": 39,
+    "alternativeLength": 1499,
+    "span": [
+      820,
+      2318
+    ]
+  },
+  {
+    "term": "cobalt",
+    "ending": "lf",
+    "placement": "inline",
+    "limit": 200,
+    "tokens": 1,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 200,
+    "alternativeLength": 199,
+    "span": [
+      2119,
+      2317
+    ]
+  },
+  {
+    "term": "cobalt",
+    "ending": "lf",
+    "placement": "inline",
+    "limit": 1200,
+    "tokens": 1,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 1200,
+    "alternativeLength": 1199,
+    "span": [
+      1119,
+      2317
+    ]
+  },
+  {
+    "term": "cobalt",
+    "ending": "lf",
+    "placement": "inline",
+    "limit": 1500,
+    "tokens": 1,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 1500,
+    "alternativeLength": 1499,
+    "span": [
+      819,
+      2317
+    ]
+  },
+  {
+    "term": "cobalt",
+    "ending": "crlf",
+    "placement": "separate",
+    "limit": 200,
+    "tokens": 1,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 200,
+    "alternativeLength": 199,
+    "span": [
+      2124,
+      2322
+    ]
+  },
+  {
+    "term": "cobalt",
+    "ending": "crlf",
+    "placement": "separate",
+    "limit": 1200,
+    "tokens": 1,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 1200,
+    "alternativeLength": 1199,
+    "span": [
+      1124,
+      2322
+    ]
+  },
+  {
+    "term": "cobalt",
+    "ending": "crlf",
+    "placement": "separate",
+    "limit": 1500,
+    "tokens": 1,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 1500,
+    "alternativeLength": 1499,
+    "span": [
+      824,
+      2322
+    ]
+  },
+  {
+    "term": "cobalt",
+    "ending": "crlf",
+    "placement": "inline",
+    "limit": 200,
+    "tokens": 1,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 200,
+    "alternativeLength": 199,
+    "span": [
+      2121,
+      2319
+    ]
+  },
+  {
+    "term": "cobalt",
+    "ending": "crlf",
+    "placement": "inline",
+    "limit": 1200,
+    "tokens": 1,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 1200,
+    "alternativeLength": 1199,
+    "span": [
+      1121,
+      2319
+    ]
+  },
+  {
+    "term": "cobalt",
+    "ending": "crlf",
+    "placement": "inline",
+    "limit": 1500,
+    "tokens": 1,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 1500,
+    "alternativeLength": 1499,
+    "span": [
+      821,
+      2319
+    ]
+  },
+  {
+    "term": "cobalt",
+    "ending": "mixed",
+    "placement": "separate",
+    "limit": 200,
+    "tokens": 1,
+    "originalContainsLiteral": true,
+    "alternativeContainsLiteral": true,
+    "originalLength": 43,
+    "alternativeLength": 199,
+    "span": [
+      2128,
+      2326
+    ]
+  },
+  {
+    "term": "cobalt",
+    "ending": "mixed",
+    "placement": "separate",
+    "limit": 1200,
+    "tokens": 1,
+    "originalContainsLiteral": true,
+    "alternativeContainsLiteral": true,
+    "originalLength": 43,
+    "alternativeLength": 1199,
+    "span": [
+      1128,
+      2326
+    ]
+  },
+  {
+    "term": "cobalt",
+    "ending": "mixed",
+    "placement": "separate",
+    "limit": 1500,
+    "tokens": 1,
+    "originalContainsLiteral": true,
+    "alternativeContainsLiteral": true,
+    "originalLength": 43,
+    "alternativeLength": 1499,
+    "span": [
+      828,
+      2326
+    ]
+  },
+  {
+    "term": "cobalt",
+    "ending": "mixed",
+    "placement": "inline",
+    "limit": 200,
+    "tokens": 1,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 200,
+    "alternativeLength": 199,
+    "span": [
+      2123,
+      2321
+    ]
+  },
+  {
+    "term": "cobalt",
+    "ending": "mixed",
+    "placement": "inline",
+    "limit": 1200,
+    "tokens": 1,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 1200,
+    "alternativeLength": 1199,
+    "span": [
+      1123,
+      2321
+    ]
+  },
+  {
+    "term": "cobalt",
+    "ending": "mixed",
+    "placement": "inline",
+    "limit": 1500,
+    "tokens": 1,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 1500,
+    "alternativeLength": 1499,
+    "span": [
+      823,
+      2321
+    ]
+  },
+  {
+    "term": "海棠",
+    "ending": "lf",
+    "placement": "separate",
+    "limit": 200,
+    "tokens": 1,
+    "originalContainsLiteral": true,
+    "alternativeContainsLiteral": true,
+    "originalLength": 35,
+    "alternativeLength": 199,
+    "span": [
+      2116,
+      2314
+    ]
+  },
+  {
+    "term": "海棠",
+    "ending": "lf",
+    "placement": "separate",
+    "limit": 1200,
+    "tokens": 1,
+    "originalContainsLiteral": true,
+    "alternativeContainsLiteral": true,
+    "originalLength": 35,
+    "alternativeLength": 1199,
+    "span": [
+      1116,
+      2314
+    ]
+  },
+  {
+    "term": "海棠",
+    "ending": "lf",
+    "placement": "separate",
+    "limit": 1500,
+    "tokens": 1,
+    "originalContainsLiteral": true,
+    "alternativeContainsLiteral": true,
+    "originalLength": 35,
+    "alternativeLength": 1499,
+    "span": [
+      816,
+      2314
+    ]
+  },
+  {
+    "term": "海棠",
+    "ending": "lf",
+    "placement": "inline",
+    "limit": 200,
+    "tokens": 1,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 200,
+    "alternativeLength": 199,
+    "span": [
+      2115,
+      2313
+    ]
+  },
+  {
+    "term": "海棠",
+    "ending": "lf",
+    "placement": "inline",
+    "limit": 1200,
+    "tokens": 1,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 1200,
+    "alternativeLength": 1199,
+    "span": [
+      1115,
+      2313
+    ]
+  },
+  {
+    "term": "海棠",
+    "ending": "lf",
+    "placement": "inline",
+    "limit": 1500,
+    "tokens": 1,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 1500,
+    "alternativeLength": 1499,
+    "span": [
+      815,
+      2313
+    ]
+  },
+  {
+    "term": "海棠",
+    "ending": "crlf",
+    "placement": "separate",
+    "limit": 200,
+    "tokens": 1,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 200,
+    "alternativeLength": 199,
+    "span": [
+      2120,
+      2318
+    ]
+  },
+  {
+    "term": "海棠",
+    "ending": "crlf",
+    "placement": "separate",
+    "limit": 1200,
+    "tokens": 1,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 1200,
+    "alternativeLength": 1199,
+    "span": [
+      1120,
+      2318
+    ]
+  },
+  {
+    "term": "海棠",
+    "ending": "crlf",
+    "placement": "separate",
+    "limit": 1500,
+    "tokens": 1,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 1500,
+    "alternativeLength": 1499,
+    "span": [
+      820,
+      2318
+    ]
+  },
+  {
+    "term": "海棠",
+    "ending": "crlf",
+    "placement": "inline",
+    "limit": 200,
+    "tokens": 1,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 200,
+    "alternativeLength": 199,
+    "span": [
+      2117,
+      2315
+    ]
+  },
+  {
+    "term": "海棠",
+    "ending": "crlf",
+    "placement": "inline",
+    "limit": 1200,
+    "tokens": 1,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 1200,
+    "alternativeLength": 1199,
+    "span": [
+      1117,
+      2315
+    ]
+  },
+  {
+    "term": "海棠",
+    "ending": "crlf",
+    "placement": "inline",
+    "limit": 1500,
+    "tokens": 1,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 1500,
+    "alternativeLength": 1499,
+    "span": [
+      817,
+      2315
+    ]
+  },
+  {
+    "term": "海棠",
+    "ending": "mixed",
+    "placement": "separate",
+    "limit": 200,
+    "tokens": 1,
+    "originalContainsLiteral": true,
+    "alternativeContainsLiteral": true,
+    "originalLength": 39,
+    "alternativeLength": 199,
+    "span": [
+      2124,
+      2322
+    ]
+  },
+  {
+    "term": "海棠",
+    "ending": "mixed",
+    "placement": "separate",
+    "limit": 1200,
+    "tokens": 1,
+    "originalContainsLiteral": true,
+    "alternativeContainsLiteral": true,
+    "originalLength": 39,
+    "alternativeLength": 1199,
+    "span": [
+      1124,
+      2322
+    ]
+  },
+  {
+    "term": "海棠",
+    "ending": "mixed",
+    "placement": "separate",
+    "limit": 1500,
+    "tokens": 1,
+    "originalContainsLiteral": true,
+    "alternativeContainsLiteral": true,
+    "originalLength": 39,
+    "alternativeLength": 1499,
+    "span": [
+      824,
+      2322
+    ]
+  },
+  {
+    "term": "海棠",
+    "ending": "mixed",
+    "placement": "inline",
+    "limit": 200,
+    "tokens": 1,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 200,
+    "alternativeLength": 199,
+    "span": [
+      2119,
+      2317
+    ]
+  },
+  {
+    "term": "海棠",
+    "ending": "mixed",
+    "placement": "inline",
+    "limit": 1200,
+    "tokens": 1,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 1200,
+    "alternativeLength": 1199,
+    "span": [
+      1119,
+      2317
+    ]
+  },
+  {
+    "term": "海棠",
+    "ending": "mixed",
+    "placement": "inline",
+    "limit": 1500,
+    "tokens": 1,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 1500,
+    "alternativeLength": 1499,
+    "span": [
+      819,
+      2317
+    ]
+  },
+  {
+    "term": "🌌",
+    "ending": "lf",
+    "placement": "separate",
+    "limit": 200,
+    "tokens": 0,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 200,
+    "alternativeLength": 199,
+    "span": [
+      2116,
+      2314
+    ]
+  },
+  {
+    "term": "🌌",
+    "ending": "lf",
+    "placement": "separate",
+    "limit": 1200,
+    "tokens": 0,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 1200,
+    "alternativeLength": 1199,
+    "span": [
+      1116,
+      2314
+    ]
+  },
+  {
+    "term": "🌌",
+    "ending": "lf",
+    "placement": "separate",
+    "limit": 1500,
+    "tokens": 0,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 1500,
+    "alternativeLength": 1499,
+    "span": [
+      816,
+      2314
+    ]
+  },
+  {
+    "term": "🌌",
+    "ending": "lf",
+    "placement": "inline",
+    "limit": 200,
+    "tokens": 0,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 200,
+    "alternativeLength": 199,
+    "span": [
+      2115,
+      2313
+    ]
+  },
+  {
+    "term": "🌌",
+    "ending": "lf",
+    "placement": "inline",
+    "limit": 1200,
+    "tokens": 0,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 1200,
+    "alternativeLength": 1199,
+    "span": [
+      1115,
+      2313
+    ]
+  },
+  {
+    "term": "🌌",
+    "ending": "lf",
+    "placement": "inline",
+    "limit": 1500,
+    "tokens": 0,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 1500,
+    "alternativeLength": 1499,
+    "span": [
+      815,
+      2313
+    ]
+  },
+  {
+    "term": "🌌",
+    "ending": "crlf",
+    "placement": "separate",
+    "limit": 200,
+    "tokens": 0,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 200,
+    "alternativeLength": 199,
+    "span": [
+      2120,
+      2318
+    ]
+  },
+  {
+    "term": "🌌",
+    "ending": "crlf",
+    "placement": "separate",
+    "limit": 1200,
+    "tokens": 0,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 1200,
+    "alternativeLength": 1199,
+    "span": [
+      1120,
+      2318
+    ]
+  },
+  {
+    "term": "🌌",
+    "ending": "crlf",
+    "placement": "separate",
+    "limit": 1500,
+    "tokens": 0,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 1500,
+    "alternativeLength": 1499,
+    "span": [
+      820,
+      2318
+    ]
+  },
+  {
+    "term": "🌌",
+    "ending": "crlf",
+    "placement": "inline",
+    "limit": 200,
+    "tokens": 0,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 200,
+    "alternativeLength": 199,
+    "span": [
+      2117,
+      2315
+    ]
+  },
+  {
+    "term": "🌌",
+    "ending": "crlf",
+    "placement": "inline",
+    "limit": 1200,
+    "tokens": 0,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 1200,
+    "alternativeLength": 1199,
+    "span": [
+      1117,
+      2315
+    ]
+  },
+  {
+    "term": "🌌",
+    "ending": "crlf",
+    "placement": "inline",
+    "limit": 1500,
+    "tokens": 0,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 1500,
+    "alternativeLength": 1499,
+    "span": [
+      817,
+      2315
+    ]
+  },
+  {
+    "term": "🌌",
+    "ending": "mixed",
+    "placement": "separate",
+    "limit": 200,
+    "tokens": 0,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 200,
+    "alternativeLength": 199,
+    "span": [
+      2124,
+      2322
+    ]
+  },
+  {
+    "term": "🌌",
+    "ending": "mixed",
+    "placement": "separate",
+    "limit": 1200,
+    "tokens": 0,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 1200,
+    "alternativeLength": 1199,
+    "span": [
+      1124,
+      2322
+    ]
+  },
+  {
+    "term": "🌌",
+    "ending": "mixed",
+    "placement": "separate",
+    "limit": 1500,
+    "tokens": 0,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 1500,
+    "alternativeLength": 1499,
+    "span": [
+      824,
+      2322
+    ]
+  },
+  {
+    "term": "🌌",
+    "ending": "mixed",
+    "placement": "inline",
+    "limit": 200,
+    "tokens": 0,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 200,
+    "alternativeLength": 199,
+    "span": [
+      2119,
+      2317
+    ]
+  },
+  {
+    "term": "🌌",
+    "ending": "mixed",
+    "placement": "inline",
+    "limit": 1200,
+    "tokens": 0,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 1200,
+    "alternativeLength": 1199,
+    "span": [
+      1119,
+      2317
+    ]
+  },
+  {
+    "term": "🌌",
+    "ending": "mixed",
+    "placement": "inline",
+    "limit": 1500,
+    "tokens": 0,
+    "originalContainsLiteral": false,
+    "alternativeContainsLiteral": true,
+    "originalLength": 1500,
+    "alternativeLength": 1499,
+    "span": [
+      819,
+      2317
+    ]
+  }
+]
