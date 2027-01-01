@@ -1,0 +1,457 @@
+{
+  "python": "3.13",
+  "rows": [
+    {
+      "source": "with a:\n    pass\n",
+      "native": "with a:\n    pass",
+      "result": {
+        "matches": true,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "with a, b:\n    pass\n",
+      "native": "with a, b:\n    pass",
+      "result": {
+        "matches": true,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "with (a,b):\n    pass\n",
+      "native": "with a, b:\n    pass",
+      "result": {
+        "matches": true,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "with ((a,b)):\n    pass\n",
+      "native": "with (a, b):\n    pass",
+      "result": {
+        "matches": false,
+        "mismatch_count": 2,
+        "first_differences": [
+          {
+            "path": "root.body[0].items",
+            "reason": "list_length",
+            "original_type": "list",
+            "delivered_type": "list"
+          },
+          {
+            "path": "root.body[0].items[0].context_expr",
+            "reason": "node_or_value_type",
+            "original_type": "Tuple",
+            "delivered_type": "Name"
+          }
+        ]
+      }
+    },
+    {
+      "source": "with ((a,)):\n    pass\n",
+      "native": "with (a,):\n    pass",
+      "result": {
+        "matches": false,
+        "mismatch_count": 1,
+        "first_differences": [
+          {
+            "path": "root.body[0].items[0].context_expr",
+            "reason": "node_or_value_type",
+            "original_type": "Tuple",
+            "delivered_type": "Name"
+          }
+        ]
+      }
+    },
+    {
+      "source": "with (()):\n    pass\n",
+      "native": "with ():\n    pass",
+      "result": {
+        "matches": true,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "with ((a,b),):\n    pass\n",
+      "native": "with (a, b):\n    pass",
+      "result": {
+        "matches": false,
+        "mismatch_count": 2,
+        "first_differences": [
+          {
+            "path": "root.body[0].items",
+            "reason": "list_length",
+            "original_type": "list",
+            "delivered_type": "list"
+          },
+          {
+            "path": "root.body[0].items[0].context_expr",
+            "reason": "node_or_value_type",
+            "original_type": "Tuple",
+            "delivered_type": "Name"
+          }
+        ]
+      }
+    },
+    {
+      "source": "with ((a,b)) as c:\n    pass\n",
+      "native": "with (a, b) as c:\n    pass",
+      "result": {
+        "matches": true,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "with ((a,)) as c:\n    pass\n",
+      "native": "with (a,) as c:\n    pass",
+      "result": {
+        "matches": true,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "with (a,b) as c:\n    pass\n",
+      "native": "with (a, b) as c:\n    pass",
+      "result": {
+        "matches": true,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "with ((a,b),) as c:\n    pass\n",
+      "native": "with ((a, b),) as c:\n    pass",
+      "result": {
+        "matches": true,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "with (a as x,b as y):\n    pass\n",
+      "native": "with a as x, b as y:\n    pass",
+      "result": {
+        "matches": true,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "with call(a,b):\n    pass\n",
+      "native": "with call(a, b):\n    pass",
+      "result": {
+        "matches": true,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "with (call(a,b)):\n    pass\n",
+      "native": "with call(a, b):\n    pass",
+      "result": {
+        "matches": true,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "with (a, call(b)):\n    pass\n",
+      "native": "with a, call(b):\n    pass",
+      "result": {
+        "matches": true,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "with ((a,b), c):\n    pass\n",
+      "native": "with (a, b), c:\n    pass",
+      "result": {
+        "matches": true,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "with (((a,b))):\n    pass\n",
+      "native": "with (a, b):\n    pass",
+      "result": {
+        "matches": false,
+        "mismatch_count": 2,
+        "first_differences": [
+          {
+            "path": "root.body[0].items",
+            "reason": "list_length",
+            "original_type": "list",
+            "delivered_type": "list"
+          },
+          {
+            "path": "root.body[0].items[0].context_expr",
+            "reason": "node_or_value_type",
+            "original_type": "Tuple",
+            "delivered_type": "Name"
+          }
+        ]
+      }
+    },
+    {
+      "source": "with ((a,b), (c,d)):\n    pass\n",
+      "native": "with (a, b), (c, d):\n    pass",
+      "result": {
+        "matches": true,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "with ((a,b), (c,d)) as e:\n    pass\n",
+      "native": "with ((a, b), (c, d)) as e:\n    pass",
+      "result": {
+        "matches": true,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "with (call(a),):\n    pass\n",
+      "native": "with call(a):\n    pass",
+      "result": {
+        "matches": true,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "async def fixture():\n    async with a:\n        pass\n",
+      "native": "async def fixture():\n    async with a:\n        pass",
+      "result": {
+        "matches": true,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "async def fixture():\n    async with a, b:\n        pass\n",
+      "native": "async def fixture():\n    async with a, b:\n        pass",
+      "result": {
+        "matches": true,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "async def fixture():\n    async with (a,b):\n        pass\n",
+      "native": "async def fixture():\n    async with a, b:\n        pass",
+      "result": {
+        "matches": true,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "async def fixture():\n    async with ((a,b)):\n        pass\n",
+      "native": "async def fixture():\n    async with (a, b):\n        pass",
+      "result": {
+        "matches": false,
+        "mismatch_count": 2,
+        "first_differences": [
+          {
+            "path": "root.body[0].body[0].items",
+            "reason": "list_length",
+            "original_type": "list",
+            "delivered_type": "list"
+          },
+          {
+            "path": "root.body[0].body[0].items[0].context_expr",
+            "reason": "node_or_value_type",
+            "original_type": "Tuple",
+            "delivered_type": "Name"
+          }
+        ]
+      }
+    },
+    {
+      "source": "async def fixture():\n    async with ((a,)):\n        pass\n",
+      "native": "async def fixture():\n    async with (a,):\n        pass",
+      "result": {
+        "matches": false,
+        "mismatch_count": 1,
+        "first_differences": [
+          {
+            "path": "root.body[0].body[0].items[0].context_expr",
+            "reason": "node_or_value_type",
+            "original_type": "Tuple",
+            "delivered_type": "Name"
+          }
+        ]
+      }
+    },
+    {
+      "source": "async def fixture():\n    async with (()):\n        pass\n",
+      "native": "async def fixture():\n    async with ():\n        pass",
+      "result": {
+        "matches": true,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "async def fixture():\n    async with ((a,b),):\n        pass\n",
+      "native": "async def fixture():\n    async with (a, b):\n        pass",
+      "result": {
+        "matches": false,
+        "mismatch_count": 2,
+        "first_differences": [
+          {
+            "path": "root.body[0].body[0].items",
+            "reason": "list_length",
+            "original_type": "list",
+            "delivered_type": "list"
+          },
+          {
+            "path": "root.body[0].body[0].items[0].context_expr",
+            "reason": "node_or_value_type",
+            "original_type": "Tuple",
+            "delivered_type": "Name"
+          }
+        ]
+      }
+    },
+    {
+      "source": "async def fixture():\n    async with ((a,b)) as c:\n        pass\n",
+      "native": "async def fixture():\n    async with (a, b) as c:\n        pass",
+      "result": {
+        "matches": true,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "async def fixture():\n    async with ((a,)) as c:\n        pass\n",
+      "native": "async def fixture():\n    async with (a,) as c:\n        pass",
+      "result": {
+        "matches": true,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "async def fixture():\n    async with (a,b) as c:\n        pass\n",
+      "native": "async def fixture():\n    async with (a, b) as c:\n        pass",
+      "result": {
+        "matches": true,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "async def fixture():\n    async with ((a,b),) as c:\n        pass\n",
+      "native": "async def fixture():\n    async with ((a, b),) as c:\n        pass",
+      "result": {
+        "matches": true,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "async def fixture():\n    async with (a as x,b as y):\n        pass\n",
+      "native": "async def fixture():\n    async with a as x, b as y:\n        pass",
+      "result": {
+        "matches": true,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "async def fixture():\n    async with call(a,b):\n        pass\n",
+      "native": "async def fixture():\n    async with call(a, b):\n        pass",
+      "result": {
+        "matches": true,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "async def fixture():\n    async with (call(a,b)):\n        pass\n",
+      "native": "async def fixture():\n    async with call(a, b):\n        pass",
+      "result": {
+        "matches": true,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "async def fixture():\n    async with (a, call(b)):\n        pass\n",
+      "native": "async def fixture():\n    async with a, call(b):\n        pass",
+      "result": {
+        "matches": true,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "async def fixture():\n    async with ((a,b), c):\n        pass\n",
+      "native": "async def fixture():\n    async with (a, b), c:\n        pass",
+      "result": {
+        "matches": true,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "async def fixture():\n    async with (((a,b))):\n        pass\n",
+      "native": "async def fixture():\n    async with (a, b):\n        pass",
+      "result": {
+        "matches": false,
+        "mismatch_count": 2,
+        "first_differences": [
+          {
+            "path": "root.body[0].body[0].items",
+            "reason": "list_length",
+            "original_type": "list",
+            "delivered_type": "list"
+          },
+          {
+            "path": "root.body[0].body[0].items[0].context_expr",
+            "reason": "node_or_value_type",
+            "original_type": "Tuple",
+            "delivered_type": "Name"
+          }
+        ]
+      }
+    },
+    {
+      "source": "async def fixture():\n    async with ((a,b), (c,d)):\n        pass\n",
+      "native": "async def fixture():\n    async with (a, b), (c, d):\n        pass",
+      "result": {
+        "matches": true,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "async def fixture():\n    async with ((a,b), (c,d)) as e:\n        pass\n",
+      "native": "async def fixture():\n    async with ((a, b), (c, d)) as e:\n        pass",
+      "result": {
+        "matches": true,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    },
+    {
+      "source": "async def fixture():\n    async with (call(a),):\n        pass\n",
+      "native": "async def fixture():\n    async with call(a):\n        pass",
+      "result": {
+        "matches": true,
+        "mismatch_count": 0,
+        "first_differences": []
+      }
+    }
+  ]
+}

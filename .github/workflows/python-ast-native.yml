@@ -1,0 +1,28 @@
+name: Native Python AST round-trip review
+on:
+  push:
+    paths: ['python_ast*.py','test_python_ast_receipt.py','python-ast*.json','PYTHON-AST-RECEIPT.md','.github/workflows/python-ast-native.yml']
+  pull_request:
+    paths: ['python_ast*.py','test_python_ast_receipt.py','python-ast*.json','PYTHON-AST-RECEIPT.md','.github/workflows/python-ast-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      matrix:
+        include:
+          - version: '3.12.16'
+            capture: '312'
+          - version: '3.13.5'
+            capture: '313'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.version }}
+      - run: python python_ast_native.py > actual.json && cmp actual.json python-ast-${{ matrix.capture }}-observed.json
+      - run: python -S -B -m unittest test_python_ast_receipt
