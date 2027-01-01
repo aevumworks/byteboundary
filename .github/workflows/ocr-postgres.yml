@@ -1,0 +1,24 @@
+name: Native PostgreSQL OCR predicate
+on:
+  push:
+    paths: ['ocr_box_search_postgres.mjs','ocr-box-postgres-observed.json','.github/workflows/ocr-postgres.yml']
+  pull_request:
+    paths: ['ocr_box_search_postgres.mjs','ocr-box-postgres-observed.json','.github/workflows/ocr-postgres.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --no-package-lock @electric-sql/pglite@0.6.4
+      - run: |
+          curl -fsSL https://raw.githubusercontent.com/immich-app/immich/v4.0.1/server/src/utils/database.ts -o /tmp/immich-db.ts
+          node ocr_box_search_postgres.mjs /tmp/immich-db.ts > actual.json
+          python -c "import json; assert json.load(open('actual.json')) == json.load(open('ocr-box-postgres-observed.json'))"

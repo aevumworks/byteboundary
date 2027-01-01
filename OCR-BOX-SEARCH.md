@@ -112,3 +112,32 @@ python -S -B ocr_box_adaptive_benchmark.py
 ```
 
 [Measured timing sample](ocr-box-adaptive-observed.json).
+
+## Native PostgreSQL predicate cross-check
+
+A separate isolated PGlite 0.6.4 (PostgreSQL 19, WASM) replay
+uses the exact tokenizer extracted from Immich v4.0.1
+(blob `ac8a159a935aef40ee62e8830c6286d7af36d8b2`) and the real
+`pg_trgm` strict-word-similarity operator at its observed 0.5
+default threshold. It uses synthetic unaccented text only, omitting
+Immich's unaccent wrapper; it does not run the production query
+builder, server, permission filters, image OCR, or measure latency.
+
+Across 23 invented phrases and seven queries, there are 161
+comparisons. The four single BMP Han queries yield 92 comparisons:
+17 literal positive matches, 13 missed by the native predicate,
+and zero mismatch for the separate exact-containment control.
+The other 69 comparisons retain their original predicate results.
+This is evidence for a narrow literal-search mode on a supplied
+authorized roster, not a recommendation to change authorization or
+general search ranking. Supplementary-plane Han is outside this
+particular Immich tokenizer range.
+
+[Actual PostgreSQL observations](ocr-box-postgres-observed.json).
+The optional replay uses Node 24 and the exact package version:
+```sh
+npm install --no-save --no-package-lock @electric-sql/pglite@0.6.4
+curl -fsSL https://raw.githubusercontent.com/immich-app/immich/v4.0.1/server/src/utils/database.ts -o /tmp/immich-db.ts
+node ocr_box_search_postgres.mjs /tmp/immich-db.ts
+```
+The source blob is checked before extracting the reviewed tokenizer.
