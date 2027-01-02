@@ -1,0 +1,31 @@
+name: Native fd raw byte path receipt
+on:
+  push:
+    paths: ['raw_path*.py','test_raw_path_receipt.py','raw-path-fd-observed.json','raw-path-demo/**','RAW-PATH-RECEIPT.md','.github/workflows/raw-path-native.yml']
+  pull_request:
+    paths: ['raw_path*.py','test_raw_path_receipt.py','raw-path-fd-observed.json','raw-path-demo/**','RAW-PATH-RECEIPT.md','.github/workflows/raw-path-native.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_raw_path_receipt test_literal_filename_receipt
+      - run: |
+          curl -fsSL https://github.com/sharkdp/fd/releases/download/v10.5.1/fd-v10.5.1-x86_64-unknown-linux-gnu.tar.gz -o /tmp/fd.tgz
+          echo 'd0e2b438c8c4946955f05e4cf51452deada8f7ed509e1ccd60235a468622716f  /tmp/fd.tgz' | sha256sum -c -
+          tar xzf /tmp/fd.tgz -C /tmp
+          python -B raw_path_native.py /tmp/fd-v10.5.1-x86_64-unknown-linux-gnu/fd > actual.json
+          cmp actual.json raw-path-fd-observed.json
+      - run: |
+          python -S -B raw_path_receipt.py raw-path-demo/plan.json raw-path-demo/raw.nul --plan-sha256 fc4decc65c72b30c581864a2b85a2fe7a3986383d89a80596f367182690bfc45
+          code=0
+          python -S -B raw_path_receipt.py raw-path-demo/plan.json raw-path-demo/format.nul --plan-sha256 fc4decc65c72b30c581864a2b85a2fe7a3986383d89a80596f367182690bfc45 || code=$?
+          test "$code" = 1

@@ -1263,3 +1263,5 @@ from actual encoding IDs, with twelve fresh processes per version.
 [Literal evidence window for memory search](LINGER-PREVIEW-WINDOW.md): preserve exact source span and UTF-16 budget even with CRLF or a long paragraph.
 
 - [Stable ElementTree text/tail snapshots](ELEMENT-TEXT-SNAPSHOT.md): preserve actual checkpoint strings without copying an entire XML tree.
+
+- [Raw POSIX filename handoff receipt](RAW-PATH-RECEIPT.md): independent byte-roster comparison catches invalid UTF-8 filename collisions even when counts and paths appear valid.

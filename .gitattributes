@@ -5,3 +5,7 @@
 /python_ast_receipt.py text eol=lf
 /LICENSE text eol=lf
 /examples/ast-batch/ast-batch.pyz -text
+
+# Fixed raw filename roster and NUL-delimited evidence.
+/raw-path-demo/plan.json -text
+/raw-path-demo/*.nul binary
