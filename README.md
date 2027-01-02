@@ -1267,3 +1267,5 @@ from actual encoding IDs, with twelve fresh processes per version.
 - [Raw POSIX filename handoff receipt](RAW-PATH-RECEIPT.md): independent byte-roster comparison catches invalid UTF-8 filename collisions even when counts and paths appear valid.
 
 - [Explicit Ruff configuration gate](RUFF-SCOPE-GATE.md): pinned file/config groups catch false-clean mixed-directory lint runs.
+
+- [Dormant suppression comment receipt](NOQA-DORMANT-RECEIPT.md): detect unintended removal of expressly protected nested suppression comments before accepting a source edit.
