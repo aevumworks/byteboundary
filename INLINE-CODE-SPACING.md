@@ -45,3 +45,23 @@ python -B inline_code_spacing.py safe.pdf
 This intentionally removes syntax highlighting; it is not a patch preserving
 the original formatting. The two `inline-code-spacing-safe*.json` files record
 the actual workaround results.
+
+## Keep highlighting outside the affected contexts
+
+For the tested LaTeX-only emphasis and link cases, the opt-in Lua filter
+removes inline code classes only inside Emph or Link nodes. It leaves bare
+highlighted code, strong-only code, standalone code blocks and HTML output
+unchanged in the actual two-version scope probes. On both versions all 16
+relative-spacing rows passed in actual XeLaTeX PDFs (32 total). This is a
+selective workaround, not upstream syntax-highlighting repair: all classes
+on code in the targeted nesting are dropped, including custom code classes.
+It does not promise preservation of arbitrary LaTeX attributes or other command
+argument contexts. Use only when that styling tradeoff is acceptable.
+
+```sh
+pandoc fixture.md --lua-filter=inline_code_nested_latex.lua --pdf-engine=xelatex -V 'monofont=DejaVu Sans Mono' -o selective.pdf
+python -B inline_code_nested_native.py --pandoc pandoc --pdf selective.pdf
+```
+
+The two `inline-code-selective-*.json` capture exact native scope checks
+and measured relative glyph spacing.
