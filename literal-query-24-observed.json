@@ -1,0 +1,48 @@
+{
+  "node": "v24.24.0",
+  "cases": 76,
+  "native_mismatches": 36,
+  "explicit_mismatches": 0,
+  "records_sha256": "457daf4f87c9ac4a25d069893aeeefb21f22d0ab929c871bf74c9c60da87a0aa",
+  "example": {
+    "eq": "->",
+    "overlap": 1,
+    "text": "key-->word&key-->second&->blank-key&alone",
+    "matches": false,
+    "expected": [
+      [
+        "",
+        "blank-key"
+      ],
+      [
+        "alone",
+        ""
+      ],
+      [
+        "key-",
+        [
+          "word",
+          "second"
+        ]
+      ]
+    ],
+    "native": [
+      [
+        "",
+        "blank-key"
+      ],
+      [
+        "alone",
+        ""
+      ],
+      [
+        "key-->second",
+        ""
+      ],
+      [
+        "key-->word",
+        ""
+      ]
+    ]
+  }
+}

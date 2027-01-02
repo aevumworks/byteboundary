@@ -1,0 +1,30 @@
+name: Native custom literal query delimiters
+on:
+  push:
+    paths: ['literal_query*.mjs','test_literal_query_pairs.mjs','literal-query-*-observed.json','LITERAL-QUERY-PAIRS.md','.github/workflows/literal-query-native.yml']
+  pull_request:
+    paths: ['literal_query*.mjs','test_literal_query_pairs.mjs','literal-query-*-observed.json','LITERAL-QUERY-PAIRS.md','.github/workflows/literal-query-native.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - version: '20.19.0'
+            capture: literal-query-20-observed.json
+          - version: '24.24.0'
+            capture: literal-query-24-observed.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.version }}
+      - run: node --test test_literal_query_pairs.mjs
+      - run: |
+          node literal_query_native.mjs > actual.json
+          cmp actual.json ${{ matrix.capture }}

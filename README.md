@@ -1,5 +1,7 @@
 # ByteBoundary
 
+[Literal query pairs](LITERAL-QUERY-PAIRS.md): preserve the first multi-character delimiter against actual native overlap behavior.
+
 [Exact literal filename receipt](LITERAL-FILENAME-RECEIPT.md): distinguish Unicode smart-case matches from independently approved exact UTF-8 names.
 
 [Terminal heading display-width receipt](TERMINAL-HEADING-RECEIPT.md) checks CJK and ASCII failure headings in actual terminal columns and produces an exact-width plain separator.
