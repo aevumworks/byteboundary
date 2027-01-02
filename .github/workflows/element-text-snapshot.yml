@@ -1,0 +1,31 @@
+name: Native ElementTree text snapshot
+on:
+  push:
+    paths: ['element_text_snapshot*.py','test_element_text_snapshot.py','element-text-snapshot-*.json','ELEMENT-TEXT-SNAPSHOT.md','.github/workflows/element-text-snapshot.yml']
+  pull_request:
+    paths: ['element_text_snapshot*.py','test_element_text_snapshot.py','element-text-snapshot-*.json','ELEMENT-TEXT-SNAPSHOT.md','.github/workflows/element-text-snapshot.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - version: '3.12.16'
+            capture: '31216'
+          - version: '3.13.5'
+            capture: '3135'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.version }}
+      - run: python -S -B -m unittest test_element_text_snapshot
+      - run: |
+          python -S -B element_text_snapshot_native.py > actual.json
+          cmp actual.json element-text-snapshot-${{ matrix.capture }}.json

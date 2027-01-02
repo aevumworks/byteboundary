@@ -1261,3 +1261,5 @@ from actual encoding IDs, with twelve fresh processes per version.
 [Tag-case receipt](TAG-CASE-RECEIPT.md) checks explicit ordered approved labels against delivered labels and reports distinct-label collisions. Native string conversion from Linkwarden #1970 changes 11 of 24 invented labels and collapses nine pairs; no server or database was run.
 
 [Literal evidence window for memory search](LINGER-PREVIEW-WINDOW.md): preserve exact source span and UTF-16 budget even with CRLF or a long paragraph.
+
+- [Stable ElementTree text/tail snapshots](ELEMENT-TEXT-SNAPSHOT.md): preserve actual checkpoint strings without copying an entire XML tree.
