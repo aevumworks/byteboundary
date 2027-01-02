@@ -1,0 +1,2 @@
+line-length = 20
+lint.select = ["E501"]

@@ -1,0 +1,32 @@
+name: Native Ruff explicit config gate
+on:
+  push:
+    paths: ['ruff_scope*.py','test_ruff_scope_gate.py','ruff-scope-*-observed.json','ruff-scope-demo/**','RUFF-SCOPE-GATE.md','.github/workflows/ruff-scope-native.yml']
+  pull_request:
+    paths: ['ruff_scope*.py','test_ruff_scope_gate.py','ruff-scope-*-observed.json','ruff-scope-demo/**','RUFF-SCOPE-GATE.md','.github/workflows/ruff-scope-native.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - version: '0.4.2'
+            capture: 'old'
+          - version: '0.17.8'
+            capture: 'new'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_ruff_scope_gate
+      - run: python -m pip install ruff==${{ matrix.version }}
+      - run: |
+          python -B ruff_scope_native.py "$(command -v ruff)" > actual.json
+          cmp actual.json ruff-scope-${{ matrix.capture }}-observed.json

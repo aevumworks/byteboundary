@@ -1,0 +1,16 @@
+{
+  "files": [
+    {
+      "file": "app/main.py",
+      "config": "app/ruff.toml",
+      "file_sha256": "e5120d9af452d7f756d04e1bf7c7ab5fca98ffcd7c02523d0ab077897f00a4c2",
+      "config_sha256": "ebe3100f99a21b2b97125f2e6b79f44f99fa9db9eff36d2b1c7be3c7493d1d58"
+    },
+    {
+      "file": "other.py",
+      "config": "ruff.toml",
+      "file_sha256": "9e26bf369911c45c243c684147b23fc9e1dcfcf257d299a1c632016a6fcd33f4",
+      "config_sha256": "2cf45858d6e156eaf8d3a5ae98a59b6757f246c85a219fabb43b74b28993376d"
+    }
+  ]
+}

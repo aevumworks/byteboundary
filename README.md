@@ -1265,3 +1265,5 @@ from actual encoding IDs, with twelve fresh processes per version.
 - [Stable ElementTree text/tail snapshots](ELEMENT-TEXT-SNAPSHOT.md): preserve actual checkpoint strings without copying an entire XML tree.
 
 - [Raw POSIX filename handoff receipt](RAW-PATH-RECEIPT.md): independent byte-roster comparison catches invalid UTF-8 filename collisions even when counts and paths appear valid.
+
+- [Explicit Ruff configuration gate](RUFF-SCOPE-GATE.md): pinned file/config groups catch false-clean mixed-directory lint runs.

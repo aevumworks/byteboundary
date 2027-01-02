@@ -9,3 +9,5 @@
 # Fixed raw filename roster and NUL-delimited evidence.
 /raw-path-demo/plan.json -text
 /raw-path-demo/*.nul binary
+
+/ruff-scope-demo/** -text
