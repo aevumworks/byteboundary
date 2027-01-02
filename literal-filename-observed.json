@@ -1,0 +1,478 @@
+{
+  "cases": 31,
+  "default_mismatches": 31,
+  "explicit_mismatches": 0,
+  "fd": "fd 10.5.1",
+  "records": [
+    {
+      "default": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [
+          "./\u01c4.txt",
+          "./\u01c6.txt"
+        ]
+      },
+      "explicit_case": {
+        "matched": true,
+        "missing": [],
+        "unexpected": []
+      },
+      "literal": "\u01c5"
+    },
+    {
+      "default": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [
+          "./\u01c7.txt",
+          "./\u01c9.txt"
+        ]
+      },
+      "explicit_case": {
+        "matched": true,
+        "missing": [],
+        "unexpected": []
+      },
+      "literal": "\u01c8"
+    },
+    {
+      "default": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [
+          "./\u01ca.txt",
+          "./\u01cc.txt"
+        ]
+      },
+      "explicit_case": {
+        "matched": true,
+        "missing": [],
+        "unexpected": []
+      },
+      "literal": "\u01cb"
+    },
+    {
+      "default": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [
+          "./\u01f1.txt",
+          "./\u01f3.txt"
+        ]
+      },
+      "explicit_case": {
+        "matched": true,
+        "missing": [],
+        "unexpected": []
+      },
+      "literal": "\u01f2"
+    },
+    {
+      "default": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [
+          "./\u1f80.txt"
+        ]
+      },
+      "explicit_case": {
+        "matched": true,
+        "missing": [],
+        "unexpected": []
+      },
+      "literal": "\u1f88"
+    },
+    {
+      "default": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [
+          "./\u1f81.txt"
+        ]
+      },
+      "explicit_case": {
+        "matched": true,
+        "missing": [],
+        "unexpected": []
+      },
+      "literal": "\u1f89"
+    },
+    {
+      "default": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [
+          "./\u1f82.txt"
+        ]
+      },
+      "explicit_case": {
+        "matched": true,
+        "missing": [],
+        "unexpected": []
+      },
+      "literal": "\u1f8a"
+    },
+    {
+      "default": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [
+          "./\u1f83.txt"
+        ]
+      },
+      "explicit_case": {
+        "matched": true,
+        "missing": [],
+        "unexpected": []
+      },
+      "literal": "\u1f8b"
+    },
+    {
+      "default": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [
+          "./\u1f84.txt"
+        ]
+      },
+      "explicit_case": {
+        "matched": true,
+        "missing": [],
+        "unexpected": []
+      },
+      "literal": "\u1f8c"
+    },
+    {
+      "default": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [
+          "./\u1f85.txt"
+        ]
+      },
+      "explicit_case": {
+        "matched": true,
+        "missing": [],
+        "unexpected": []
+      },
+      "literal": "\u1f8d"
+    },
+    {
+      "default": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [
+          "./\u1f86.txt"
+        ]
+      },
+      "explicit_case": {
+        "matched": true,
+        "missing": [],
+        "unexpected": []
+      },
+      "literal": "\u1f8e"
+    },
+    {
+      "default": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [
+          "./\u1f87.txt"
+        ]
+      },
+      "explicit_case": {
+        "matched": true,
+        "missing": [],
+        "unexpected": []
+      },
+      "literal": "\u1f8f"
+    },
+    {
+      "default": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [
+          "./\u1f90.txt"
+        ]
+      },
+      "explicit_case": {
+        "matched": true,
+        "missing": [],
+        "unexpected": []
+      },
+      "literal": "\u1f98"
+    },
+    {
+      "default": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [
+          "./\u1f91.txt"
+        ]
+      },
+      "explicit_case": {
+        "matched": true,
+        "missing": [],
+        "unexpected": []
+      },
+      "literal": "\u1f99"
+    },
+    {
+      "default": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [
+          "./\u1f92.txt"
+        ]
+      },
+      "explicit_case": {
+        "matched": true,
+        "missing": [],
+        "unexpected": []
+      },
+      "literal": "\u1f9a"
+    },
+    {
+      "default": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [
+          "./\u1f93.txt"
+        ]
+      },
+      "explicit_case": {
+        "matched": true,
+        "missing": [],
+        "unexpected": []
+      },
+      "literal": "\u1f9b"
+    },
+    {
+      "default": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [
+          "./\u1f94.txt"
+        ]
+      },
+      "explicit_case": {
+        "matched": true,
+        "missing": [],
+        "unexpected": []
+      },
+      "literal": "\u1f9c"
+    },
+    {
+      "default": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [
+          "./\u1f95.txt"
+        ]
+      },
+      "explicit_case": {
+        "matched": true,
+        "missing": [],
+        "unexpected": []
+      },
+      "literal": "\u1f9d"
+    },
+    {
+      "default": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [
+          "./\u1f96.txt"
+        ]
+      },
+      "explicit_case": {
+        "matched": true,
+        "missing": [],
+        "unexpected": []
+      },
+      "literal": "\u1f9e"
+    },
+    {
+      "default": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [
+          "./\u1f97.txt"
+        ]
+      },
+      "explicit_case": {
+        "matched": true,
+        "missing": [],
+        "unexpected": []
+      },
+      "literal": "\u1f9f"
+    },
+    {
+      "default": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [
+          "./\u1fa0.txt"
+        ]
+      },
+      "explicit_case": {
+        "matched": true,
+        "missing": [],
+        "unexpected": []
+      },
+      "literal": "\u1fa8"
+    },
+    {
+      "default": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [
+          "./\u1fa1.txt"
+        ]
+      },
+      "explicit_case": {
+        "matched": true,
+        "missing": [],
+        "unexpected": []
+      },
+      "literal": "\u1fa9"
+    },
+    {
+      "default": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [
+          "./\u1fa2.txt"
+        ]
+      },
+      "explicit_case": {
+        "matched": true,
+        "missing": [],
+        "unexpected": []
+      },
+      "literal": "\u1faa"
+    },
+    {
+      "default": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [
+          "./\u1fa3.txt"
+        ]
+      },
+      "explicit_case": {
+        "matched": true,
+        "missing": [],
+        "unexpected": []
+      },
+      "literal": "\u1fab"
+    },
+    {
+      "default": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [
+          "./\u1fa4.txt"
+        ]
+      },
+      "explicit_case": {
+        "matched": true,
+        "missing": [],
+        "unexpected": []
+      },
+      "literal": "\u1fac"
+    },
+    {
+      "default": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [
+          "./\u1fa5.txt"
+        ]
+      },
+      "explicit_case": {
+        "matched": true,
+        "missing": [],
+        "unexpected": []
+      },
+      "literal": "\u1fad"
+    },
+    {
+      "default": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [
+          "./\u1fa6.txt"
+        ]
+      },
+      "explicit_case": {
+        "matched": true,
+        "missing": [],
+        "unexpected": []
+      },
+      "literal": "\u1fae"
+    },
+    {
+      "default": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [
+          "./\u1fa7.txt"
+        ]
+      },
+      "explicit_case": {
+        "matched": true,
+        "missing": [],
+        "unexpected": []
+      },
+      "literal": "\u1faf"
+    },
+    {
+      "default": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [
+          "./\u1fb3.txt"
+        ]
+      },
+      "explicit_case": {
+        "matched": true,
+        "missing": [],
+        "unexpected": []
+      },
+      "literal": "\u1fbc"
+    },
+    {
+      "default": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [
+          "./\u1fc3.txt"
+        ]
+      },
+      "explicit_case": {
+        "matched": true,
+        "missing": [],
+        "unexpected": []
+      },
+      "literal": "\u1fcc"
+    },
+    {
+      "default": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [
+          "./\u1ff3.txt"
+        ]
+      },
+      "explicit_case": {
+        "matched": true,
+        "missing": [],
+        "unexpected": []
+      },
+      "literal": "\u1ffc"
+    }
+  ],
+  "unicode": "15.0.0"
+}
